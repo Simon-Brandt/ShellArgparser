@@ -2125,7 +2125,7 @@ function argparser_define_env_vars() {
                all_arg_numbers["ARGPARSER_ALLOW_FLAG_NEGATION"]="0"
                 all_arg_groups["ARGPARSER_ALLOW_FLAG_NEGATION"]="Parsing options"
                      all_notes["ARGPARSER_ALLOW_FLAG_NEGATION"]=""
-                all_help_texts["ARGPARSER_ALLOW_FLAG_NEGATION"]="allow the user to negate long-option flags by prefixing them with one of the \"ARGPARSER_FLAG_NEGATION_PREFIXES\""
+                all_help_texts["ARGPARSER_ALLOW_FLAG_NEGATION"]="allow the user to negate long-option flags by prefixing them with one of the ARGPARSER_FLAG_NEGATION_PREFIXES"
 
     # Define ${ARGPARSER_ALLOW_OPTION_ABBREVIATION}.
              all_short_options["ARGPARSER_ALLOW_OPTION_ABBREVIATION"]=""
@@ -2515,7 +2515,7 @@ function argparser_define_env_vars() {
                all_arg_numbers["ARGPARSER_MAX_WIDTH"]="1"
                 all_arg_groups["ARGPARSER_MAX_WIDTH"]="Stylization options"
                      all_notes["ARGPARSER_MAX_WIDTH"]=""
-                all_help_texts["ARGPARSER_MAX_WIDTH"]="the maximum width of the help message"
+                all_help_texts["ARGPARSER_MAX_WIDTH"]="the maximum width of messages"
 
     # Define ${ARGPARSER_POSITIONAL_ARG_GROUP}.
              all_short_options["ARGPARSER_POSITIONAL_ARG_GROUP"]=""
@@ -9408,6 +9408,7 @@ function argparser_create_help_message() {
     local exist_short_long_option_args
     local -a folded_array
     local -a framed_array
+    local header
     local -a help_message
     local help_text
     local i
@@ -10381,7 +10382,10 @@ function argparser_create_help_message() {
     # Set the help message's usage line with the caption, the script
     # name, and either the given subcommand, if any, or all subcommands.
     argparser_translate "Usage" "Usage"
-    argparser_colorize "${styles["help_usage"]}" 1 caption "${translation}:"
+    caption="${translation}"
+    header="${caption}: ${ARGPARSER_SCRIPT_NAME}"
+
+    argparser_colorize "${styles["help_usage"]}" 1 caption "${caption}:"
     argparser_colorize "${styles["script_name"]}" 1 script_name \
         "${ARGPARSER_SCRIPT_NAME}"
     usage="${caption} ${script_name}"
@@ -10466,8 +10470,13 @@ function argparser_create_help_message() {
         done
     fi
 
-    help_message_blocks["Usage,#"]=1
-    help_message_blocks["Usage,0"]="${usage}"
+    argparser_fold " " "${max_message_width}" "$(( "${#header}" + 1 ))" \
+        "${usage}"
+
+    help_message_blocks["Usage,#"]="${#folded_array[@]}"
+    for i in "${!folded_array[@]}"; do
+        help_message_blocks["Usage,${i}"]="${folded_array[i]}"
+    done
 
     # Set the description.
     if [[ -n "${ARGPARSER_HELP_DESCRIPTION}" ]]; then

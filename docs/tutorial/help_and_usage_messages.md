@@ -55,46 +55,49 @@ Now, we can investigate the help message, just as we did above, with the very sa
 <!-- <include command="bash ../tutorial/try_argparser.sh --help" lang="console"> -->
 ```console
 $ bash ../tutorial/try_argparser.sh --help
-╭─ Help ──────────────────────────────────────────────────────────────────────────────╮
-│ Usage: try_argparser.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2                  │
-│                                                                                     │
-│ Mandatory arguments to long options are mandatory for short options too.            │
-│                                                                                     │
-│ ╭─ Positional arguments ──────────────────────────────────────────────────────────╮ │
-│ │ [pos_1=                                     one positional argument with        │ │
-│ │     {1,2}]                                  default and choice (default: 2)     │ │
-│ │ pos_2,                                      two positional arguments without    │ │
-│ │     pos_2                                   default or choice                   │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────────╯ │
-│                                                                                     │
-│ ╭─ Mandatory options ─────────────────────────────────────────────────────────────╮ │
-│ │ -a, -A,    --var-1=VAL_1, --var-a=VAL_1     one value without default or choice │ │
-│ │ -b, -B,    --var-2=VAL_2...,                at least one value without default  │ │
-│ │            --var-b=VAL_2...                 or choice                           │ │
-│ │ -c, -C,    --var-3={A,B}...,                at least one value with choice      │ │
-│ │            --var-c={A,B}...                                                     │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────────╯ │
-│                                                                                     │
-│ ╭─ Optional options ──────────────────────────────────────────────────────────────╮ │
-│ │ [-d, -D],  [--var-4={A-C}], [--var-d={A-C}] one value with default and choice   │ │
-│ │                                             (default: "A")                      │ │
-│ │ [-e, -E],  [--var-5=VAL_5], [--var-e=VAL_5] one value with default (default:    │ │
-│ │                                             "E")                                │ │
-│ │ [-f, -F],  [--var-6, --var-f]               no value (flag) with default        │ │
-│ │                                             (default: false)                    │ │
-│ │ [-g, -G],  [--var-7, --var-g]               (DEPRECATED) no value (flag) with   │ │
-│ │                                             default (default: true)             │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────────╯ │
-│                                                                                     │
-│ ╭─ Help options ──────────────────────────────────────────────────────────────────╮ │
-│ │ [-h, -?],  [--help]                         display this help and exit          │ │
-│ │                                             (default: false)                    │ │
-│ │ [-u],      [--usage]                        display the usage and exit          │ │
-│ │                                             (default: false)                    │ │
-│ │ [-V],      [--version]                      display the version and exit        │ │
-│ │                                             (default: false)                    │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────────╯ │
-╰─────────────────────────────────────────────────────────────────────────────────────╯
+╭─ Help ─────────────────────────────────────────────────────────────────────╮
+│ Usage: try_argparser.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2         │
+│                                                                            │
+│ Mandatory arguments to long options are mandatory for short options too.   │
+│                                                                            │
+│ ╭─ Positional arguments ─────────────────────────────────────────────────╮ │
+│ │ [pos_1=                                     one positional argument    │ │
+│ │     {1,2}]                                  with default and choice    │ │
+│ │                                             (default: 2)               │ │
+│ │ pos_2,                                      two positional arguments   │ │
+│ │     pos_2                                   without default or choice  │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+│                                                                            │
+│ ╭─ Mandatory options ────────────────────────────────────────────────────╮ │
+│ │ -a, -A,    --var-1=VAL_1, --var-a=VAL_1     one value without default  │ │
+│ │                                             or choice                  │ │
+│ │ -b, -B,    --var-2=VAL_2...,                at least one value without │ │
+│ │            --var-b=VAL_2...                 default or choice          │ │
+│ │ -c, -C,    --var-3={A,B}...,                at least one value with    │ │
+│ │            --var-c={A,B}...                 choice                     │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+│                                                                            │
+│ ╭─ Optional options ─────────────────────────────────────────────────────╮ │
+│ │ [-d, -D],  [--var-4={A-C}], [--var-d={A-C}] one value with default and │ │
+│ │                                             choice (default: "A")      │ │
+│ │ [-e, -E],  [--var-5=VAL_5], [--var-e=VAL_5] one value with default     │ │
+│ │                                             (default: "E")             │ │
+│ │ [-f, -F],  [--var-6, --var-f]               no value (flag) with       │ │
+│ │                                             default (default: false)   │ │
+│ │ [-g, -G],  [--var-7, --var-g]               (DEPRECATED) no value      │ │
+│ │                                             (flag) with default        │ │
+│ │                                             (default: true)            │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+│                                                                            │
+│ ╭─ Help options ─────────────────────────────────────────────────────────╮ │
+│ │ [-h, -?],  [--help]                         display this help and exit │ │
+│ │                                             (default: false)           │ │
+│ │ [-u],      [--usage]                        display the usage and exit │ │
+│ │                                             (default: false)           │ │
+│ │ [-V],      [--version]                      display the version and    │ │
+│ │                                             exit (default: false)      │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+╰────────────────────────────────────────────────────────────────────────────╯
 ```
 <!-- </include> -->
 
@@ -104,7 +107,7 @@ The arguments are separated by their groups, thus structuring the help message. 
 
 The help message's structure aims at reproducing the commonly found structure in command-line programs. By setting [`ARGPARSER_MAX_COL_WIDTH_1`](../reference/environment_variables/environment_variables.md#9435-argparser_max_col_width_1), [`ARGPARSER_MAX_COL_WIDTH_2`](../reference/environment_variables/environment_variables.md#9436-argparser_max_col_width_2), or [`ARGPARSER_MAX_COL_WIDTH_3`](../reference/environment_variables/environment_variables.md#9437-argparser_max_col_width_3), the column widths may be adapted to your needs, recommendably totalling 77 characters (thus 79 characters including the separating spaces). Note that columns are automatically shrunk, when their content is narrower, but they're not expanded, when their content is wider. This is to guarantee that the help message, when *e.g.* sent as logging output, nicely fits in the space you have.
 
-Alternatively, you may want to set [`ARGPARSER_MAX_WIDTH`](../reference/environment_variables/environment_variables.md#9438-argparser_max_width). By this, the help message will have a defined width, independent of shrunk columns (except when *no* column exceeds the width). This is achieved by expanding the third column (with the help text) to the remaining width. For this to work, [`ARGPARSER_MAX_COL_WIDTH_3`](../reference/environment_variables/environment_variables.md#9437-argparser_max_col_width_3) must be set to `0`.
+Alternatively, you may want to set [`ARGPARSER_MAX_WIDTH`](../reference/environment_variables/environment_variables.md#9438-argparser_max_width). By this, the help message (and all other messages as well) will have a defined width, independent of shrunk columns (except when *no* column exceeds the width). This is achieved by expanding the third column (with the help text) to the remaining width. For this to work, [`ARGPARSER_MAX_COL_WIDTH_3`](../reference/environment_variables/environment_variables.md#9437-argparser_max_col_width_3) must be set to `0`.
 
 #### 5.5.2. Usage messages
 

@@ -453,10 +453,10 @@ The positional argument "pos_2" on index 2 is set to "1,2".
 EOF
 )"
 error="$(cat << EOF
-+- Warning ---------------------------------------------------------------------+
-| test_basic.sh: The argument "-g,-G,--var-7,--var-g" is deprecated and will be |
-|                removed in the future.                                         |
-+-------------------------------------------------------------------------------+
++- Warning ------------------------------------------------------------------+
+| test_basic.sh: The argument "-g,-G,--var-7,--var-g" is deprecated and will |
+|                be removed in the future.                                   |
++----------------------------------------------------------------------------+
 EOF
 )"
 print_diff "${cmd}" "${output}" "${error}"
@@ -625,46 +625,49 @@ test_number="${test_section}.17"
 test_type="help"
 cmd="bash test_basic.sh -h"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_basic.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2                     |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [pos_1=                                     one positional argument with        | |
-| |     {1,2}]                                  default and choice (default: 2)     | |
-| | pos_2,                                      two positional arguments without    | |
-| |     pos_2                                   default or choice                   | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a, -A,    --var-1=VAL_1, --var-a=VAL_1     one value without default or choice | |
-| | -b, -B,    --var-2=VAL_2...,                at least one value without default  | |
-| |            --var-b=VAL_2...                 or choice                           | |
-| | -c, -C,    --var-3={A,B}...,                at least one value with choice      | |
-| |            --var-c={A,B}...                                                     | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| | [-d, -D],  [--var-4={A-C}], [--var-d={A-C}] one value with default and choice   | |
-| |                                             (default: "A")                      | |
-| | [-e, -E],  [--var-5=VAL_5], [--var-e=VAL_5] one value with default (default:    | |
-| |                                             "E")                                | |
-| | [-f, -F],  [--var-6, --var-f]               no value (flag) with default        | |
-| |                                             (default: false)                    | |
-| | [-g, -G],  [--var-7, --var-g]               (DEPRECATED) no value (flag) with   | |
-| |                                             default (default: true)             | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]                         display this help and exit          | |
-| |                                             (default: false)                    | |
-| | [-u],      [--usage]                        display the usage and exit          | |
-| |                                             (default: false)                    | |
-| | [-V],      [--version]                      display the version and exit        | |
-| |                                             (default: false)                    | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ---------------------------------------------------------------------+
+| Usage: test_basic.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2            |
+|                                                                            |
+| Mandatory arguments to long options are mandatory for short options too.   |
+|                                                                            |
+| +- Positional arguments -------------------------------------------------+ |
+| | [pos_1=                                     one positional argument    | |
+| |     {1,2}]                                  with default and choice    | |
+| |                                             (default: 2)               | |
+| | pos_2,                                      two positional arguments   | |
+| |     pos_2                                   without default or choice  | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Mandatory options ----------------------------------------------------+ |
+| | -a, -A,    --var-1=VAL_1, --var-a=VAL_1     one value without default  | |
+| |                                             or choice                  | |
+| | -b, -B,    --var-2=VAL_2...,                at least one value without | |
+| |            --var-b=VAL_2...                 default or choice          | |
+| | -c, -C,    --var-3={A,B}...,                at least one value with    | |
+| |            --var-c={A,B}...                 choice                     | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Optional options -----------------------------------------------------+ |
+| | [-d, -D],  [--var-4={A-C}], [--var-d={A-C}] one value with default and | |
+| |                                             choice (default: "A")      | |
+| | [-e, -E],  [--var-5=VAL_5], [--var-e=VAL_5] one value with default     | |
+| |                                             (default: "E")             | |
+| | [-f, -F],  [--var-6, --var-f]               no value (flag) with       | |
+| |                                             default (default: false)   | |
+| | [-g, -G],  [--var-7, --var-g]               (DEPRECATED) no value      | |
+| |                                             (flag) with default        | |
+| |                                             (default: true)            | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Help options ---------------------------------------------------------+ |
+| | [-h, -?],  [--help]                         display this help and exit | |
+| |                                             (default: false)           | |
+| | [-u],      [--usage]                        display the usage and exit | |
+| |                                             (default: false)           | |
+| | [-V],      [--version]                      display the version and    | |
+| |                                             exit (default: false)      | |
+| +------------------------------------------------------------------------+ |
++----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -675,46 +678,49 @@ test_number="${test_section}.18"
 test_type="help"
 cmd="bash test_basic.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_basic.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2                     |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [pos_1=                                     one positional argument with        | |
-| |     {1,2}]                                  default and choice (default: 2)     | |
-| | pos_2,                                      two positional arguments without    | |
-| |     pos_2                                   default or choice                   | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a, -A,    --var-1=VAL_1, --var-a=VAL_1     one value without default or choice | |
-| | -b, -B,    --var-2=VAL_2...,                at least one value without default  | |
-| |            --var-b=VAL_2...                 or choice                           | |
-| | -c, -C,    --var-3={A,B}...,                at least one value with choice      | |
-| |            --var-c={A,B}...                                                     | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| | [-d, -D],  [--var-4={A-C}], [--var-d={A-C}] one value with default and choice   | |
-| |                                             (default: "A")                      | |
-| | [-e, -E],  [--var-5=VAL_5], [--var-e=VAL_5] one value with default (default:    | |
-| |                                             "E")                                | |
-| | [-f, -F],  [--var-6, --var-f]               no value (flag) with default        | |
-| |                                             (default: false)                    | |
-| | [-g, -G],  [--var-7, --var-g]               (DEPRECATED) no value (flag) with   | |
-| |                                             default (default: true)             | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]                         display this help and exit          | |
-| |                                             (default: false)                    | |
-| | [-u],      [--usage]                        display the usage and exit          | |
-| |                                             (default: false)                    | |
-| | [-V],      [--version]                      display the version and exit        | |
-| |                                             (default: false)                    | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ---------------------------------------------------------------------+
+| Usage: test_basic.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2            |
+|                                                                            |
+| Mandatory arguments to long options are mandatory for short options too.   |
+|                                                                            |
+| +- Positional arguments -------------------------------------------------+ |
+| | [pos_1=                                     one positional argument    | |
+| |     {1,2}]                                  with default and choice    | |
+| |                                             (default: 2)               | |
+| | pos_2,                                      two positional arguments   | |
+| |     pos_2                                   without default or choice  | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Mandatory options ----------------------------------------------------+ |
+| | -a, -A,    --var-1=VAL_1, --var-a=VAL_1     one value without default  | |
+| |                                             or choice                  | |
+| | -b, -B,    --var-2=VAL_2...,                at least one value without | |
+| |            --var-b=VAL_2...                 default or choice          | |
+| | -c, -C,    --var-3={A,B}...,                at least one value with    | |
+| |            --var-c={A,B}...                 choice                     | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Optional options -----------------------------------------------------+ |
+| | [-d, -D],  [--var-4={A-C}], [--var-d={A-C}] one value with default and | |
+| |                                             choice (default: "A")      | |
+| | [-e, -E],  [--var-5=VAL_5], [--var-e=VAL_5] one value with default     | |
+| |                                             (default: "E")             | |
+| | [-f, -F],  [--var-6, --var-f]               no value (flag) with       | |
+| |                                             default (default: false)   | |
+| | [-g, -G],  [--var-7, --var-g]               (DEPRECATED) no value      | |
+| |                                             (flag) with default        | |
+| |                                             (default: true)            | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Help options ---------------------------------------------------------+ |
+| | [-h, -?],  [--help]                         display this help and exit | |
+| |                                             (default: false)           | |
+| | [-u],      [--usage]                        display the usage and exit | |
+| |                                             (default: false)           | |
+| | [-V],      [--version]                      display the version and    | |
+| |                                             exit (default: false)      | |
+| +------------------------------------------------------------------------+ |
++----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -837,37 +843,39 @@ test_number="${test_section}.6"
 test_type="help"
 cmd="bash test_short_options.sh -h"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_short_options.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2             |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [pos_1={1,2}]      one positional argument with default and choice (default: 2) | |
-| | pos_2,pos_2        two positional arguments without default or choice           | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a=VAL_1, -A=VAL_1 one value without default or choice                          | |
-| | -b=VAL_2...,       at least one value without default or choice                 | |
-| | -B=VAL_2...                                                                     | |
-| | -c={A,B}...,       at least one value with choice                               | |
-| | -C={A,B}...                                                                     | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| | [-d={A-C}],        one value with default and choice (default: "A")             | |
-| | [-D={A-C}]                                                                      | |
-| | [-e=VAL_5],        one value with default (default: "E")                        | |
-| | [-E=VAL_5]                                                                      | |
-| | [-f, -F]           no value (flag) with default (default: false)                | |
-| | [-g, -G]           (DEPRECATED) no value (flag) with default (default: true)    | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?]           display this help and exit (default: false)                  | |
-| | [-u]               display the usage and exit (default: false)                  | |
-| | [-V]               display the version and exit (default: false)                | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ---------------------------------------------------------------------+
+| Usage: test_short_options.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2    |
+|                                                                            |
+| +- Positional arguments -------------------------------------------------+ |
+| | [pos_1={1,2}]      one positional argument with default and choice     | |
+| |                    (default: 2)                                        | |
+| | pos_2,pos_2        two positional arguments without default or choice  | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Mandatory options ----------------------------------------------------+ |
+| | -a=VAL_1, -A=VAL_1 one value without default or choice                 | |
+| | -b=VAL_2...,       at least one value without default or choice        | |
+| | -B=VAL_2...                                                            | |
+| | -c={A,B}...,       at least one value with choice                      | |
+| | -C={A,B}...                                                            | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Optional options -----------------------------------------------------+ |
+| | [-d={A-C}],        one value with default and choice (default: "A")    | |
+| | [-D={A-C}]                                                             | |
+| | [-e=VAL_5],        one value with default (default: "E")               | |
+| | [-E=VAL_5]                                                             | |
+| | [-f, -F]           no value (flag) with default (default: false)       | |
+| | [-g, -G]           (DEPRECATED) no value (flag) with default (default: | |
+| |                    true)                                               | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Help options ---------------------------------------------------------+ |
+| | [-h, -?]           display this help and exit (default: false)         | |
+| | [-u]               display the usage and exit (default: false)         | |
+| | [-V]               display the version and exit (default: false)       | |
+| +------------------------------------------------------------------------+ |
++----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1042,39 +1050,43 @@ test_number="${test_section}.7"
 test_type="help"
 cmd="bash test_long_options.sh --help"
 output="$(cat << EOF
-+- Help -----------------------------------------------------------------------------+
-| Usage: test_long_options.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2             |
-|                                                                                    |
-| +- Positional arguments ---------------------------------------------------------+ |
-| | [pos_1={1,2}]                    one positional argument with default and      | |
-| |                                  choice (default: 2)                           | |
-| | pos_2,pos_2                      two positional arguments without default or   | |
-| |                                  choice                                        | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| +- Mandatory options ------------------------------------------------------------+ |
-| | --var-1=VAL_1, --var-a=VAL_1     one value without default or choice           | |
-| | --var-2=VAL_2...,                at least one value without default or choice  | |
-| | --var-b=VAL_2...                                                               | |
-| | --var-3={A,B}...,                at least one value with choice                | |
-| | --var-c={A,B}...                                                               | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| +- Optional options -------------------------------------------------------------+ |
-| | [--var-4={A-C}], [--var-d={A-C}] one value with default and choice (default:   | |
-| |                                  "A")                                          | |
-| | [--var-5=VAL_5], [--var-e=VAL_5] one value with default (default: "E")         | |
-| | [--var-6, --var-f]               no value (flag) with default (default: false) | |
-| | [--var-7, --var-g]               (DEPRECATED) no value (flag) with default     | |
-| |                                  (default: true)                               | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| +- Help options -----------------------------------------------------------------+ |
-| | [--help]                         display this help and exit (default: false)   | |
-| | [--usage]                        display the usage and exit (default: false)   | |
-| | [--version]                      display the version and exit (default: false) | |
-| +--------------------------------------------------------------------------------+ |
-+------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: test_long_options.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2      |
+|                                                                             |
+| +- Positional arguments --------------------------------------------------+ |
+| | [pos_1={1,2}]                    one positional argument with default   | |
+| |                                  and choice (default: 2)                | |
+| | pos_2,pos_2                      two positional arguments without       | |
+| |                                  default or choice                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Mandatory options -----------------------------------------------------+ |
+| | --var-1=VAL_1, --var-a=VAL_1     one value without default or choice    | |
+| | --var-2=VAL_2...,                at least one value without default or  | |
+| | --var-b=VAL_2...                 choice                                 | |
+| | --var-3={A,B}...,                at least one value with choice         | |
+| | --var-c={A,B}...                                                        | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Optional options ------------------------------------------------------+ |
+| | [--var-4={A-C}], [--var-d={A-C}] one value with default and choice      | |
+| |                                  (default: "A")                         | |
+| | [--var-5=VAL_5], [--var-e=VAL_5] one value with default (default: "E")  | |
+| | [--var-6, --var-f]               no value (flag) with default (default: | |
+| |                                  false)                                 | |
+| | [--var-7, --var-g]               (DEPRECATED) no value (flag) with      | |
+| |                                  default (default: true)                | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [--help]                         display this help and exit (default:   | |
+| |                                  false)                                 | |
+| | [--usage]                        display the usage and exit (default:   | |
+| |                                  false)                                 | |
+| | [--version]                      display the version and exit (default: | |
+| |                                  false)                                 | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1141,32 +1153,35 @@ test_number="${test_section}.4"
 test_type="help"
 cmd="bash test_keyword_arguments.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_keyword_arguments.sh [OPTIONS] ARGUMENTS                                |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    one value without default or choice                 | |
-| | -b,        --var-2=VAL_2... at least one value without default or choice        | |
-| | -c,        --var-3={A,B}... at least one value with choice                      | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| | [-d=                        one value with default and choice (default: "A")    | |
-| |     {A-C}]                                                                      | |
-| |            [--var-5=VAL_5]  one value with default (default: "E")               | |
-| | [-f],      [--var-6]        no value (flag) with default (default: false)       | |
-| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default (default: | |
-| |                             true)                                               | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         display this help and exit (default: false)         | |
-| | [-u],      [--usage]        display the usage and exit (default: false)         | |
-| | [-V],      [--version]      display the version and exit (default: false)       | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: test_keyword_arguments.sh [OPTIONS] ARGUMENTS                        |
+|                                                                             |
+| Mandatory arguments to long options are mandatory for short options too.    |
+|                                                                             |
+| +- Mandatory options -----------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    one value without default or choice         | |
+| | -b,        --var-2=VAL_2... at least one value without default or       | |
+| |                             choice                                      | |
+| | -c,        --var-3={A,B}... at least one value with choice              | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Optional options ------------------------------------------------------+ |
+| | [-d=                        one value with default and choice (default: | |
+| |     {A-C}]                  "A")                                        | |
+| |            [--var-5=VAL_5]  one value with default (default: "E")       | |
+| | [-f],      [--var-6]        no value (flag) with default (default:      | |
+| |                             false)                                      | |
+| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   | |
+| |                             (default: true)                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [-h, -?],  [--help]         display this help and exit (default: false) | |
+| | [-u],      [--usage]        display the usage and exit (default: false) | |
+| | [-V],      [--version]      display the version and exit (default:      | |
+| |                             false)                                      | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1236,22 +1251,22 @@ test_number="${test_section}.5"
 test_type="help"
 cmd="bash test_positional_arguments.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------+
-| Usage: test_positional_arguments.sh [pos_1] pos_2,pos_2                       |
-|                                                                               |
-| +- Positional arguments ----------------------------------------------------+ |
-| | [pos_1=                one positional argument with default and choice    | |
-| |     {1,2}]             (default: 2)                                       | |
-| | pos_2,                 two positional arguments without default or choice | |
-| |     pos_2                                                                 | |
-| +---------------------------------------------------------------------------+ |
-|                                                                               |
-| +- Help options ------------------------------------------------------------+ |
-| | [-h, -?],  [--help]    display this help and exit (default: false)        | |
-| | [-u],      [--usage]   display the usage and exit (default: false)        | |
-| | [-V],      [--version] display the version and exit (default: false)      | |
-| +---------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------+
++- Help ---------------------------------------------------------------------+
+| Usage: test_positional_arguments.sh [pos_1] pos_2,pos_2                    |
+|                                                                            |
+| +- Positional arguments -------------------------------------------------+ |
+| | [pos_1=                one positional argument with default and choice | |
+| |     {1,2}]             (default: 2)                                    | |
+| | pos_2,                 two positional arguments without default or     | |
+| |     pos_2              choice                                          | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Help options ---------------------------------------------------------+ |
+| | [-h, -?],  [--help]    display this help and exit (default: false)     | |
+| | [-u],      [--usage]   display the usage and exit (default: false)     | |
+| | [-V],      [--version] display the version and exit (default: false)   | |
+| +------------------------------------------------------------------------+ |
++----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1383,38 +1398,40 @@ test_number="${test_section}.8"
 test_type="help"
 cmd="bash test_subcommands.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_subcommands.sh [cmd_1 | cmd_2] [OPTIONS] ARGUMENTS -- [pos_1]           |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| +- Subcommands -------------------------------------------------------------------+ |
-| | cmd_1                       first subcommand                                    | |
-| | cmd_2                       second subcommand                                   | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [pos_1=                     one positional argument with default and choice     | |
-| |     {1,2}]                  (default: 2)                                        | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    one value without default or choice                 | |
-| | -b,        --var-2=VAL_2... at least one value without default or choice        | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| |            [--var-5=VAL_5]  one value with default (default: "E")               | |
-| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default (default: | |
-| |                             true)                                               | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         display this help and exit (default: false)         | |
-| | [-u],      [--usage]        display the usage and exit (default: false)         | |
-| | [-V],      [--version]      display the version and exit (default: false)       | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: test_subcommands.sh [cmd_1 | cmd_2] [OPTIONS] ARGUMENTS -- [pos_1]   |
+|                                                                             |
+| Mandatory arguments to long options are mandatory for short options too.    |
+|                                                                             |
+| +- Subcommands -----------------------------------------------------------+ |
+| | cmd_1                       first subcommand                            | |
+| | cmd_2                       second subcommand                           | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Positional arguments --------------------------------------------------+ |
+| | [pos_1=                     one positional argument with default and    | |
+| |     {1,2}]                  choice (default: 2)                         | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Mandatory options -----------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    one value without default or choice         | |
+| | -b,        --var-2=VAL_2... at least one value without default or       | |
+| |                             choice                                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Optional options ------------------------------------------------------+ |
+| |            [--var-5=VAL_5]  one value with default (default: "E")       | |
+| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   | |
+| |                             (default: true)                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [-h, -?],  [--help]         display this help and exit (default: false) | |
+| | [-u],      [--usage]        display the usage and exit (default: false) | |
+| | [-V],      [--version]      display the version and exit (default:      | |
+| |                             false)                                      | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1425,26 +1442,27 @@ test_number="${test_section}.9"
 test_type="help"
 cmd="bash test_subcommands.sh cmd_1 --help"
 output="$(cat << EOF
-+- Help ----------------------------------------------------------------------------+
-| Usage: test_subcommands.sh cmd_1 ARGUMENTS -- pos_2,pos_2                         |
-|                                                                                   |
-| Mandatory arguments to long options are mandatory for short options too.          |
-|                                                                                   |
-| +- Positional arguments --------------------------------------------------------+ |
-| | pos_2,                     two positional arguments without default or choice | |
-| |     pos_2                                                                     | |
-| +-------------------------------------------------------------------------------+ |
-|                                                                                   |
-| +- Mandatory options -----------------------------------------------------------+ |
-| | -c,       --var-3={A,B}... at least one value with choice                     | |
-| +-------------------------------------------------------------------------------+ |
-|                                                                                   |
-| +- Help options ----------------------------------------------------------------+ |
-| | [-h, -?], [--help]         display this help and exit (default: false)        | |
-| | [-u],     [--usage]        display the usage and exit (default: false)        | |
-| | [-V],     [--version]      display the version and exit (default: false)      | |
-| +-------------------------------------------------------------------------------+ |
-+-----------------------------------------------------------------------------------+
++- Help ---------------------------------------------------------------------+
+| Usage: test_subcommands.sh cmd_1 ARGUMENTS -- pos_2,pos_2                  |
+|                                                                            |
+| Mandatory arguments to long options are mandatory for short options too.   |
+|                                                                            |
+| +- Positional arguments -------------------------------------------------+ |
+| | pos_2,                     two positional arguments without default or | |
+| |     pos_2                  choice                                      | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Mandatory options ----------------------------------------------------+ |
+| | -c,       --var-3={A,B}... at least one value with choice              | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Help options ---------------------------------------------------------+ |
+| | [-h, -?], [--help]         display this help and exit (default: false) | |
+| | [-u],     [--usage]        display the usage and exit (default: false) | |
+| | [-V],     [--version]      display the version and exit (default:      | |
+| |                            false)                                      | |
+| +------------------------------------------------------------------------+ |
++----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1575,47 +1593,48 @@ test_number="${test_section}.4"
 test_type="help"
 cmd="bash test_arg_number.sh --help"
 output="$(cat << EOF
-+- Help -----------------------------------------------------------------------------+
-| Usage: test_arg_number.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2               |
-|                                                                                    |
-| Mandatory or optional arguments to long options are mandatory or optional for      |
-| short options too.                                                                 |
-|                                                                                    |
-| +- Positional arguments ---------------------------------------------------------+ |
-| | [pos_1=                                 one positional argument with default   | |
-| |     {1,2}]                              and choice (default: 2)                | |
-| | pos_2,                                  two positional arguments without       | |
-| |     pos_2                               default or choice                      | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| +- Mandatory options ------------------------------------------------------------+ |
-| | -a, -A,    --var-1=VAL_1, --var-a=VAL_1 one value without default or choice    | |
-| | -b, -B,    --var-2=VAL_2...,            at least one value without default or  | |
-| |            --var-b=VAL_2...             choice                                 | |
-| | -c, -C,    --var-3={A,B}...,            at least one value with choice         | |
-| |            --var-c={A,B}...                                                    | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| +- Optional options -------------------------------------------------------------+ |
-| | [-d, -D],  [--var-4[=VAL_4...]],        arbitrarily many values with default   | |
-| |            [--var-d[=VAL_4...]]         (default: "false")                     | |
-| | [-e, -E],  [--var-5[=VAL_5]],           one optional value with default        | |
-| |            [--var-e[=VAL_5]]            (default: "true")                      | |
-| | [-f, -F],  [--var-6, --var-f]           no value (flag) with default (default: | |
-| |                                         false)                                 | |
-| | [-g, -G],  [--var-7, --var-g]           (DEPRECATED) no value (flag) with      | |
-| |                                         default (default: true)                | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| +- Help options -----------------------------------------------------------------+ |
-| | [-h, -?],  [--help]                     display this help and exit (default:   | |
-| |                                         false)                                 | |
-| | [-u],      [--usage]                    display the usage and exit (default:   | |
-| |                                         false)                                 | |
-| | [-V],      [--version]                  display the version and exit (default: | |
-| |                                         false)                                 | |
-| +--------------------------------------------------------------------------------+ |
-+------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: test_arg_number.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2        |
+|                                                                             |
+| Mandatory or optional arguments to long options are mandatory or optional   |
+| for short options too.                                                      |
+|                                                                             |
+| +- Positional arguments --------------------------------------------------+ |
+| | [pos_1=                                 one positional argument with    | |
+| |     {1,2}]                              default and choice (default: 2) | |
+| | pos_2,                                  two positional arguments        | |
+| |     pos_2                               without default or choice       | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Mandatory options -----------------------------------------------------+ |
+| | -a, -A,    --var-1=VAL_1, --var-a=VAL_1 one value without default or    | |
+| |                                         choice                          | |
+| | -b, -B,    --var-2=VAL_2...,            at least one value without      | |
+| |            --var-b=VAL_2...             default or choice               | |
+| | -c, -C,    --var-3={A,B}...,            at least one value with choice  | |
+| |            --var-c={A,B}...                                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Optional options ------------------------------------------------------+ |
+| | [-d, -D],  [--var-4[=VAL_4...]],        arbitrarily many values with    | |
+| |            [--var-d[=VAL_4...]]         default (default: "false")      | |
+| | [-e, -E],  [--var-5[=VAL_5]],           one optional value with default | |
+| |            [--var-e[=VAL_5]]            (default: "true")               | |
+| | [-f, -F],  [--var-6, --var-f]           no value (flag) with default    | |
+| |                                         (default: false)                | |
+| | [-g, -G],  [--var-7, --var-g]           (DEPRECATED) no value (flag)    | |
+| |                                         with default (default: true)    | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [-h, -?],  [--help]                     display this help and exit      | |
+| |                                         (default: false)                | |
+| | [-u],      [--usage]                    display the usage and exit      | |
+| |                                         (default: false)                | |
+| | [-V],      [--version]                  display the version and exit    | |
+| |                                         (default: false)                | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1687,39 +1706,42 @@ test_number="${test_section}.4"
 test_type="help"
 cmd="bash test_hidden_arguments.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_hidden_arguments.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2          |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [pos_1=                     one positional argument with default and choice     | |
-| |     {1,2}]                  (default: 2)                                        | |
-| | pos_2,                      two positional arguments without default or choice  | |
-| |     pos_2                                                                       | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    one value without default or choice                 | |
-| | -b,        --var-2=VAL_2... at least one value without default or choice        | |
-| | -c,        --var-3={A,B}... at least one value with choice                      | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| | [-d=                        one value with default and choice (default: "A")    | |
-| |     {A-C}]                                                                      | |
-| |            [--var-5=VAL_5]  one value with default (default: "E")               | |
-| | [-f],      [--var-6]        no value (flag) with default (default: false)       | |
-| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default (default: | |
-| |                             true)                                               | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         display this help and exit (default: false)         | |
-| | [-u],      [--usage]        display the usage and exit (default: false)         | |
-| | [-V],      [--version]      display the version and exit (default: false)       | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: test_hidden_arguments.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2  |
+|                                                                             |
+| Mandatory arguments to long options are mandatory for short options too.    |
+|                                                                             |
+| +- Positional arguments --------------------------------------------------+ |
+| | [pos_1=                     one positional argument with default and    | |
+| |     {1,2}]                  choice (default: 2)                         | |
+| | pos_2,                      two positional arguments without default or | |
+| |     pos_2                   choice                                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Mandatory options -----------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    one value without default or choice         | |
+| | -b,        --var-2=VAL_2... at least one value without default or       | |
+| |                             choice                                      | |
+| | -c,        --var-3={A,B}... at least one value with choice              | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Optional options ------------------------------------------------------+ |
+| | [-d=                        one value with default and choice (default: | |
+| |     {A-C}]                  "A")                                        | |
+| |            [--var-5=VAL_5]  one value with default (default: "E")       | |
+| | [-f],      [--var-6]        no value (flag) with default (default:      | |
+| |                             false)                                      | |
+| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   | |
+| |                             (default: true)                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [-h, -?],  [--help]         display this help and exit (default: false) | |
+| | [-u],      [--usage]        display the usage and exit (default: false) | |
+| | [-V],      [--version]      display the version and exit (default:      | |
+| |                             false)                                      | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1790,39 +1812,42 @@ test_number="${test_section}.4"
 test_type="help"
 cmd="bash test_config_file.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_config_file.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2               |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [pos_1=                     one positional argument with default and choice     | |
-| |     {1,2}]                  (default: 2)                                        | |
-| | pos_2,                      two positional arguments without default or choice  | |
-| |     pos_2                                                                       | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    one value without default or choice                 | |
-| | -b,        --var-2=VAL_2... at least one value without default or choice        | |
-| | -c,        --var-3={A,B}... at least one value with choice                      | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| | [-d=                        one value with default and choice (default: "A")    | |
-| |     {A-C}]                                                                      | |
-| |            [--var-5=VAL_5]  one value with default (default: "E")               | |
-| | [-f],      [--var-6]        no value (flag) with default (default: false)       | |
-| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default (default: | |
-| |                             true)                                               | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         display this help and exit (default: false)         | |
-| | [-u],      [--usage]        display the usage and exit (default: false)         | |
-| | [-V],      [--version]      display the version and exit (default: false)       | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: test_config_file.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2       |
+|                                                                             |
+| Mandatory arguments to long options are mandatory for short options too.    |
+|                                                                             |
+| +- Positional arguments --------------------------------------------------+ |
+| | [pos_1=                     one positional argument with default and    | |
+| |     {1,2}]                  choice (default: 2)                         | |
+| | pos_2,                      two positional arguments without default or | |
+| |     pos_2                   choice                                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Mandatory options -----------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    one value without default or choice         | |
+| | -b,        --var-2=VAL_2... at least one value without default or       | |
+| |                             choice                                      | |
+| | -c,        --var-3={A,B}... at least one value with choice              | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Optional options ------------------------------------------------------+ |
+| | [-d=                        one value with default and choice (default: | |
+| |     {A-C}]                  "A")                                        | |
+| |            [--var-5=VAL_5]  one value with default (default: "E")       | |
+| | [-f],      [--var-6]        no value (flag) with default (default:      | |
+| |                             false)                                      | |
+| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   | |
+| |                             (default: true)                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [-h, -?],  [--help]         display this help and exit (default: false) | |
+| | [-u],      [--usage]        display the usage and exit (default: false) | |
+| | [-V],      [--version]      display the version and exit (default:      | |
+| |                             false)                                      | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1893,39 +1918,42 @@ test_number="${test_section}.4"
 test_type="help"
 cmd="bash test_arg_def_file.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_arg_def_file.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2              |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [pos_1=                     one positional argument with default and choice     | |
-| |     {1,2}]                  (default: 2)                                        | |
-| | pos_2,                      two positional arguments without default or choice  | |
-| |     pos_2                                                                       | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    one value without default or choice                 | |
-| | -b,        --var-2=VAL_2... at least one value without default or choice        | |
-| | -c,        --var-3={A,B}... at least one value with choice                      | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| | [-d=                        one value with default and choice (default: "A")    | |
-| |     {A-C}]                                                                      | |
-| |            [--var-5=VAL_5]  one value with default (default: "E")               | |
-| | [-f],      [--var-6]        no value (flag) with default (default: false)       | |
-| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default (default: | |
-| |                             true)                                               | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         display this help and exit (default: false)         | |
-| | [-u],      [--usage]        display the usage and exit (default: false)         | |
-| | [-V],      [--version]      display the version and exit (default: false)       | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: test_arg_def_file.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2      |
+|                                                                             |
+| Mandatory arguments to long options are mandatory for short options too.    |
+|                                                                             |
+| +- Positional arguments --------------------------------------------------+ |
+| | [pos_1=                     one positional argument with default and    | |
+| |     {1,2}]                  choice (default: 2)                         | |
+| | pos_2,                      two positional arguments without default or | |
+| |     pos_2                   choice                                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Mandatory options -----------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    one value without default or choice         | |
+| | -b,        --var-2=VAL_2... at least one value without default or       | |
+| |                             choice                                      | |
+| | -c,        --var-3={A,B}... at least one value with choice              | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Optional options ------------------------------------------------------+ |
+| | [-d=                        one value with default and choice (default: | |
+| |     {A-C}]                  "A")                                        | |
+| |            [--var-5=VAL_5]  one value with default (default: "E")       | |
+| | [-f],      [--var-6]        no value (flag) with default (default:      | |
+| |                             false)                                      | |
+| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   | |
+| |                             (default: true)                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [-h, -?],  [--help]         display this help and exit (default: false) | |
+| | [-u],      [--usage]        display the usage and exit (default: false) | |
+| | [-V],      [--version]      display the version and exit (default:      | |
+| |                             false)                                      | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1996,44 +2024,47 @@ test_number="${test_section}.4"
 test_type="help"
 cmd="bash test_help_file.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| A brief header summarizes the way how to interpret the help message.                |
-| Usage: test_help_file.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2                 |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| The following arguments are positional:                                             |
-| +---------------------------------------------------------------------------------+ |
-| | [pos_1=                     one positional argument with default and choice     | |
-| |     {1,2}]                  (default: 2)                                        | |
-| | pos_2,                      two positional arguments without default or choice  | |
-| |     pos_2                                                                       | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| The following options have no default value:                                        |
-| +---------------------------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    one value without default or choice                 | |
-| | -b,        --var-2=VAL_2... at least one value without default or choice        | |
-| | -c,        --var-3={A,B}... at least one value with choice                      | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| The following options have a default value:                                         |
-| +---------------------------------------------------------------------------------+ |
-| | [-d=                        one value with default and choice (default: "A")    | |
-| |     {A-C}]                                                                      | |
-| |            [--var-5=VAL_5]  one value with default (default: "E")               | |
-| | [-f],      [--var-6]        no value (flag) with default (default: false)       | |
-| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default (default: | |
-| |                             true)                                               | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| There are always three options for the help messages:                               |
-| +---------------------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         display this help and exit (default: false)         | |
-| | [-u],      [--usage]        display the usage and exit (default: false)         | |
-| | [-V],      [--version]      display the version and exit (default: false)       | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| A brief header summarizes the way how to interpret the help message.        |
+| Usage: test_help_file.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2         |
+|                                                                             |
+| Mandatory arguments to long options are mandatory for short options too.    |
+|                                                                             |
+| The following arguments are positional:                                     |
+| +-------------------------------------------------------------------------+ |
+| | [pos_1=                     one positional argument with default and    | |
+| |     {1,2}]                  choice (default: 2)                         | |
+| | pos_2,                      two positional arguments without default or | |
+| |     pos_2                   choice                                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| The following options have no default value:                                |
+| +-------------------------------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    one value without default or choice         | |
+| | -b,        --var-2=VAL_2... at least one value without default or       | |
+| |                             choice                                      | |
+| | -c,        --var-3={A,B}... at least one value with choice              | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| The following options have a default value:                                 |
+| +-------------------------------------------------------------------------+ |
+| | [-d=                        one value with default and choice (default: | |
+| |     {A-C}]                  "A")                                        | |
+| |            [--var-5=VAL_5]  one value with default (default: "E")       | |
+| | [-f],      [--var-6]        no value (flag) with default (default:      | |
+| |                             false)                                      | |
+| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   | |
+| |                             (default: true)                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| There are always three options for the help messages:                       |
+| +-------------------------------------------------------------------------+ |
+| | [-h, -?],  [--help]         display this help and exit (default: false) | |
+| | [-u],      [--usage]        display the usage and exit (default: false) | |
+| | [-V],      [--version]      display the version and exit (default:      | |
+| |                             false)                                      | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -2140,39 +2171,42 @@ test_number="${test_section}.5"
 test_type="help"
 cmd="bash test_style_file.sh --help"
 output="$(cat << EOF
-╭─ Help ──────────────────────────────────────────────────────────────────────────╮
-│ Usage: test_style_file.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2            │
-│                                                                                 │
-│ Mandatory arguments to long options are mandatory for short options too.        │
-│                                                                                 │
-│ ╭─ Positional arguments ──────────────────────────────────────────────────────╮ │
-│ │ [pos_1=                     one positional argument with default and choice │ │
-│ │     {1,2}]                  (default: 2)                                    │ │
-│ │ pos_2,                      two positional arguments without default or     │ │
-│ │     pos_2                   choice                                          │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────╯ │
-│                                                                                 │
-│ ╭─ Mandatory options ─────────────────────────────────────────────────────────╮ │
-│ │ -a,        --var-1=VAL_1    one value without default or choice             │ │
-│ │ -b,        --var-2=VAL_2... at least one value without default or choice    │ │
-│ │ -c,        --var-3={A,B}... at least one value with choice                  │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────╯ │
-│                                                                                 │
-│ ╭─ Optional options ──────────────────────────────────────────────────────────╮ │
-│ │ [-d=                        one value with default and choice (default:     │ │
-│ │     {A-C}]                  "A")                                            │ │
-│ │            [--var-5=VAL_5]  one value with default (default: "E")           │ │
-│ │ [-f],      [--var-6]        no value (flag) with default (default: false)   │ │
-│ │ [-g],      [--var-7]        (DEPRECATED) no value (flag) with default       │ │
-│ │                             (default: true)                                 │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────╯ │
-│                                                                                 │
-│ ╭─ Help options ──────────────────────────────────────────────────────────────╮ │
-│ │ [-h, -?],  [--help]         display this help and exit (default: false)     │ │
-│ │ [-u],      [--usage]        display the usage and exit (default: false)     │ │
-│ │ [-V],      [--version]      display the version and exit (default: false)   │ │
-│ ╰─────────────────────────────────────────────────────────────────────────────╯ │
-╰─────────────────────────────────────────────────────────────────────────────────╯
+╭─ Help ──────────────────────────────────────────────────────────────────────╮
+│ Usage: test_style_file.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2        │
+│                                                                             │
+│ Mandatory arguments to long options are mandatory for short options too.    │
+│                                                                             │
+│ ╭─ Positional arguments ──────────────────────────────────────────────────╮ │
+│ │ [pos_1=                     one positional argument with default and    │ │
+│ │     {1,2}]                  choice (default: 2)                         │ │
+│ │ pos_2,                      two positional arguments without default or │ │
+│ │     pos_2                   choice                                      │ │
+│ ╰─────────────────────────────────────────────────────────────────────────╯ │
+│                                                                             │
+│ ╭─ Mandatory options ─────────────────────────────────────────────────────╮ │
+│ │ -a,        --var-1=VAL_1    one value without default or choice         │ │
+│ │ -b,        --var-2=VAL_2... at least one value without default or       │ │
+│ │                             choice                                      │ │
+│ │ -c,        --var-3={A,B}... at least one value with choice              │ │
+│ ╰─────────────────────────────────────────────────────────────────────────╯ │
+│                                                                             │
+│ ╭─ Optional options ──────────────────────────────────────────────────────╮ │
+│ │ [-d=                        one value with default and choice (default: │ │
+│ │     {A-C}]                  "A")                                        │ │
+│ │            [--var-5=VAL_5]  one value with default (default: "E")       │ │
+│ │ [-f],      [--var-6]        no value (flag) with default (default:      │ │
+│ │                             false)                                      │ │
+│ │ [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   │ │
+│ │                             (default: true)                             │ │
+│ ╰─────────────────────────────────────────────────────────────────────────╯ │
+│                                                                             │
+│ ╭─ Help options ──────────────────────────────────────────────────────────╮ │
+│ │ [-h, -?],  [--help]         display this help and exit (default: false) │ │
+│ │ [-u],      [--usage]        display the usage and exit (default: false) │ │
+│ │ [-V],      [--version]      display the version and exit (default:      │ │
+│ │                             false)                                      │ │
+│ ╰─────────────────────────────────────────────────────────────────────────╯ │
+╰─────────────────────────────────────────────────────────────────────────────╯
 EOF
 )"
 error=""
@@ -2297,46 +2331,49 @@ test_number="${test_section}.7"
 test_type="help"
 cmd="LANG=en_US.UTF-8 bash test_localization.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| A brief header summarizes the way how to interpret the help message.                |
-| Usage: test_localization.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2              |
-|                                                                                     |
-| Command-line program.                                                               |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| The following arguments are positional:                                             |
-| +---------------------------------------------------------------------------------+ |
-| | [pos_1=                     one positional argument with default and choice     | |
-| |     {1,2}]                  (default: 2)                                        | |
-| | pos_2,                      two positional arguments without default or choice  | |
-| |     pos_2                                                                       | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| The following options have no default value:                                        |
-| +---------------------------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    one value without default or choice                 | |
-| | -b,        --var-2=VAL_2... at least one value without default or choice        | |
-| | -c,        --var-3={A,B}... at least one value with choice                      | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| The following options have a default value:                                         |
-| +---------------------------------------------------------------------------------+ |
-| | [-d=                        one value with default and choice (default: "A")    | |
-| |     {A-C}]                                                                      | |
-| |            [--var-5=VAL_5]  one value with default (default: "E")               | |
-| | [-f],      [--var-6]        no value (flag) with default (default: false)       | |
-| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default (default: | |
-| |                             true)                                               | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| There are always three options for the help messages:                               |
-| +---------------------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         display this help and exit (default: false)         | |
-| | [-u],      [--usage]        display the usage and exit (default: false)         | |
-| | [-V],      [--version]      display the version and exit (default: false)       | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| A brief header summarizes the way how to interpret the help message.        |
+| Usage: test_localization.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2      |
+|                                                                             |
+| Command-line program.                                                       |
+|                                                                             |
+| Mandatory arguments to long options are mandatory for short options too.    |
+|                                                                             |
+| The following arguments are positional:                                     |
+| +-------------------------------------------------------------------------+ |
+| | [pos_1=                     one positional argument with default and    | |
+| |     {1,2}]                  choice (default: 2)                         | |
+| | pos_2,                      two positional arguments without default or | |
+| |     pos_2                   choice                                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| The following options have no default value:                                |
+| +-------------------------------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    one value without default or choice         | |
+| | -b,        --var-2=VAL_2... at least one value without default or       | |
+| |                             choice                                      | |
+| | -c,        --var-3={A,B}... at least one value with choice              | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| The following options have a default value:                                 |
+| +-------------------------------------------------------------------------+ |
+| | [-d=                        one value with default and choice (default: | |
+| |     {A-C}]                  "A")                                        | |
+| |            [--var-5=VAL_5]  one value with default (default: "E")       | |
+| | [-f],      [--var-6]        no value (flag) with default (default:      | |
+| |                             false)                                      | |
+| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   | |
+| |                             (default: true)                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| There are always three options for the help messages:                       |
+| +-------------------------------------------------------------------------+ |
+| | [-h, -?],  [--help]         display this help and exit (default: false) | |
+| | [-u],      [--usage]        display the usage and exit (default: false) | |
+| | [-V],      [--version]      display the version and exit (default:      | |
+| |                             false)                                      | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -2347,48 +2384,53 @@ test_number="${test_section}.8"
 test_type="help"
 cmd="LANG=de_DE.UTF-8 bash test_localization.sh --help"
 output="$(cat << EOF
-+- Help -----------------------------------------------------------------------------+
-| Eine kurze Kopfzeile fasst zusammen, wie die Hilfe-Meldung zu interpretieren       |
-| ist.                                                                               |
-| Aufruf: test_localization.sh [OPTIONEN] ARGUMENTE -- [pos_1] pos_2,pos_2           |
-|                                                                                    |
-| Kommandozeilenprogramm.                                                            |
-|                                                                                    |
-| Erforderliche Argumente für lange Optionen sind auch für kurze Optionen            |
-| erforderlich.                                                                      |
-|                                                                                    |
-| Die folgenden Argumente sind positional:                                           |
-| +--------------------------------------------------------------------------------+ |
-| | [pos_1=                     ein positionales Argument mit Vorgabe und Auswahl  | |
-| |     {1,2}]                  (Vorgabe: 2)                                       | |
-| | pos_2,                      zwei positionale Argumente ohne Vorgabe oder       | |
-| |     pos_2                   Auswahl                                            | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| Die folgenden Optionen haben keinen Vorgabewert:                                   |
-| +--------------------------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    ein Wert ohne Vorgabe oder Auswahl                 | |
-| | -b,        --var-2=VAL_2... mindestens ein Wert ohne Vorgabe oder Auswahl      | |
-| | -c,        --var-3={A,B}... mindestens ein Wert mit Auswahl                    | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| Die folgenden Optionen haben einen Vorgabewert:                                    |
-| +--------------------------------------------------------------------------------+ |
-| | [-d=                        ein Wert mit Vorgabe und Auswahl (Vorgabe: "A")    | |
-| |     {A-C}]                                                                     | |
-| |            [--var-5=VAL_5]  ein Wert mit Vorgabe (Vorgabe: "E")                | |
-| | [-f],      [--var-6]        kein Wert (Flag) mit Vorgabe (Vorgabe: falsch)     | |
-| | [-g],      [--var-7]        (VERALTET) kein Wert (Flag) mit Vorgabe (Vorgabe:  | |
-| |                             wahr)                                              | |
-| +--------------------------------------------------------------------------------+ |
-|                                                                                    |
-| Es gibt grundsätzlich drei Optionen für die Hilfe-Meldungen:                       |
-| +--------------------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         diese Hilfe anzeigen und beenden (Vorgabe: falsch) | |
-| | [-u],      [--usage]        den Aufruf anzeigen und beenden (Vorgabe: falsch)  | |
-| | [-V],      [--version]      die Version anzeigen und beenden (Vorgabe: falsch) | |
-| +--------------------------------------------------------------------------------+ |
-+------------------------------------------------------------------------------------+
++- Help ---------------------------------------------------------------------+
+| Eine kurze Kopfzeile fasst zusammen, wie die Hilfe-Meldung zu              |
+| interpretieren ist.                                                        |
+| Aufruf: test_localization.sh [OPTIONEN] ARGUMENTE -- [pos_1] pos_2,pos_2   |
+|                                                                            |
+| Kommandozeilenprogramm.                                                    |
+|                                                                            |
+| Erforderliche Argumente für lange Optionen sind auch für kurze Optionen    |
+| erforderlich.                                                              |
+|                                                                            |
+| Die folgenden Argumente sind positional:                                   |
+| +------------------------------------------------------------------------+ |
+| | [pos_1=                     ein positionales Argument mit Vorgabe und  | |
+| |     {1,2}]                  Auswahl (Vorgabe: 2)                       | |
+| | pos_2,                      zwei positionale Argumente ohne Vorgabe    | |
+| |     pos_2                   oder Auswahl                               | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| Die folgenden Optionen haben keinen Vorgabewert:                           |
+| +------------------------------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    ein Wert ohne Vorgabe oder Auswahl         | |
+| | -b,        --var-2=VAL_2... mindestens ein Wert ohne Vorgabe oder      | |
+| |                             Auswahl                                    | |
+| | -c,        --var-3={A,B}... mindestens ein Wert mit Auswahl            | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| Die folgenden Optionen haben einen Vorgabewert:                            |
+| +------------------------------------------------------------------------+ |
+| | [-d=                        ein Wert mit Vorgabe und Auswahl (Vorgabe: | |
+| |     {A-C}]                  "A")                                       | |
+| |            [--var-5=VAL_5]  ein Wert mit Vorgabe (Vorgabe: "E")        | |
+| | [-f],      [--var-6]        kein Wert (Flag) mit Vorgabe (Vorgabe:     | |
+| |                             falsch)                                    | |
+| | [-g],      [--var-7]        (VERALTET) kein Wert (Flag) mit Vorgabe    | |
+| |                             (Vorgabe: wahr)                            | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| Es gibt grundsätzlich drei Optionen für die Hilfe-Meldungen:               |
+| +------------------------------------------------------------------------+ |
+| | [-h, -?],  [--help]         diese Hilfe anzeigen und beenden (Vorgabe: | |
+| |                             falsch)                                    | |
+| | [-u],      [--usage]        den Aufruf anzeigen und beenden (Vorgabe:  | |
+| |                             falsch)                                    | |
+| | [-V],      [--version]      die Version anzeigen und beenden (Vorgabe: | |
+| |                             falsch)                                    | |
+| +------------------------------------------------------------------------+ |
++----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -2471,39 +2513,42 @@ test_number="${test_section}.4"
 test_type="help"
 cmd="dash test_pipeline.sh --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: test_pipeline.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2                  |
-|                                                                                     |
-| Mandatory arguments to long options are mandatory for short options too.            |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [pos_1=                     one positional argument with default and choice     | |
-| |     {1,2}]                  (default: 2)                                        | |
-| | pos_2,                      two positional arguments without default or choice  | |
-| |     pos_2                                                                       | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Mandatory options -------------------------------------------------------------+ |
-| | -a,        --var-1=VAL_1    one value without default or choice                 | |
-| | -b,        --var-2=VAL_2... at least one value without default or choice        | |
-| | -c,        --var-3={A,B}... at least one value with choice                      | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Optional options --------------------------------------------------------------+ |
-| | [-d=                        one value with default and choice (default: "A")    | |
-| |     {A-C}]                                                                      | |
-| |            [--var-5=VAL_5]  one value with default (default: "E")               | |
-| | [-f],      [--var-6]        no value (flag) with default (default: false)       | |
-| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default (default: | |
-| |                             true)                                               | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [-h, -?],  [--help]         display this help and exit (default: false)         | |
-| | [-u],      [--usage]        display the usage and exit (default: false)         | |
-| | [-V],      [--version]      display the version and exit (default: false)       | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: test_pipeline.sh [OPTIONS] ARGUMENTS -- [pos_1] pos_2,pos_2          |
+|                                                                             |
+| Mandatory arguments to long options are mandatory for short options too.    |
+|                                                                             |
+| +- Positional arguments --------------------------------------------------+ |
+| | [pos_1=                     one positional argument with default and    | |
+| |     {1,2}]                  choice (default: 2)                         | |
+| | pos_2,                      two positional arguments without default or | |
+| |     pos_2                   choice                                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Mandatory options -----------------------------------------------------+ |
+| | -a,        --var-1=VAL_1    one value without default or choice         | |
+| | -b,        --var-2=VAL_2... at least one value without default or       | |
+| |                             choice                                      | |
+| | -c,        --var-3={A,B}... at least one value with choice              | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Optional options ------------------------------------------------------+ |
+| | [-d=                        one value with default and choice (default: | |
+| |     {A-C}]                  "A")                                        | |
+| |            [--var-5=VAL_5]  one value with default (default: "E")       | |
+| | [-f],      [--var-6]        no value (flag) with default (default:      | |
+| |                             false)                                      | |
+| | [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   | |
+| |                             (default: true)                             | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [-h, -?],  [--help]         display this help and exit (default: false) | |
+| | [-u],      [--usage]        display the usage and exit (default: false) | |
+| | [-V],      [--version]      display the version and exit (default:      | |
+| |                             false)                                      | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -2521,13 +2566,13 @@ test_type="error"
 cmd="bash ../argparser"
 output=""
 error="$(cat << EOF
-+- Error ------------------------------------------------------------------------+
-| argparser: Calling (instead of sourcing) the Argparser requires the arguments  |
-|            definition to be provided through STDIN, separated by newlines.     |
-|            Either pipe to the Argparser or use process substitution to give    |
-|            input.  Alternatively, try "argparser --help" to get a help message |
-|            with further information.                                           |
-+--------------------------------------------------------------------------------+
++- Error --------------------------------------------------------------------+
+| argparser: Calling (instead of sourcing) the Argparser requires the        |
+|            arguments definition to be provided through STDIN, separated by |
+|            newlines.  Either pipe to the Argparser or use process          |
+|            substitution to give input.  Alternatively, try "argparser      |
+|            --help" to get a help message with further information.         |
++----------------------------------------------------------------------------+
 EOF
 )"
 print_diff "${cmd}" "${output}" "${error}"
@@ -2633,211 +2678,254 @@ test_number="${test_section}.4"
 test_type="help"
 cmd="bash ../argparser --help"
 output="$(cat << EOF
-+- Help ------------------------------------------------------------------------------+
-| Usage: argparser [OPTIONS] [--] [command_line]                                      |
-|                                                                                     |
-| +- Positional arguments ----------------------------------------------------------+ |
-| | [command_line...]                the indexed array in which the Argparser       | |
-| |                                  stores the script's command line upon parsing  | |
-| |                                  its own arguments (default: "--")              | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Error/warning message options -------------------------------------------------+ |
-| | [--error-exit-code=INT]          the exit code when errors occurred upon        | |
-| |                                  parsing (default: 1)                           | |
-| | [--silence-errors]               silence the emission (output) of error         | |
-| |                                  messages (default: false)                      | |
-| | [--silence-warnings]             silence the emission (output) of warning       | |
-| |                                  messages (default: false)                      | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- General options ---------------------------------------------------------------+ |
-| | [--add-help]                     add ARGPARSER_HELP_OPTIONS as flags to call    | |
-| |                                  the help message (default: true)               | |
-| | [--add-usage]                    add ARGPARSER_USAGE_OPTIONS as flags to call   | |
-| |                                  the usage message (default: true)              | |
-| | [--add-version]                  add ARGPARSER_VERSION_OPTIONS as flags to call | |
-| |                                  the version message (default: true)            | |
-| | [--arg-def-file=FILE]            the path to a file holding the definition of   | |
-| |                                  the arguments (default: "''")                  | |
-| | [--arg-delimiter-1=CHAR]         the primary delimiter that separates the       | |
-| |                                  fields in the arguments definition (default:   | |
-| |                                  "|")                                           | |
-| | [--arg-delimiter-2=CHAR]         the secondary delimiter that separates the     | |
-| |                                  elements of sequences in the arguments         | |
-| |                                  definition (default: ",")                      | |
-| | [--check-arg-def]                check if the arguments definition is           | |
-| |                                  consistent (default: false)                    | |
-| | [--check-env-vars]               check if the Argparser environment variables   | |
-| |                                  accord to their definition (default: false)    | |
-| | [--config-file=FILE]             the path to a file holding the Argparser       | |
-| |                                  configuration (default: "''")                  | |
-| | [--create-arg-def]               create the arguments definition for a script   | |
-| |                                  (default: false)                               | |
-| | [--read-args]                    read the arguments and parse them to           | |
-| |                                  ARGPARSER_ARG_ARRAY_NAME (default: true)       | |
-| | [--script-name=NAME]             the script's name for the help, usage,         | |
-| |                                  version, error, and warning messages (default: | |
-| |                                  "''")                                          | |
-| | [--set-args]                     set the arguments from                         | |
-| |                                  ARGPARSER_ARG_ARRAY_NAME as variables in the   | |
-| |                                  script's scope (default: true)                 | |
-| | [--set-arrays]                   set arguments intended to have multiple values | |
-| |                                  as indexed array (default: true)               | |
-| | [--unset-args]                   unset (remove) all command-line arguments      | |
-| |                                  given to the script (default: true)            | |
-| | [--unset-env-vars]               unset (remove) the Argparser environment       | |
-| |                                  variables from the environment (default: true) | |
-| | [--unset-functions]              unset (remove) the Argparser functions from    | |
-| |                                  the environment (default: true)                | |
-| | [--write-args]                   write the arguments from                       | |
-| |                                  ARGPARSER_ARG_ARRAY_NAME to STDOUT (default:   | |
-| |                                  false)                                         | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help/usage message options ----------------------------------------------------+ |
-| | [--help-arg-group=NAME]          the name of the argument group holding all     | |
-| |                                  help options, i.e., --help, --usage, and       | |
-| |                                  --version (default: "Help options")            | |
-| | [--help-description=TEXT]        the script's description (purpose) to show in  | |
-| |                                  help message (default: "''")                   | |
-| | [--help-exit-code=INT]           the exit code for help messages (default: 0)   | |
-| | [--help-file=FILE]               the path to a file holding the extended help   | |
-| |                                  message (default: "''")                        | |
-| | [--help-file-include-char=CHAR]  the character that introduces an include       | |
-| |                                  directive in an ARGPARSER_HELP_FILE (default:  | |
-| |                                  "@")                                           | |
-| | [--help-file-keep-comments]      keep commented lines in the help file          | |
-| |                                  (default: false)                               | |
-| | [--help-options=OPTION...]       the short and long option names to invoke the  | |
-| |                                  help message (default: "h","?","help")         | |
-| | [--positional-arg-group=NAME]    the name of the argument group holding all     | |
-| |                                  positional arguments (default: "Positional     | |
-| |                                  arguments")                                    | |
-| | [--subcommand-group=NAME]        the name of the argument group holding all     | |
-| |                                  subcommands (default: "Subcommands")           | |
-| | [--usage-exit-code=INT]          the exit code for usage messages (default: 0)  | |
-| | [--usage-file=FILE]              the path to a file holding the extended usage  | |
-| |                                  message (default: "''")                        | |
-| | [--usage-file-include-char=CHAR] the character that introduces an include       | |
-| |                                  directive in an ARGPARSER_USAGE_FILE (default: | |
-| |                                  "@")                                           | |
-| | [--usage-file-keep-comments]     keep commented lines in the usage file         | |
-| |                                  (default: false)                               | |
-| | [--usage-message-option-type=    use short or long option names in usage        | |
-| |     {long,short}]                messages (default: "short")                    | |
-| | [--usage-message-orientation=    output the positional and keyword arguments in | |
-| |     {row,column}]                usage messages in a row or in a column         | |
-| |                                  (default: "row")                               | |
-| | [--usage-options=OPTION...]      the short and long option names to invoke the  | |
-| |                                  usage message (default: "u","usage")           | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Localization options ----------------------------------------------------------+ |
-| | [--language=LANG]                the language in which to localize the help and | |
-| |                                  usage messages (default: "en")                 | |
-| | [--translation-file=FILE]        the path to a simplified YAML file holding the | |
-| |                                  translation to ARGPARSER_LANGUAGE (default:    | |
-| |                                  "''")                                          | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Miscellaneous options ---------------------------------------------------------+ |
-| | [--debug]                        (EXPERT OPTION) run the Argparser in debug     | |
-| |                                  mode, writing the stack trace for each command | |
-| |                                  to STDERR (default: false)                     | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Parsing options ---------------------------------------------------------------+ |
-| | [--allow-arg-intermixing]        allow the user to intermix positional and      | |
-| |                                  keyword arguments (default: true)              | |
-| | [--allow-flag-inversion]         allow the user to invert flags by prefixing    | |
-| |                                  them with "+" (short options) or "++" (long    | |
-| |                                  options) (default: true)                       | |
-| | [--allow-flag-negation]          allow the user to negate long-option flags by  | |
-| |                                  prefixing them with one of the                 | |
-| |                                  "ARGPARSER_FLAG_NEGATION_PREFIXES" (default:   | |
-| |                                  true)                                          | |
-| | [--allow-option-abbreviation]    allow the user to give long option names in    | |
-| |                                  abbreviated form (default: false)              | |
-| | [--allow-option-merging]         allow the user to give short option names in   | |
-| |                                  merged (concatenated) form (default: false)    | |
-| | [--allow-positional-delimiter-   allow the user to mark the end of the          | |
-| |     end]                         positional-arguments-only part by a doubled    | |
-| |                                  plus sign ("++") (default: true)               | |
-| | [--allow-positional-delimiter-   allow the user to mark the start of the        | |
-| |     start]                       positional-arguments-only part by a doubled    | |
-| |                                  hyphen ("--") (default: true)                  | |
-| | [--arg-array-name=NAME]          the indexed array for the raw arguments and    | |
-| |                                  the associative array for the parsed arguments | |
-| |                                  (default: "args")                              | |
-| | [--count-flags]                  count flags instead of setting them to "true"  | |
-| |                                  or "false" based on the last prefix used on    | |
-| |                                  the command line (default: false)              | |
-| | [--flag-negation-prefixes=       the prefixes to consider as negating           | |
-| |     PREFIX...]                   long-option flags (default: "no")              | |
-| | [--use-long-options]             use the long option names for parsing          | |
-| |                                  (default: true)                                | |
-| | [--use-short-options]            use the short option names for parsing         | |
-| |                                  (default: true)                                | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Stylization options -----------------------------------------------------------+ |
-| | [--error-style=STYLE...]         (DEPRECATED) the color and style specification | |
-| |                                  for error messages, deprecated in favor of     | |
-| |                                  "--style-file=FILE" (default:                  | |
-| |                                  "red","bold","reverse")                        | |
-| | [--help-style=STYLE...]          (DEPRECATED) the color and style specification | |
-| |                                  for help messages, deprecated in favor of      | |
-| |                                  "--style-file=FILE" (default: "italic")        | |
-| | [--max-col-width-1=INT]          the maximum column width of the first column   | |
-| |                                  in the help message (default: 9)               | |
-| | [--max-col-width-2=INT]          the maximum column width of the second column  | |
-| |                                  in the help message (default: 33)              | |
-| | [--max-col-width-3=INT]          the maximum column width of the third column   | |
-| |                                  in the help message (default: 0)               | |
-| | [--max-width=INT]                the maximum width of the help message          | |
-| |                                  (default: 79)                                  | |
-| | [--style-file=FILE]              the path to a file holding the style           | |
-| |                                  definitions for the messages (default: "''")   | |
-| | [--usage-style=STYLE...]         (DEPRECATED) the color and style specification | |
-| |                                  for usage messages, deprecated in favor of     | |
-| |                                  "--style-file=FILE" (default: "italic")        | |
-| | [--use-colors]                   colorize the help, usage, version, error, and  | |
-| |                                  warning messages, applied in conjunction with  | |
-| |                                  "--use-styles" (default: true)                 | |
-| | [--use-styles=                   use the colors and styles "always", "never",   | |
-| |     {always,never,file,tty}]     or only when STDOUT/STDERR is ("tty") or is    | |
-| |                                  not ("file") a terminal (default: "tty")       | |
-| | [--use-styles-in-files]          (DEPRECATED) use the colors and styles when    | |
-| |                                  STDOUT/STDERR is not a terminal, deprecated in | |
-| |                                  favor of "--use-styles=always" (default:       | |
-| |                                  false)                                         | |
-| | [--use-unicode]                  use Unicode characters for frames and          | |
-| |                                  messages, instead of only ASCII characters     | |
-| |                                  (default: false)                               | |
-| | [--version-style=STYLE...]       (DEPRECATED) the color and style specification | |
-| |                                  for version messages, deprecated in favor of   | |
-| |                                  "--style-file=FILE" (default: "bold")          | |
-| | [--warning-style=STYLE...]       (DEPRECATED) the color and style specification | |
-| |                                  for warning messages, deprecated in favor of   | |
-| |                                  "--style-file=FILE" (default: "red","bold")    | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Version message options -------------------------------------------------------+ |
-| | [--version-exit-code=INT]        the exit code for version messages (default:   | |
-| |                                  0)                                             | |
-| | [--version-number=VERSION]       the script's version number for the version    | |
-| |                                  message (default: "1.0.0")                     | |
-| | [--version-options=OPTION...]    the short and long option names to invoke the  | |
-| |                                  version message (default: "V","version")       | |
-| +---------------------------------------------------------------------------------+ |
-|                                                                                     |
-| +- Help options ------------------------------------------------------------------+ |
-| | [--help]                         display this help and exit (default: false)    | |
-| | [--usage]                        display the usage and exit (default: false)    | |
-| | [--version]                      display the version and exit (default: false)  | |
-| +---------------------------------------------------------------------------------+ |
-+-------------------------------------------------------------------------------------+
++- Help ----------------------------------------------------------------------+
+| Usage: argparser [OPTIONS] [--] [command_line]                              |
+|                                                                             |
+| +- Positional arguments --------------------------------------------------+ |
+| | [command_line...]                the indexed array in which the         | |
+| |                                  Argparser stores the script's command  | |
+| |                                  line upon parsing its own arguments    | |
+| |                                  (default: "--")                        | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Error/warning message options -----------------------------------------+ |
+| | [--error-exit-code=INT]          the exit code when errors occurred     | |
+| |                                  upon parsing (default: 1)              | |
+| | [--silence-errors]               silence the emission (output) of error | |
+| |                                  messages (default: false)              | |
+| | [--silence-warnings]             silence the emission (output) of       | |
+| |                                  warning messages (default: false)      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- General options -------------------------------------------------------+ |
+| | [--add-help]                     add ARGPARSER_HELP_OPTIONS as flags to | |
+| |                                  call the help message (default: true)  | |
+| | [--add-usage]                    add ARGPARSER_USAGE_OPTIONS as flags   | |
+| |                                  to call the usage message (default:    | |
+| |                                  true)                                  | |
+| | [--add-version]                  add ARGPARSER_VERSION_OPTIONS as flags | |
+| |                                  to call the version message (default:  | |
+| |                                  true)                                  | |
+| | [--arg-def-file=FILE]            the path to a file holding the         | |
+| |                                  definition of the arguments (default:  | |
+| |                                  "''")                                  | |
+| | [--arg-delimiter-1=CHAR]         the primary delimiter that separates   | |
+| |                                  the fields in the arguments definition | |
+| |                                  (default: "|")                         | |
+| | [--arg-delimiter-2=CHAR]         the secondary delimiter that separates | |
+| |                                  the elements of sequences in the       | |
+| |                                  arguments definition (default: ",")    | |
+| | [--check-arg-def]                check if the arguments definition is   | |
+| |                                  consistent (default: false)            | |
+| | [--check-env-vars]               check if the Argparser environment     | |
+| |                                  variables accord to their definition   | |
+| |                                  (default: false)                       | |
+| | [--config-file=FILE]             the path to a file holding the         | |
+| |                                  Argparser configuration (default:      | |
+| |                                  "''")                                  | |
+| | [--create-arg-def]               create the arguments definition for a  | |
+| |                                  script (default: false)                | |
+| | [--read-args]                    read the arguments and parse them to   | |
+| |                                  ARGPARSER_ARG_ARRAY_NAME (default:     | |
+| |                                  true)                                  | |
+| | [--script-name=NAME]             the script's name for the help, usage, | |
+| |                                  version, error, and warning messages   | |
+| |                                  (default: "''")                        | |
+| | [--set-args]                     set the arguments from                 | |
+| |                                  ARGPARSER_ARG_ARRAY_NAME as variables  | |
+| |                                  in the script's scope (default: true)  | |
+| | [--set-arrays]                   set arguments intended to have         | |
+| |                                  multiple values as indexed array       | |
+| |                                  (default: true)                        | |
+| | [--unset-args]                   unset (remove) all command-line        | |
+| |                                  arguments given to the script          | |
+| |                                  (default: true)                        | |
+| | [--unset-env-vars]               unset (remove) the Argparser           | |
+| |                                  environment variables from the         | |
+| |                                  environment (default: true)            | |
+| | [--unset-functions]              unset (remove) the Argparser functions | |
+| |                                  from the environment (default: true)   | |
+| | [--write-args]                   write the arguments from               | |
+| |                                  ARGPARSER_ARG_ARRAY_NAME to STDOUT     | |
+| |                                  (default: false)                       | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help/usage message options --------------------------------------------+ |
+| | [--help-arg-group=NAME]          the name of the argument group holding | |
+| |                                  all help options, i.e., --help,        | |
+| |                                  --usage, and --version (default: "Help | |
+| |                                  options")                              | |
+| | [--help-description=TEXT]        the script's description (purpose) to  | |
+| |                                  show in help message (default: "''")   | |
+| | [--help-exit-code=INT]           the exit code for help messages        | |
+| |                                  (default: 0)                           | |
+| | [--help-file=FILE]               the path to a file holding the         | |
+| |                                  extended help message (default: "''")  | |
+| | [--help-file-include-char=CHAR]  the character that introduces an       | |
+| |                                  include directive in an                | |
+| |                                  ARGPARSER_HELP_FILE (default: "@")     | |
+| | [--help-file-keep-comments]      keep commented lines in the help file  | |
+| |                                  (default: false)                       | |
+| | [--help-options=OPTION...]       the short and long option names to     | |
+| |                                  invoke the help message (default:      | |
+| |                                  "h","?","help")                        | |
+| | [--positional-arg-group=NAME]    the name of the argument group holding | |
+| |                                  all positional arguments (default:     | |
+| |                                  "Positional arguments")                | |
+| | [--subcommand-group=NAME]        the name of the argument group holding | |
+| |                                  all subcommands (default:              | |
+| |                                  "Subcommands")                         | |
+| | [--usage-exit-code=INT]          the exit code for usage messages       | |
+| |                                  (default: 0)                           | |
+| | [--usage-file=FILE]              the path to a file holding the         | |
+| |                                  extended usage message (default: "''") | |
+| | [--usage-file-include-char=CHAR] the character that introduces an       | |
+| |                                  include directive in an                | |
+| |                                  ARGPARSER_USAGE_FILE (default: "@")    | |
+| | [--usage-file-keep-comments]     keep commented lines in the usage file | |
+| |                                  (default: false)                       | |
+| | [--usage-message-option-type=    use short or long option names in      | |
+| |     {long,short}]                usage messages (default: "short")      | |
+| | [--usage-message-orientation=    output the positional and keyword      | |
+| |     {row,column}]                arguments in usage messages in a row   | |
+| |                                  or in a column (default: "row")        | |
+| | [--usage-options=OPTION...]      the short and long option names to     | |
+| |                                  invoke the usage message (default:     | |
+| |                                  "u","usage")                           | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Localization options --------------------------------------------------+ |
+| | [--language=LANG]                the language in which to localize the  | |
+| |                                  help and usage messages (default:      | |
+| |                                  "en")                                  | |
+| | [--translation-file=FILE]        the path to a simplified YAML file     | |
+| |                                  holding the translation to             | |
+| |                                  ARGPARSER_LANGUAGE (default: "''")     | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Miscellaneous options -------------------------------------------------+ |
+| | [--debug]                        (EXPERT OPTION) run the Argparser in   | |
+| |                                  debug mode, writing the stack trace    | |
+| |                                  for each command to STDERR (default:   | |
+| |                                  false)                                 | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Parsing options -------------------------------------------------------+ |
+| | [--allow-arg-intermixing]        allow the user to intermix positional  | |
+| |                                  and keyword arguments (default: true)  | |
+| | [--allow-flag-inversion]         allow the user to invert flags by      | |
+| |                                  prefixing them with "+" (short         | |
+| |                                  options) or "++" (long options)        | |
+| |                                  (default: true)                        | |
+| | [--allow-flag-negation]          allow the user to negate long-option   | |
+| |                                  flags by prefixing them with one of    | |
+| |                                  the ARGPARSER_FLAG_NEGATION_PREFIXES   | |
+| |                                  (default: true)                        | |
+| | [--allow-option-abbreviation]    allow the user to give long option     | |
+| |                                  names in abbreviated form (default:    | |
+| |                                  false)                                 | |
+| | [--allow-option-merging]         allow the user to give short option    | |
+| |                                  names in merged (concatenated) form    | |
+| |                                  (default: false)                       | |
+| | [--allow-positional-delimiter-   allow the user to mark the end of the  | |
+| |     end]                         positional-arguments-only part by a    | |
+| |                                  doubled plus sign ("++") (default:     | |
+| |                                  true)                                  | |
+| | [--allow-positional-delimiter-   allow the user to mark the start of    | |
+| |     start]                       the positional-arguments-only part by  | |
+| |                                  a doubled hyphen ("--") (default:      | |
+| |                                  true)                                  | |
+| | [--arg-array-name=NAME]          the indexed array for the raw          | |
+| |                                  arguments and the associative array    | |
+| |                                  for the parsed arguments (default:     | |
+| |                                  "args")                                | |
+| | [--count-flags]                  count flags instead of setting them to | |
+| |                                  "true" or "false" based on the last    | |
+| |                                  prefix used on the command line        | |
+| |                                  (default: false)                       | |
+| | [--flag-negation-prefixes=       the prefixes to consider as negating   | |
+| |     PREFIX...]                   long-option flags (default: "no")      | |
+| | [--use-long-options]             use the long option names for parsing  | |
+| |                                  (default: true)                        | |
+| | [--use-short-options]            use the short option names for parsing | |
+| |                                  (default: true)                        | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Stylization options ---------------------------------------------------+ |
+| | [--error-style=STYLE...]         (DEPRECATED) the color and style       | |
+| |                                  specification for error messages,      | |
+| |                                  deprecated in favor of                 | |
+| |                                  "--style-file=FILE" (default:          | |
+| |                                  "red","bold","reverse")                | |
+| | [--help-style=STYLE...]          (DEPRECATED) the color and style       | |
+| |                                  specification for help messages,       | |
+| |                                  deprecated in favor of                 | |
+| |                                  "--style-file=FILE" (default:          | |
+| |                                  "italic")                              | |
+| | [--max-col-width-1=INT]          the maximum column width of the first  | |
+| |                                  column in the help message (default:   | |
+| |                                  9)                                     | |
+| | [--max-col-width-2=INT]          the maximum column width of the second | |
+| |                                  column in the help message (default:   | |
+| |                                  33)                                    | |
+| | [--max-col-width-3=INT]          the maximum column width of the third  | |
+| |                                  column in the help message (default:   | |
+| |                                  0)                                     | |
+| | [--max-width=INT]                the maximum width of messages          | |
+| |                                  (default: 79)                          | |
+| | [--style-file=FILE]              the path to a file holding the style   | |
+| |                                  definitions for the messages (default: | |
+| |                                  "''")                                  | |
+| | [--usage-style=STYLE...]         (DEPRECATED) the color and style       | |
+| |                                  specification for usage messages,      | |
+| |                                  deprecated in favor of                 | |
+| |                                  "--style-file=FILE" (default:          | |
+| |                                  "italic")                              | |
+| | [--use-colors]                   colorize the help, usage, version,     | |
+| |                                  error, and warning messages, applied   | |
+| |                                  in conjunction with "--use-styles"     | |
+| |                                  (default: true)                        | |
+| | [--use-styles=                   use the colors and styles "always",    | |
+| |     {always,never,file,tty}]     "never", or only when STDOUT/STDERR is | |
+| |                                  ("tty") or is not ("file") a terminal  | |
+| |                                  (default: "tty")                       | |
+| | [--use-styles-in-files]          (DEPRECATED) use the colors and styles | |
+| |                                  when STDOUT/STDERR is not a terminal,  | |
+| |                                  deprecated in favor of                 | |
+| |                                  "--use-styles=always" (default: false) | |
+| | [--use-unicode]                  use Unicode characters for frames and  | |
+| |                                  messages, instead of only ASCII        | |
+| |                                  characters (default: false)            | |
+| | [--version-style=STYLE...]       (DEPRECATED) the color and style       | |
+| |                                  specification for version messages,    | |
+| |                                  deprecated in favor of                 | |
+| |                                  "--style-file=FILE" (default: "bold")  | |
+| | [--warning-style=STYLE...]       (DEPRECATED) the color and style       | |
+| |                                  specification for warning messages,    | |
+| |                                  deprecated in favor of                 | |
+| |                                  "--style-file=FILE" (default:          | |
+| |                                  "red","bold")                          | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Version message options -----------------------------------------------+ |
+| | [--version-exit-code=INT]        the exit code for version messages     | |
+| |                                  (default: 0)                           | |
+| | [--version-number=VERSION]       the script's version number for the    | |
+| |                                  version message (default: "1.0.0")     | |
+| | [--version-options=OPTION...]    the short and long option names to     | |
+| |                                  invoke the version message (default:   | |
+| |                                  "V","version")                         | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Help options ----------------------------------------------------------+ |
+| | [--help]                         display this help and exit (default:   | |
+| |                                  false)                                 | |
+| | [--usage]                        display the usage and exit (default:   | |
+| |                                  false)                                 | |
+| | [--version]                      display the version and exit (default: | |
+| |                                  false)                                 | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 error=""
