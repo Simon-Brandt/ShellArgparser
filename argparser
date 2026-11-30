@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-11-27
+# Last Modification: 2026-11-30
 
 # TODO: Output a warning message when options in the configuration file
 #       are set that don't correspond to Argparser environment
@@ -9399,7 +9399,6 @@ function argparser_create_help_message() {
     local default_text_start
     local -a default_values_arr
     local default_values_str
-    local description
     local -a display_names_arr
     local display_names_str
     local exist_mandatory_args
@@ -9414,6 +9413,7 @@ function argparser_create_help_message() {
     local i
     local is_deprecated
     local is_hidden
+    local j
     local -a joined_array
     local line
     local long_option
@@ -10372,7 +10372,7 @@ function argparser_create_help_message() {
     # Set the help message's usage line with the caption, the script
     # name, and either the given subcommand, if any, or all subcommands.
     argparser_translate "Usage" "Usage"
-    argparser_colorize "${styles["help_caption"]}" 1 caption "${translation}:"
+    argparser_colorize "${styles["help_usage"]}" 1 caption "${translation}:"
     argparser_colorize "${styles["script_name"]}" 1 script_name \
         "${ARGPARSER_SCRIPT_NAME}"
     usage="${caption} ${script_name}"
@@ -10457,8 +10457,8 @@ function argparser_create_help_message() {
         done
     fi
 
-    usage+=$'\n'
-    help_message_blocks["Usage"]="${usage}"
+    help_message_blocks["Usage,#"]=1
+    help_message_blocks["Usage,0"]="${usage}"
 
     # Set the description.
     if [[ -n "${ARGPARSER_HELP_DESCRIPTION}" ]]; then
@@ -10466,15 +10466,23 @@ function argparser_create_help_message() {
             "${ARGPARSER_HELP_DESCRIPTION}"
         argparser_colorize "${styles["description_text"]}" 1 description \
             "${folded_array[@]}"
-        description+=$'\n'
+
+        help_message_blocks["Description,#"]="${#folded_array[@]}"
+        for i in "${!folded_array[@]}"; do
+            help_message_blocks["Description,${i}"]="${folded_array[i]}"
+        done
     else
-        description=""
+        help_message_blocks["Description,#"]=0
     fi
-    help_message_blocks["Description"]="${description}"
 
     # Set the remark for mandatory and/or optional values to keyword
     # arguments (options).
-    if [[ "${exist_short_long_option_args}" == true ]]; then
+    if [[ "${exist_short_long_option_args}" == true \
+        && (
+            "${exist_mandatory_values}" == true \
+            || "${exist_optional_values}" == true
+        ) ]]
+    then
         if [[ "${exist_mandatory_values}" == true \
             && "${exist_optional_values}" == true ]]
         then
@@ -10483,35 +10491,29 @@ function argparser_create_help_message() {
 
             argparser_translate "Remark mandatory optional arguments" \
                 "${remark}"
-            argparser_fold " " "${ARGPARSER_MAX_WIDTH}" 0 "${translation}"
-            argparser_colorize "${styles["remark_text"]}" 1 remark \
-                "${folded_array[@]}"
-            remark+=$'\n'
         elif [[ "${exist_mandatory_values}" == true ]]; then
             remark="Mandatory arguments to long options are mandatory for "
             remark+="short options too."
 
             argparser_translate "Remark mandatory arguments" "${remark}"
-            argparser_fold " " "${ARGPARSER_MAX_WIDTH}" 0 "${translation}"
-            argparser_colorize "${styles["remark_text"]}" 1 remark \
-                "${folded_array[@]}"
-            remark+=$'\n'
         elif [[ "${exist_optional_values}" == true ]]; then
             remark="Optional arguments to long options are optional for short "
             remark+="options too."
 
             argparser_translate "Remark optional arguments" "${remark}"
-            argparser_fold " " "${ARGPARSER_MAX_WIDTH}" 0 "${translation}"
-            argparser_colorize "${styles["remark_text"]}" 1 remark \
-                "${folded_array[@]}"
-            remark+=$'\n'
-        else
-            remark=""
         fi
+
+        argparser_fold " " "${ARGPARSER_MAX_WIDTH}" 0 "${translation}"
+        argparser_colorize "${styles["remark_text"]}" 1 remark \
+            "${folded_array[@]}"
+
+        help_message_blocks["Remark,#"]="${#folded_array[@]}"
+        for i in "${!folded_array[@]}"; do
+            help_message_blocks["Remark,${i}"]="${folded_array[i]}"
+        done
     else
-        remark=""
+        help_message_blocks["Remark,#"]=0
     fi
-    help_message_blocks["Remark"]="${remark}"
 
     # For each argument group, print its arguments.
     i=0
@@ -10544,9 +10546,9 @@ function argparser_create_help_message() {
         # colorized argument group name as heading.  Otherwise, use the
         # heading as separate line, and strip the whitespace from lines
         # where the third column is empty and the separating whitespace
-        # thus trailing instead of in-between.  Finally, join the lines
-        # into a single string.  Skip the entire argument group if it is
-        # empty (i.e., if all its options are hidden).
+        # thus trailing instead of in-between.  Finally, assign each
+        # line by index to the associative array of the help message
+        # blocks.
         if (( "${#help_message[@]}" > 0 )); then
             if [[ -n "${styles["help_frame"]}" ]]; then
                 argparser_colorize "${styles["argument_group"]}" 1 caption \
@@ -10563,12 +10565,12 @@ function argparser_create_help_message() {
                     "${help_message[@]%%+( )}"
                 )
             fi
-
-            argparser_join $'\n' "${help_message[@]}"
-            help_message_blocks[${arg_group}]="${joined_array}"$'\n'
-        else
-            help_message_blocks[${arg_group}]=""
         fi
+
+        help_message_blocks[${arg_group},#]="${#help_message[@]}"
+        for j in "${!help_message[@]}"; do
+            help_message_blocks[${arg_group},${j}]="${help_message[j]}"
+        done
     done
 }
 
@@ -11343,14 +11345,15 @@ function argparser_print_help_message() {
     local add_caption
     local arg_group
     local -a arg_groups
-    local block
+    local block_length
     local caption
     local error_message
     local -a error_messages
     local exit
     local frame
     local frame_char
-    local help_message
+    local framed_array
+    local -a help_message
     local -A help_message_blocks
     local i
     local include_char
@@ -11358,6 +11361,9 @@ function argparser_print_help_message() {
     local line
     local -a lines
     local line_type
+    local max_width
+    local pad_width
+    local padded_array
     local -a positional_args
     local -a resolved_lines
     local skip_blank_line
@@ -11515,7 +11521,7 @@ function argparser_print_help_message() {
     # Possibly, skip comments.
     line_type="text"
     skip_blank_line=false
-    help_message=""
+    help_message=()
     for line in "${resolved_lines[@]}"; do
         # Set ${line_type} to "include directive" if the line contains
         # an include directive, to "comment" if the line is commented
@@ -11540,58 +11546,71 @@ function argparser_print_help_message() {
 
             if [[ "${include_directive}" == "Description" ]]; then
                 # Add the description.
-                if [[ -n "${help_message_blocks["Description"]}" ]]; then
-                    help_message+="${help_message_blocks["Description"]}"
-                else
+                block_length="${help_message_blocks["Description,#"]}"
+                if (( "${block_length}" == 0 )); then
                     skip_blank_line=true
                 fi
+
+                for (( i = 0; i < "${block_length}"; i++ )); do
+                    help_message+=("${help_message_blocks["Description,${i}"]}")
+                done
             elif [[ "${include_directive}" == "Remark" ]]; then
                 # Add the remark.
-                if [[ -n "${help_message_blocks["Remark"]}" ]]; then
-                    help_message+="${help_message_blocks["Remark"]}"
-                else
+                block_length="${help_message_blocks["Remark,#"]}"
+                if (( "${block_length}" == 0 )); then
                     skip_blank_line=true
                 fi
+
+                for (( i = 0; i < "${block_length}"; i++ )); do
+                    help_message+=("${help_message_blocks["Remark,${i}"]}")
+                done
             elif [[ "${include_directive}" == "Usage" ]]; then
                 # Add the usage.
-                help_message+="${help_message_blocks["Usage"]}"
+                block_length="${help_message_blocks["Usage,#"]}"
+
+                for (( i = 0; i < "${block_length}"; i++ )); do
+                    help_message+=("${help_message_blocks["Usage,${i}"]}")
+                done
             elif argparser_in_array "${include_directive}" "${arg_groups[@]}"
             then
                 # Add the argument group, possibly removing the caption.
-                block="${help_message_blocks["${include_directive}"]}"
-                if [[ "${add_caption}" == false ]]; then
+                block_length="${help_message_blocks["${include_directive},#"]}"
+                if (( "${block_length}" == 0 )); then
+                    skip_blank_line=true
+                elif [[ "${add_caption}" == false ]]; then
+                    # Remove the caption and add the block's remainder.
+                    # If a frame is used, the first line contains the
+                    # caption on the frame.  Replace all characters
+                    # (which are the frame's horizontal line and the
+                    # caption) between the first and last character in
+                    # the uncolorized copy of the line (which are the
+                    # frame corners) by the second uncolorized character
+                    # (which is part of the horizontal line, just before
+                    # the caption starts).  The number of characters to
+                    # replace equals the length of the uncolorized line
+                    # minus the two corner characters.  If no frame is
+                    # used, simply skip the first line.
                     if [[ -n "${styles["help_frame"]}" ]]; then
-                        # A frame is used, where the first line contains
-                        # the caption on the frame.  Replace all
-                        # characters (which are the frame's horizontal
-                        # line and the caption) between the first and
-                        # last character in the uncolorized copy of the
-                        # line (which are the frame corners) by the
-                        # second uncolorized character (which is part of
-                        # the horizontal line, just before the caption
-                        # starts).  The number of characters to replace
-                        # equals the length of the uncolorized line
-                        # minus the two corner characters.
-                        caption="${block%%$'\n'*}"
-                        block="${block#"${caption}"$'\n'}"
+                        caption="${help_message_blocks["${include_directive},0"]}"
                         argparser_uncolorize uncolorized_caption 1 "${caption}"
+
                         frame_char="${uncolorized_caption:1:1}"
                         printf -v frame '%*s' \
                             "$(( "${#uncolorized_caption}" - 2 ))" ""
                         frame="${frame// /"${frame_char}"}"
                         frame="${caption//"${frame_char}"*"${frame_char}"/"${frame}"}"
-                        block="${frame}"$'\n'"${block}"
-                    else
-                        # No frame is used, so simply remove the first
-                        # line, which contains the caption.
-                        block="${block#+([^$'\n'])$'\n'}"
-                    fi
-                fi
 
-                if [[ -n "${block}" ]]; then
-                    help_message+="${block}"
+                        help_message+=("${frame}")
+                    fi
+
+                    for (( i = 1; i < "${block_length}"; i++ )); do
+                        help_message+=("${help_message_blocks["${include_directive},${i}"]}")
+                    done
                 else
-                    skip_blank_line=true
+                    # Add the entire block.
+                    for (( i = 0; i < "${block_length}"; i++ )); do
+                        help_message+=("${help_message_blocks["${include_directive},${i}"]}")
+                    done
                 fi
             else
                 # Output an error message for the unrecognized and
@@ -11617,14 +11636,14 @@ function argparser_print_help_message() {
         # If ${skip_blank_line} is set to "true", skip the current line,
         # which is empty by definition (it follows an include directive
         # for an empty group).  Else, if ${line_type} has been set to
-        # "text", print the current line.  If it is set to
-        # "include_directive", reset it to "text" to (possibly) print
+        # "text", output the current line.  If it is set to
+        # "include_directive", reset it to "text" to (possibly) output
         # the next line, and only not the current include directive
         # line.
         if [[ "${skip_blank_line}" == true ]]; then
             skip_blank_line=false
         elif [[ "${line_type}" == "text" ]]; then
-            help_message+="${line}"$'\n'
+            help_message+=("${line}")
         elif [[ "${line_type}" == "include directive" ]]; then
             line_type="text"
         fi
@@ -11633,8 +11652,26 @@ function argparser_print_help_message() {
     # Sort, filter, colorize, and print all error messages.
     argparser_print_error_messages true false "${error_messages[@]}"
 
-    # Print the help message, then exit, if requested.
-    printf '%s' "${help_message}"
+    # Compute the padding width for the frame around the help message.
+    argparser_get_max_width "${help_message[@]}"
+    pad_width="${max_width}"
+
+    # Print the help message, then exit, if requested.  If a help frame
+    # style is given, right-pad the lines of each (already individually
+    # framed) help message block and the blank lines in-between, such
+    # that all lines have the same width.  Then, draw a frame around all
+    # lines, containing the help caption as heading.  Otherwise, don't
+    # use a caption.  Finally, print the lines.
+    if [[ -n "${styles["help_frame"]}" ]]; then
+        argparser_colorize "${styles["help_caption"]}" 1 caption \
+            " Help "
+        argparser_pad "right" "${pad_width}" "${help_message[@]}"
+        argparser_draw_frame "${styles["help_frame"]}" 1 "array" \
+            "${caption}" "${padded_array[@]}"
+        help_message=("${framed_array[@]}")
+    fi
+
+    printf '%s\n' "${help_message[@]}"
 
     if [[ "${exit}" == true ]]; then
         exit "${ARGPARSER_HELP_EXIT_CODE}"
@@ -12337,8 +12374,9 @@ function argparser_main() {
         ["description_text"]="italic"
         ["error_caption"]="red,bold,reverse"
         ["error_text"]="red"
-        ["help_caption"]="green,bold"
+        ["help_caption"]="cyan,bold,reverse"
         ["help_text"]="normal"
+        ["help_usage"]="green,bold"
         ["long_options"]="magenta,bold"
         ["remark_text"]="italic"
         ["script_name"]="bold"
@@ -12500,6 +12538,7 @@ function argparser_main() {
         styles["description_text"]="${ARGPARSER_HELP_STYLE}"
         styles["help_caption"]="${ARGPARSER_HELP_STYLE}"
         styles["help_text"]="${ARGPARSER_HELP_STYLE}"
+        styles["help_usage"]="${ARGPARSER_HELP_STYLE}"
         styles["long_options"]="${ARGPARSER_HELP_STYLE}"
         styles["remark_text"]="${ARGPARSER_HELP_STYLE}"
         styles["script_name"]="${ARGPARSER_HELP_STYLE}"
