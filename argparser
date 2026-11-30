@@ -9421,6 +9421,8 @@ function argparser_create_help_message() {
     local mandatory_arguments_hint
     local max_col_width
     local max_col_width_3
+    local max_block_width
+    local max_message_width
     local max_value
     local max_width
     local -a new_col_1
@@ -10275,16 +10277,23 @@ function argparser_create_help_message() {
     argparser_get_max_width "${folded_array[@]}"
     col_width_2="${max_width}"
 
+    if [[ -n "${styles["help_frame"]}" ]]; then
+        (( max_message_width = ARGPARSER_MAX_WIDTH - 4 ))  # Only one frame.
+        (( max_block_width = ARGPARSER_MAX_WIDTH - 8 ))    # Two nested frames.
+    else
+        max_message_width="${ARGPARSER_MAX_WIDTH}"
+        max_block_width="${ARGPARSER_MAX_WIDTH}"
+    fi
+
     if (( ARGPARSER_MAX_COL_WIDTH_3 == 0 )); then
         if (( col_width_1 > 0 && col_width_2 > 0 )); then
-            (( max_col_width_3 = ARGPARSER_MAX_WIDTH - col_width_1 \
-                - col_width_2 - 2 ))
+            (( max_col_width_3 = max_block_width - col_width_1 - col_width_2 - 2 ))
         elif (( col_width_1 > 0 )); then
-            (( max_col_width_3 = ARGPARSER_MAX_WIDTH - col_width_1 - 1 ))
+            (( max_col_width_3 = max_block_width - col_width_1 - 1 ))
         elif (( col_width_2 > 0 )); then
-            (( max_col_width_3 = ARGPARSER_MAX_WIDTH - col_width_2 - 1 ))
+            (( max_col_width_3 = max_block_width - col_width_2 - 1 ))
         else
-            max_col_width_3="${ARGPARSER_MAX_WIDTH}"
+            max_col_width_3="${max_block_width}"
         fi
     else
         max_col_width_3="${ARGPARSER_MAX_COL_WIDTH_3}"
@@ -10462,7 +10471,7 @@ function argparser_create_help_message() {
 
     # Set the description.
     if [[ -n "${ARGPARSER_HELP_DESCRIPTION}" ]]; then
-        argparser_fold " " "${ARGPARSER_MAX_WIDTH}" 0 \
+        argparser_fold " " "${max_message_width}" 0 \
             "${ARGPARSER_HELP_DESCRIPTION}"
         argparser_colorize "${styles["description_text"]}" 1 description \
             "${folded_array[@]}"
@@ -10503,7 +10512,7 @@ function argparser_create_help_message() {
             argparser_translate "Remark optional arguments" "${remark}"
         fi
 
-        argparser_fold " " "${ARGPARSER_MAX_WIDTH}" 0 "${translation}"
+        argparser_fold " " "${max_message_width}" 0 "${translation}"
         argparser_colorize "${styles["remark_text"]}" 1 remark \
             "${folded_array[@]}"
 
@@ -10636,6 +10645,7 @@ function argparser_create_usage_message() {
     local -a long_option_default_args
     local -a long_option_required_args
     local long_options
+    local max_message_width
     local -a notes
     local -a positional_default_args
     local -a positional_required_args
@@ -11230,7 +11240,8 @@ function argparser_create_usage_message() {
     # lines using one space, instead.  Even if a row-like orientation is
     # preferred, use a columnar orientation if the (uncolorized) usage
     # message's length, when joined to a row, exceeds
-    # ${ARGPARSER_MAX_WIDTH}.
+    # ${ARGPARSER_MAX_WIDTH} (minus the usage frame's four characters,
+    # if given).
     argparser_translate "Usage" "Usage"
     caption="${translation}"
 
@@ -11254,7 +11265,13 @@ function argparser_create_usage_message() {
         (( length += "${#uncolorized_line}" ))
     done
 
-    if (( "${length}" + "${#header}" > ARGPARSER_MAX_WIDTH )) \
+    if [[ -n "${styles["usage_frame"]}" ]]; then
+        (( max_message_width = ARGPARSER_MAX_WIDTH - 4 ))
+    else
+        max_message_width="${ARGPARSER_MAX_WIDTH}"
+    fi
+
+    if (( "${length}" + "${#header}" > max_message_width )) \
         || [[ "${ARGPARSER_USAGE_MESSAGE_ORIENTATION}" == "column" ]]
     then
         printf -v whitespace '%*s' "${#header}" ""
@@ -11958,7 +11975,7 @@ function argparser_print_error_messages() {
             " ${caption} "
 
         argparser_fold " =-${ARGPARSER_ARG_DELIMITER_2}" \
-            "${ARGPARSER_MAX_WIDTH}" "${indentation}" \
+            "$(( ARGPARSER_MAX_WIDTH - 4 ))" "${indentation}" \
             "${error_messages[@]/#/"${script_name} "}"
         argparser_pad "right" "auto" "${folded_array[@]}"
         argparser_draw_frame "${styles["error_frame"]}" 2 "array" \
@@ -12060,7 +12077,7 @@ function argparser_print_warning_messages() {
             " ${caption} "
 
         argparser_fold " =-${ARGPARSER_ARG_DELIMITER_2}" \
-            "${ARGPARSER_MAX_WIDTH}" "${indentation}" \
+            "$(( ARGPARSER_MAX_WIDTH - 4 ))" "${indentation}" \
             "${warning_messages[@]/#/"${script_name} "}"
         argparser_pad "right" "auto" "${folded_array[@]}"
         argparser_draw_frame "${styles["warning_frame"]}" 2 "array" \
