@@ -193,46 +193,48 @@ The former command prints the American English help message, the latter its Germ
 <!-- <include command="LANG=de_DE.UTF-8 bash ../tutorial/try_localization.sh -h" lang="console"> -->
 ```console
 $ LANG=de_DE.UTF-8 bash ../tutorial/try_localization.sh -h
-Eine kurze Kopfzeile fasst zusammen, wie die Hilfe-Meldung zu interpretieren
-ist.
-Aufruf: try_localization.sh [OPTIONEN] ARGUMENTE -- [pos_1] pos_2,pos_2
-
-Kommandozeilenprogramm.
-
-Erforderliche Argumente für lange Optionen sind auch für kurze Optionen
-erforderlich.
-
-Die folgenden Argumente sind positional:
-╭────────────────────────────────────────────────────────────────────────────────╮
-│ [pos_1=                     ein positionales Argument mit Vorgabe und Auswahl  │
-│     {1,2}]                  (Vorgabe: 2)                                       │
-│ pos_2,                      zwei positionale Argumente ohne Vorgabe oder       │
-│     pos_2                   Auswahl                                            │
-╰────────────────────────────────────────────────────────────────────────────────╯
-
-Die folgenden Optionen haben keinen Vorgabewert:
-╭────────────────────────────────────────────────────────────────────────────────╮
-│ -a,        --var-1=VAL_1    ein Wert ohne Vorgabe oder Auswahl                 │
-│ -b,        --var-2=VAL_2... mindestens ein Wert ohne Vorgabe oder Auswahl      │
-│ -c,        --var-3={A,B}... mindestens ein Wert mit Auswahl                    │
-╰────────────────────────────────────────────────────────────────────────────────╯
-
-Die folgenden Optionen haben einen Vorgabewert:
-╭────────────────────────────────────────────────────────────────────────────────╮
-│ [-d=                        ein Wert mit Vorgabe und Auswahl (Vorgabe: "A")    │
-│     {A-C}]                                                                     │
-│            [--var-5=VAL_5]  ein Wert mit Vorgabe (Vorgabe: "E")                │
-│ [-f],      [--var-6]        kein Wert (Flag) mit Vorgabe (Vorgabe: falsch)     │
-│ [-g],      [--var-7]        (VERALTET) kein Wert (Flag) mit Vorgabe (Vorgabe:  │
-│                             wahr)                                              │
-╰────────────────────────────────────────────────────────────────────────────────╯
-
-Es gibt grundsätzlich drei Optionen für die Hilfe-Meldungen:
-╭────────────────────────────────────────────────────────────────────────────────╮
-│ [-h, -?],  [--help]         diese Hilfe anzeigen und beenden (Vorgabe: falsch) │
-│ [-u],      [--usage]        den Aufruf anzeigen und beenden (Vorgabe: falsch)  │
-│ [-V],      [--version]      die Version anzeigen und beenden (Vorgabe: falsch) │
-╰────────────────────────────────────────────────────────────────────────────────╯
+╭─ Help ─────────────────────────────────────────────────────────────────────────────╮
+│ Eine kurze Kopfzeile fasst zusammen, wie die Hilfe-Meldung zu interpretieren       │
+│ ist.                                                                               │
+│ Aufruf: try_localization.sh [OPTIONEN] ARGUMENTE -- [pos_1] pos_2,pos_2            │
+│                                                                                    │
+│ Kommandozeilenprogramm.                                                            │
+│                                                                                    │
+│ Erforderliche Argumente für lange Optionen sind auch für kurze Optionen            │
+│ erforderlich.                                                                      │
+│                                                                                    │
+│ Die folgenden Argumente sind positional:                                           │
+│ ╭────────────────────────────────────────────────────────────────────────────────╮ │
+│ │ [pos_1=                     ein positionales Argument mit Vorgabe und Auswahl  │ │
+│ │     {1,2}]                  (Vorgabe: 2)                                       │ │
+│ │ pos_2,                      zwei positionale Argumente ohne Vorgabe oder       │ │
+│ │     pos_2                   Auswahl                                            │ │
+│ ╰────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                    │
+│ Die folgenden Optionen haben keinen Vorgabewert:                                   │
+│ ╭────────────────────────────────────────────────────────────────────────────────╮ │
+│ │ -a,        --var-1=VAL_1    ein Wert ohne Vorgabe oder Auswahl                 │ │
+│ │ -b,        --var-2=VAL_2... mindestens ein Wert ohne Vorgabe oder Auswahl      │ │
+│ │ -c,        --var-3={A,B}... mindestens ein Wert mit Auswahl                    │ │
+│ ╰────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                    │
+│ Die folgenden Optionen haben einen Vorgabewert:                                    │
+│ ╭────────────────────────────────────────────────────────────────────────────────╮ │
+│ │ [-d=                        ein Wert mit Vorgabe und Auswahl (Vorgabe: "A")    │ │
+│ │     {A-C}]                                                                     │ │
+│ │            [--var-5=VAL_5]  ein Wert mit Vorgabe (Vorgabe: "E")                │ │
+│ │ [-f],      [--var-6]        kein Wert (Flag) mit Vorgabe (Vorgabe: falsch)     │ │
+│ │ [-g],      [--var-7]        (VERALTET) kein Wert (Flag) mit Vorgabe (Vorgabe:  │ │
+│ │                             wahr)                                              │ │
+│ ╰────────────────────────────────────────────────────────────────────────────────╯ │
+│                                                                                    │
+│ Es gibt grundsätzlich drei Optionen für die Hilfe-Meldungen:                       │
+│ ╭────────────────────────────────────────────────────────────────────────────────╮ │
+│ │ [-h, -?],  [--help]         diese Hilfe anzeigen und beenden (Vorgabe: falsch) │ │
+│ │ [-u],      [--usage]        den Aufruf anzeigen und beenden (Vorgabe: falsch)  │ │
+│ │ [-V],      [--version]      die Version anzeigen und beenden (Vorgabe: falsch) │ │
+│ ╰────────────────────────────────────────────────────────────────────────────────╯ │
+╰────────────────────────────────────────────────────────────────────────────────────╯
 ```
 <!-- </include> -->
 
