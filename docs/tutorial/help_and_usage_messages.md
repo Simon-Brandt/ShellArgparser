@@ -90,12 +90,12 @@ $ bash ../tutorial/try_argparser.sh --help
 │ ╰────────────────────────────────────────────────────────────────────────╯ │
 │                                                                            │
 │ ╭─ Help options ─────────────────────────────────────────────────────────╮ │
-│ │ [-h, -?],  [--help]                         display this help and exit │ │
+│ │ [-h, -?],  [--help]                         show this help and exit    │ │
 │ │                                             (default: false)           │ │
-│ │ [-u],      [--usage]                        display the usage and exit │ │
+│ │ [-u],      [--usage]                        show the usage and exit    │ │
 │ │                                             (default: false)           │ │
-│ │ [-V],      [--version]                      display the version and    │ │
-│ │                                             exit (default: false)      │ │
+│ │ [-V],      [--version]                      show the version and exit  │ │
+│ │                                             (default: false)           │ │
 │ ╰────────────────────────────────────────────────────────────────────────╯ │
 ╰────────────────────────────────────────────────────────────────────────────╯
 ```

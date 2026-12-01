@@ -1,6 +1,6 @@
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-11-27
+# Last Modification: 2026-12-01
 # License: Public Domain
 
 # General translations.
@@ -70,15 +70,15 @@ false:
   de: falsch
 
 --help:
-  en: display this help and exit
+  en: show this help and exit
   de: diese Hilfe anzeigen und beenden
 
 --usage:
-  en: display the usage and exit
+  en: show the usage and exit
   de: den Aufruf anzeigen und beenden
 
 --version:
-  en: display the version and exit
+  en: show the version and exit
   de: die Version anzeigen und beenden
 
 Remark mandatory optional arguments:

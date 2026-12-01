@@ -269,11 +269,11 @@ $ ARGPARSER_USE_UNICODE=true argparser --help
 │ ╰─────────────────────────────────────────────────────────────────────────╯ │
 │                                                                             │
 │ ╭─ Help options ──────────────────────────────────────────────────────────╮ │
-│ │ [--help]                         display this help and exit (default:   │ │
+│ │ [--help]                         show this help and exit (default:      │ │
 │ │                                  false)                                 │ │
-│ │ [--usage]                        display the usage and exit (default:   │ │
+│ │ [--usage]                        show the usage and exit (default:      │ │
 │ │                                  false)                                 │ │
-│ │ [--version]                      display the version and exit (default: │ │
+│ │ [--version]                      show the version and exit (default:    │ │
 │ │                                  false)                                 │ │
 │ ╰─────────────────────────────────────────────────────────────────────────╯ │
 ╰─────────────────────────────────────────────────────────────────────────────╯

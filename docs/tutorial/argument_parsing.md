@@ -108,12 +108,12 @@ $ bash ../tutorial/try_argparser.sh --help
 │ ╰────────────────────────────────────────────────────────────────────────╯ │
 │                                                                            │
 │ ╭─ Help options ─────────────────────────────────────────────────────────╮ │
-│ │ [-h, -?],  [--help]                         display this help and exit │ │
+│ │ [-h, -?],  [--help]                         show this help and exit    │ │
 │ │                                             (default: false)           │ │
-│ │ [-u],      [--usage]                        display the usage and exit │ │
+│ │ [-u],      [--usage]                        show the usage and exit    │ │
 │ │                                             (default: false)           │ │
-│ │ [-V],      [--version]                      display the version and    │ │
-│ │                                             exit (default: false)      │ │
+│ │ [-V],      [--version]                      show the version and exit  │ │
+│ │                                             (default: false)           │ │
 │ ╰────────────────────────────────────────────────────────────────────────╯ │
 ╰────────────────────────────────────────────────────────────────────────────╯
 ```
@@ -513,40 +513,39 @@ First, let's see how the help message has changed by defining subcommands:
 <!-- <include command="bash ../tutorial/try_subcommands.sh --help" lang="console"> -->
 ```console
 $ bash ../tutorial/try_subcommands.sh --help
-╭─ Help ──────────────────────────────────────────────────────────────────────╮
-│ Usage: try_subcommands.sh [cmd_1 | cmd_2] [OPTIONS] ARGUMENTS -- [pos_1]    │
-│                                                                             │
-│ Mandatory arguments to long options are mandatory for short options too.    │
-│                                                                             │
-│ ╭─ Subcommands ───────────────────────────────────────────────────────────╮ │
-│ │ cmd_1                       first subcommand                            │ │
-│ │ cmd_2                       second subcommand                           │ │
-│ ╰─────────────────────────────────────────────────────────────────────────╯ │
-│                                                                             │
-│ ╭─ Positional arguments ──────────────────────────────────────────────────╮ │
-│ │ [pos_1=                     one positional argument with default and    │ │
-│ │     {1,2}]                  choice (default: 2)                         │ │
-│ ╰─────────────────────────────────────────────────────────────────────────╯ │
-│                                                                             │
-│ ╭─ Mandatory options ─────────────────────────────────────────────────────╮ │
-│ │ -a,        --var-1=VAL_1    one value without default or choice         │ │
-│ │ -b,        --var-2=VAL_2... at least one value without default or       │ │
-│ │                             choice                                      │ │
-│ ╰─────────────────────────────────────────────────────────────────────────╯ │
-│                                                                             │
-│ ╭─ Optional options ──────────────────────────────────────────────────────╮ │
-│ │            [--var-5=VAL_5]  one value with default (default: "E")       │ │
-│ │ [-g],      [--var-7]        (DEPRECATED) no value (flag) with default   │ │
-│ │                             (default: true)                             │ │
-│ ╰─────────────────────────────────────────────────────────────────────────╯ │
-│                                                                             │
-│ ╭─ Help options ──────────────────────────────────────────────────────────╮ │
-│ │ [-h, -?],  [--help]         display this help and exit (default: false) │ │
-│ │ [-u],      [--usage]        display the usage and exit (default: false) │ │
-│ │ [-V],      [--version]      display the version and exit (default:      │ │
-│ │                             false)                                      │ │
-│ ╰─────────────────────────────────────────────────────────────────────────╯ │
-╰─────────────────────────────────────────────────────────────────────────────╯
+╭─ Help ─────────────────────────────────────────────────────────────────────╮
+│ Usage: try_subcommands.sh [cmd_1 | cmd_2] [OPTIONS] ARGUMENTS -- [pos_1]   │
+│                                                                            │
+│ Mandatory arguments to long options are mandatory for short options too.   │
+│                                                                            │
+│ ╭─ Subcommands ──────────────────────────────────────────────────────────╮ │
+│ │ cmd_1                       first subcommand                           │ │
+│ │ cmd_2                       second subcommand                          │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+│                                                                            │
+│ ╭─ Positional arguments ─────────────────────────────────────────────────╮ │
+│ │ [pos_1=                     one positional argument with default and   │ │
+│ │     {1,2}]                  choice (default: 2)                        │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+│                                                                            │
+│ ╭─ Mandatory options ────────────────────────────────────────────────────╮ │
+│ │ -a,        --var-1=VAL_1    one value without default or choice        │ │
+│ │ -b,        --var-2=VAL_2... at least one value without default or      │ │
+│ │                             choice                                     │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+│                                                                            │
+│ ╭─ Optional options ─────────────────────────────────────────────────────╮ │
+│ │            [--var-5=VAL_5]  one value with default (default: "E")      │ │
+│ │ [-g],      [--var-7]        (DEPRECATED) no value (flag) with default  │ │
+│ │                             (default: true)                            │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+│                                                                            │
+│ ╭─ Help options ─────────────────────────────────────────────────────────╮ │
+│ │ [-h, -?],  [--help]         show this help and exit (default: false)   │ │
+│ │ [-u],      [--usage]        show the usage and exit (default: false)   │ │
+│ │ [-V],      [--version]      show the version and exit (default: false) │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+╰────────────────────────────────────────────────────────────────────────────╯
 ```
 <!-- </include> -->
 
@@ -570,10 +569,9 @@ $ bash ../tutorial/try_subcommands.sh cmd_1 --help
 │ ╰────────────────────────────────────────────────────────────────────────╯ │
 │                                                                            │
 │ ╭─ Help options ─────────────────────────────────────────────────────────╮ │
-│ │ [-h, -?], [--help]         display this help and exit (default: false) │ │
-│ │ [-u],     [--usage]        display the usage and exit (default: false) │ │
-│ │ [-V],     [--version]      display the version and exit (default:      │ │
-│ │                            false)                                      │ │
+│ │ [-h, -?], [--help]         show this help and exit (default: false)    │ │
+│ │ [-u],     [--usage]        show the usage and exit (default: false)    │ │
+│ │ [-V],     [--version]      show the version and exit (default: false)  │ │
 │ ╰────────────────────────────────────────────────────────────────────────╯ │
 ╰────────────────────────────────────────────────────────────────────────────╯
 ```
@@ -594,9 +592,9 @@ $ bash ../tutorial/try_subcommands.sh cmd_2 --help
 │ ╰─────────────────────────────────────────────────────────────────────────╯ │
 │                                                                             │
 │ ╭─ Help options ──────────────────────────────────────────────────────────╮ │
-│ │ [-h, -?],  [--help]    display this help and exit (default: false)      │ │
-│ │ [-u],      [--usage]   display the usage and exit (default: false)      │ │
-│ │ [-V],      [--version] display the version and exit (default: false)    │ │
+│ │ [-h, -?],  [--help]    show this help and exit (default: false)         │ │
+│ │ [-u],      [--usage]   show the usage and exit (default: false)         │ │
+│ │ [-V],      [--version] show the version and exit (default: false)       │ │
 │ ╰─────────────────────────────────────────────────────────────────────────╯ │
 ╰─────────────────────────────────────────────────────────────────────────────╯
 ```

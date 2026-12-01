@@ -122,10 +122,9 @@ $ bash ../tutorial/try_help_file.sh -h
 │                                                                             │
 │ There are always three options for the help messages:                       │
 │ ╭─────────────────────────────────────────────────────────────────────────╮ │
-│ │ [-h, -?],  [--help]         display this help and exit (default: false) │ │
-│ │ [-u],      [--usage]        display the usage and exit (default: false) │ │
-│ │ [-V],      [--version]      display the version and exit (default:      │ │
-│ │                             false)                                      │ │
+│ │ [-h, -?],  [--help]         show this help and exit (default: false)    │ │
+│ │ [-u],      [--usage]        show the usage and exit (default: false)    │ │
+│ │ [-V],      [--version]      show the version and exit (default: false)  │ │
 │ ╰─────────────────────────────────────────────────────────────────────────╯ │
 ╰─────────────────────────────────────────────────────────────────────────────╯
 ```

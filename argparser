@@ -2970,7 +2970,7 @@ function argparser_define_env_vars() {
                all_arg_numbers["help"]="0"
                 all_arg_groups["help"]="Help options"
                      all_notes["help"]=""
-                all_help_texts["help"]="display this help and exit"
+                all_help_texts["help"]="show this help and exit"
 
     # Define ${usage}, the Argparser's usage option.
              all_short_options["usage"]=""
@@ -2983,7 +2983,7 @@ function argparser_define_env_vars() {
                all_arg_numbers["usage"]="0"
                 all_arg_groups["usage"]="Help options"
                      all_notes["usage"]=""
-                all_help_texts["usage"]="display the usage and exit"
+                all_help_texts["usage"]="show the usage and exit"
 
     # Define ${version}, the Argparser's version option.
              all_short_options["version"]=""
@@ -2996,7 +2996,7 @@ function argparser_define_env_vars() {
                all_arg_numbers["version"]="0"
                 all_arg_groups["version"]="Help options"
                      all_notes["version"]=""
-                all_help_texts["version"]="display the version and exit"
+                all_help_texts["version"]="show the version and exit"
 
     # Define ${argparser_logo}, the Argparser's hidden logo option with
     # the magic string "--argparser".
@@ -3010,7 +3010,7 @@ function argparser_define_env_vars() {
                all_arg_numbers["argparser_logo"]="0"
                 all_arg_groups["argparser_logo"]="Miscellaneous options"
                      all_notes["argparser_logo"]="hidden"
-                all_help_texts["argparser_logo"]="display the logo and exit"
+                all_help_texts["argparser_logo"]="show the logo and exit"
 }
 
 function argparser_set_env_vars() {
@@ -7083,13 +7083,13 @@ function argparser_add_args_definition_help_options() {
 
     # Translate the strings for the help texts.
     help_texts=()
-    argparser_translate "--help" "display this help and exit"
+    argparser_translate "--help" "show this help and exit"
     help_texts+=("${translation}")
 
-    argparser_translate "--usage" "display the usage and exit"
+    argparser_translate "--usage" "show the usage and exit"
     help_texts+=("${translation}")
 
-    argparser_translate "--version" "display the version and exit"
+    argparser_translate "--version" "show the version and exit"
     help_texts+=("${translation}")
 
     # If requested, add the help, usage, and version message options to
