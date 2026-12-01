@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-11-30
+# Last Modification: 2026-12-01
 
 # TODO: Output a warning message when options in the configuration file
 #       are set that don't correspond to Argparser environment
@@ -10482,12 +10482,12 @@ function argparser_create_help_message() {
     if [[ -n "${ARGPARSER_HELP_DESCRIPTION}" ]]; then
         argparser_fold " " "${max_message_width}" 0 \
             "${ARGPARSER_HELP_DESCRIPTION}"
-        argparser_colorize "${styles["description_text"]}" 1 description \
+        argparser_colorize "${styles["description_text"]}" 1 "array" \
             "${folded_array[@]}"
 
-        help_message_blocks["Description,#"]="${#folded_array[@]}"
-        for i in "${!folded_array[@]}"; do
-            help_message_blocks["Description,${i}"]="${folded_array[i]}"
+        help_message_blocks["Description,#"]="${#colorized_array[@]}"
+        for i in "${!colorized_array[@]}"; do
+            help_message_blocks["Description,${i}"]="${colorized_array[i]}"
         done
     else
         help_message_blocks["Description,#"]=0
@@ -10522,12 +10522,12 @@ function argparser_create_help_message() {
         fi
 
         argparser_fold " " "${max_message_width}" 0 "${translation}"
-        argparser_colorize "${styles["remark_text"]}" 1 remark \
+        argparser_colorize "${styles["remark_text"]}" 1 "array" \
             "${folded_array[@]}"
 
-        help_message_blocks["Remark,#"]="${#folded_array[@]}"
-        for i in "${!folded_array[@]}"; do
-            help_message_blocks["Remark,${i}"]="${folded_array[i]}"
+        help_message_blocks["Remark,#"]="${#colorized_array[@]}"
+        for i in "${!colorized_array[@]}"; do
+            help_message_blocks["Remark,${i}"]="${colorized_array[i]}"
         done
     else
         help_message_blocks["Remark,#"]=0
