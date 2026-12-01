@@ -5116,9 +5116,11 @@ function argparser_parse_args_definition() {
     local -a fields
     local -a header
     local help_text
+    local i
     local joined_array
     local -a line
-    local long_options
+    local long_options_arr
+    local long_options_str
     local notes
     local range
     local range_start
@@ -5127,7 +5129,8 @@ function argparser_parse_args_definition() {
     local -a resolved_choice_values_arr
     local resolved_choice_values_str
     local sequence
-    local short_options
+    local short_options_arr
+    local short_options_str
     local subcommand
     local translation
     local type
@@ -5250,38 +5253,63 @@ function argparser_parse_args_definition() {
         fi
         all_subcommands[${arg_id}]="${subcommand}"
 
-        # Get the short option names.
+        # Get the short option names.  Strip one leading hyphen off each
+        # name.
         if [[ -n "${column_indices["short_opts"]}" ]]; then
-            short_options="${fields[${column_indices["short_opts"]}]}"
+            short_options_str="${fields[${column_indices["short_opts"]}]}"
+            IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a short_options_arr \
+                <<< "${short_options_str}"
+
+            for i in "${!short_options_arr[@]}"; do
+                short_options_arr[i]="${short_options_arr[i]#-}"
+            done
+
+            argparser_join "${ARGPARSER_ARG_DELIMITER_2}" \
+                "${short_options_arr[@]}"
+            short_options_str="${joined_array}"
         else
-            short_options=""
+            short_options_str=""
+            short_options_arr=()
         fi
 
-        # Get the long option names.
+        # Get the long option names.  Strip two leading hyphens off each
+        # name.
         if [[ -n "${column_indices["long_opts"]}" ]]; then
-            long_options="${fields[${column_indices["long_opts"]}]}"
+            long_options_str="${fields[${column_indices["long_opts"]}]}"
+            IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a long_options_arr \
+                <<< "${long_options_str}"
+
+            for i in "${!long_options_arr[@]}"; do
+                long_options_arr[i]="${long_options_arr[i]#--}"
+            done
+
+            argparser_join "${ARGPARSER_ARG_DELIMITER_2}" \
+                "${long_options_arr[@]}"
+            long_options_str="${joined_array}"
         else
-            long_options=""
+            long_options_str=""
+            long_options_arr=()
         fi
 
         # Save the option names.
-        if [[ -z "${short_options}" && -z "${long_options}" ]]; then
+        if (( "${#short_options_arr}" == 0 && "${#long_options_arr}" == 0 ))
+        then
             all_positional_args+=("${arg_id}")
         elif [[ "${ARGPARSER_USE_LONG_OPTIONS}" == true \
             && "${ARGPARSER_USE_SHORT_OPTIONS}" == true ]]
         then
-            all_short_options[${arg_id}]="${short_options}"
-            all_long_options[${arg_id}]="${long_options}"
-        elif [[ -n "${short_options}" \
-            && "${ARGPARSER_USE_SHORT_OPTIONS}" == true ]]
+            all_short_options[${arg_id}]="${short_options_str}"
+            all_long_options[${arg_id}]="${long_options_str}"
+        elif (( "${#short_options_arr}" > 0 )) \
+            && [[ "${ARGPARSER_USE_SHORT_OPTIONS}" == true ]]
         then
-            all_short_options[${arg_id}]="${short_options}"
+            all_short_options[${arg_id}]="${short_options_str}"
             all_long_options[${arg_id}]=""
-        elif [[ -n "${long_options}" \
-            && "${ARGPARSER_USE_LONG_OPTIONS}" == true ]]
+        elif (( "${#long_options_arr}" > 0 )) \
+            && [[ "${ARGPARSER_USE_LONG_OPTIONS}" == true ]]
         then
             all_short_options[${arg_id}]=""
-            all_long_options[${arg_id}]="${long_options}"
+            all_long_options[${arg_id}]="${long_options_str}"
         else
             continue
         fi
@@ -5306,9 +5334,9 @@ function argparser_parse_args_definition() {
         # elements.
         if [[ -n "${column_indices["choices"]}" ]]; then
             choice_values_str="${fields[${column_indices["choices"]}]}"
-
             IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a choice_values_arr \
                 <<< "${choice_values_str}"
+
             resolved_choice_values_arr=()
             for range in "${choice_values_arr[@]}"; do
                 if [[ "${range}" == *-*-*-* ]]; then
