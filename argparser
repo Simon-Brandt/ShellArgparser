@@ -7595,8 +7595,10 @@ function argparser_parse_arg() {
     #   "++"
     # - is_self_parsing: whether the Argparser currently parses its own
     #   arguments (read-only)
-    # - messages: the indexed array holding the parsed argument, with
-    #   each message starting with "Argument: " or "Value: "
+    # - message_types: the indexed array holding the interpretation
+    #   ("type") of the messages for the parsed argument, either
+    #   "Argument", "Prefix", or "Value"
+    # - messages: the indexed array holding the parsed argument
     #
     # Environment:
     # - ARGPARSER_ADD_HELP (read-only)
@@ -7622,7 +7624,8 @@ function argparser_parse_arg() {
         # The argument doesn't start with a hyphen ("-") or plus sign
         # ("+"), so deem it a value to a previous keyword argument, a
         # positional argument, or a subcommand.
-        messages+=("Value: ${given_arg}")
+        message_types+=("Value")
+        messages+=("${given_arg}")
     elif [[ "${ARGPARSER_ALLOW_POSITIONAL_DELIMITER_END}" == true \
         && "${is_positional_only}" == true \
         && "${given_arg}" != "++" \
@@ -7632,14 +7635,16 @@ function argparser_parse_arg() {
         # set and not been unset by the allowed "++", and the current
         # argument isn't this "++", so deem the value a positional
         # argument.
-        messages+=("Value: ${given_arg}")
+        message_types+=("Value")
+        messages+=("${given_arg}")
     elif [[ "${ARGPARSER_ALLOW_POSITIONAL_DELIMITER_END}" == false \
         && "${is_positional_only}" == true ]]
     then
         # The positional-only arguments delimiter "--" has already been
         # set and cannot be unset by the disallowed "++", so deem the
         # value a positional argument.
-        messages+=("Value: ${given_arg}")
+        message_types+=("Value")
+        messages+=("${given_arg}")
     elif [[ "${ARGPARSER_ALLOW_POSITIONAL_DELIMITER_START}" == true \
         && "${given_arg}" == "--" ]]
     then
@@ -7658,14 +7663,17 @@ function argparser_parse_arg() {
         argparser_translate "Error arg double hyphen" "${error_message}"
         error_message="${translation}"
         error_messages+=("${error_message}")
-        messages+=("Argument: ${given_arg}")
+
+        message_types+=("Argument")
+        messages+=("${given_arg}")
     elif [[ "${ARGPARSER_ALLOW_POSITIONAL_DELIMITER_START}" == false \
         && ("${given_arg}" == "--" || "${given_arg}" == "--="*) ]]
     then
         # The argument is the positional-only arguments delimiter "--",
         # which is disallowed, so deem the value a positional
         # argument.
-        messages+=("Value: ${given_arg}")
+        message_types+=("Value")
+        messages+=("${given_arg}")
     elif [[ "${ARGPARSER_ALLOW_POSITIONAL_DELIMITER_END}" == true \
         && "${given_arg}" == "++" ]]
     then
@@ -7685,14 +7693,17 @@ function argparser_parse_arg() {
         argparser_translate "Error arg double plus" "${error_message}"
         error_message="${translation}"
         error_messages+=("${error_message}")
-        messages+=("Argument: ${given_arg}")
+
+        message_types+=("Argument")
+        messages+=("${given_arg}")
     elif [[ "${ARGPARSER_ALLOW_POSITIONAL_DELIMITER_END}" == false \
         && ("${given_arg}" == "++" || "${given_arg}" == "++="*) ]]
     then
         # The argument is the positional-only arguments delimiter "++",
         # which is disallowed, so deem the value a positional
         # argument.
-        messages+=("Value: ${given_arg}")
+        message_types+=("Value")
+        messages+=("${given_arg}")
     elif [[ "${ARGPARSER_USE_LONG_OPTIONS}" == true \
         && "${given_arg::2}" == "--" ]]
     then
@@ -7730,7 +7741,9 @@ function argparser_parse_arg() {
         argparser_translate "Error arg inversion" "${error_message}"
         error_message="${translation}"
         error_messages+=("${error_message}")
-        messages+=("Argument: ${given_arg}")
+
+        message_types+=("Argument")
+        messages+=("${given_arg}")
     else
         # The argument hasn't been matched by any condition, so deem it
         # unknown.  This is true if the prefix is neither "--", "++", a
@@ -7743,7 +7756,9 @@ function argparser_parse_arg() {
             "${given_arg%%=*}"
         error_message="${translation}"
         error_messages+=("${error_message}")
-        messages+=("Argument: ${given_arg}")
+
+        message_types+=("Argument")
+        messages+=("${given_arg}")
     fi
 }
 
@@ -7757,9 +7772,10 @@ function argparser_parse_long_option() {
     # - all_long_options: the associative array holding the long option
     #   names (read-only)
     # - error_messages: the indexed array holding the error messages
-    # - messages: the indexed array holding the parsed argument, with
-    #   each message starting with "Argument: ", "Prefix: ", or
-    #   "Value: "
+    # - message_types: the indexed array holding the interpretation
+    #   ("type") of the messages for the parsed argument, either
+    #   "Argument", "Prefix", or "Value"
+    # - messages: the indexed array holding the parsed argument
     #
     # Environment:
     # - ARGPARSER_ALLOW_FLAG_NEGATION (read-only)
@@ -7889,15 +7905,23 @@ function argparser_parse_long_option() {
             if [[ -n "${values[0]}" ]]; then
                 # Output the argument identifier, the prefix, and the
                 # values.
-                messages+=("Argument: ${arg_id}")
-                messages+=("Prefix: ${prefix}")
+                message_types+=("Argument")
+                messages+=("${arg_id}")
+
+                message_types+=("Prefix")
+                messages+=("${prefix}")
+
                 for value in "${values[@]}"; do
-                    messages+=("Value: ${value}")
+                    message_types+=("Value")
+                    messages+=("${value}")
                 done
             else
                 # Output the argument identifier and the prefix.
-                messages+=("Argument: ${arg_id}")
-                messages+=("Prefix: ${prefix}")
+                message_types+=("Argument")
+                messages+=("${arg_id}")
+
+                message_types+=("Prefix")
+                messages+=("${prefix}")
             fi
         elif (( count > 1 )); then
             # Since multiple option names have been found in the
@@ -7909,7 +7933,9 @@ function argparser_parse_long_option() {
                 "${given_arg%%=*}"
             error_message="${translation}"
             error_messages+=("${error_message}")
-            messages+=("Argument: ${given_arg}")
+
+            message_types+=("Argument")
+            messages+=("${given_arg}")
         else
             # Since the argument hasn't been found in the definition,
             # output an error message and the argument.
@@ -7922,7 +7948,9 @@ function argparser_parse_long_option() {
                     "${actual_prefix}${actual_prefix}${option_name}"
                 error_message="${translation}"
                 error_messages+=("${error_message}")
-                messages+=("Argument: ${given_arg}")
+
+                message_types+=("Argument")
+                messages+=("${given_arg}")
             else
                 error_message="Error: The long option \"\$1\" is unknown."
 
@@ -7930,7 +7958,9 @@ function argparser_parse_long_option() {
                     "${error_message}" "${given_arg%%=*}"
                 error_message="${translation}"
                 error_messages+=("${error_message}")
-                messages+=("Argument: ${given_arg}")
+
+                message_types+=("Argument")
+                messages+=("${given_arg}")
             fi
         fi
     else
@@ -7938,15 +7968,23 @@ function argparser_parse_long_option() {
             if [[ -n "${values[0]}" ]]; then
                 # Output the argument identifier, the prefix, and the
                 # values.
-                messages+=("Argument: ${arg_id}")
-                messages+=("Prefix: ${prefix}")
+                message_types+=("Argument")
+                messages+=("${arg_id}")
+
+                message_types+=("Prefix")
+                messages+=("${prefix}")
+
                 for value in "${values[@]}"; do
-                    messages+=("Value: ${value}")
+                    message_types+=("Value")
+                    messages+=("${value}")
                 done
             else
                 # Output the argument identifier and the prefix.
-                messages+=("Argument: ${arg_id}")
-                messages+=("Prefix: ${prefix}")
+                message_types+=("Argument")
+                messages+=("${arg_id}")
+
+                message_types+=("Prefix")
+                messages+=("${prefix}")
             fi
         else
             # Since the argument hasn't been found in the definition,
@@ -7960,7 +7998,9 @@ function argparser_parse_long_option() {
                     "${actual_prefix}${actual_prefix}${option_name}"
                 error_message="${translation}"
                 error_messages+=("${error_message}")
-                messages+=("Argument: ${given_arg}")
+
+                message_types+=("Argument")
+                messages+=("${given_arg}")
             else
                 error_message="Error: The long option \"\$1\" is unknown."
 
@@ -7968,7 +8008,9 @@ function argparser_parse_long_option() {
                     "${error_message}" "${given_arg%%=*}"
                 error_message="${translation}"
                 error_messages+=("${error_message}")
-                messages+=("Argument: ${given_arg}")
+
+                message_types+=("Argument")
+                messages+=("${given_arg}")
             fi
         fi
     fi
@@ -7984,9 +8026,10 @@ function argparser_parse_short_option() {
     # - all_arg_numbers: the associative array holding the argument
     #   numbers (read-only)
     # - error_messages: the indexed array holding the error messages
-    # - messages: the indexed array holding the parsed argument, with
-    #   each message starting with "Argument: ", "Prefix: ", or
-    #   "Value: "
+    # - message_types: the indexed array holding the interpretation
+    #   ("type") of the messages for the parsed argument, either
+    #   "Argument", "Prefix", or "Value"
+    # - messages: the indexed array holding the parsed argument
     #
     # Environment:
     # - ARGPARSER_ALLOW_OPTION_MERGING (read-only)
@@ -8045,14 +8088,19 @@ function argparser_parse_short_option() {
                     "${error_message}" "${prefix}" "${char}"
                 error_message="${translation}"
                 error_messages+=("${error_message}")
-                messages+=("Argument: ${given_arg}")
+
+                message_types+=("Argument")
+                messages+=("${given_arg}")
                 return
             fi
 
             # Output the argument identifier and the prefix for the
             # short option name character.
-            messages+=("Argument: ${arg_id}")
-            messages+=("Prefix: ${prefix}")
+            message_types+=("Argument")
+            messages+=("${arg_id}")
+
+            message_types+=("Prefix")
+            messages+=("${prefix}")
 
             # Get the number of required arguments to judge whether the
             # following character is an argument to the current option
@@ -8064,7 +8112,10 @@ function argparser_parse_short_option() {
             if [[ "${arg_number}" != 0 ]] && (( i < "${#option_name}" - 1 ))
             then
                 # Output the value, which is the argument's rest.
-                messages+=("Value: ${option_name:i+1}")
+                value="${option_name:i+1}"
+
+                message_types+=("Value")
+                messages+=("${value}")
                 return
             fi
         done
@@ -8073,7 +8124,8 @@ function argparser_parse_short_option() {
             # Output the values, which are given after an equals sign
             # ("=").
             for value in "${values[@]}"; do
-                messages+=("Value: ${value}")
+                message_types+=("Value")
+                messages+=("${value}")
             done
         fi
     else
@@ -8081,15 +8133,23 @@ function argparser_parse_short_option() {
             if [[ -n "${values[0]}" ]]; then
                 # Output the argument identifier, the prefix, and the
                 # values.
-                messages+=("Argument: ${arg_id}")
-                messages+=("Prefix: ${prefix}")
+                message_types+=("Argument")
+                messages+=("${arg_id}")
+
+                message_types+=("Prefix")
+                messages+=("${prefix}")
+
                 for value in "${values[@]}"; do
-                    messages+=("Value: ${value}")
+                    message_types+=("Value")
+                    messages+=("${value}")
                 done
             else
                 # Output the argument identifier and the prefix.
-                messages+=("Argument: ${arg_id}")
-                messages+=("Prefix: ${prefix}")
+                message_types+=("Argument")
+                messages+=("${arg_id}")
+
+                message_types+=("Prefix")
+                messages+=("${prefix}")
             fi
         else
             # Since the argument hasn't been found in the definition,
@@ -8100,7 +8160,9 @@ function argparser_parse_short_option() {
                 "${error_message}" "${given_arg%%=*}"
             error_message="${translation}"
             error_messages+=("${error_message}")
-            messages+=("Argument: ${given_arg}")
+
+            message_types+=("Argument")
+            messages+=("${given_arg}")
         fi
     fi
 }
@@ -8892,6 +8954,7 @@ function argparser_parse_args() {
     local -a given_args
     local -a given_positional_args
     local given_subcommand
+    local i
     local is_help
     local is_positional
     local is_positional_only
@@ -8899,6 +8962,8 @@ function argparser_parse_args() {
     local is_usage
     local is_version
     local message
+    local message_type
+    local -a message_types
     local -a messages
     local prefix
     local -A prefixes
@@ -8927,39 +8992,42 @@ function argparser_parse_args() {
         # multiple times, i.e., when the identifier already exists in
         # ${!args[@]}, add the new value or prefix to the previously
         # given ones.
+        message_types=()
         messages=()
         argparser_parse_arg "${given_arg}"
 
-        for message in "${messages[@]}"; do
-            if [[ "${message}" == "Argument"* ]]; then
+        for i in "${!message_types[@]}"; do
+            message_type="${message_types[i]}"
+            message="${messages[i]}"
+            if [[ "${message_type}" == "Argument" ]]; then
                 # Set the current argument name, and the first value to
                 # the empty string (by ending it with an
                 # ${ARGPARSER_ARG_DELIMITER_2} character).  This allows
                 # for discerning non-flag arguments given multiple
                 # times, but partly without value.
                 is_positional=false
-                arg_id="${message#Argument: }"
+                arg_id="${message}"
                 if [[ -z "${args[${arg_id}]+set}" ]]; then
                     args[${arg_id}]="${ARGPARSER_ARG_DELIMITER_2}"
                 else
                     args[${arg_id}]+="${ARGPARSER_ARG_DELIMITER_2}"
                 fi
                 arg_numbers[${arg_id}]=0
-            elif [[ "${message}" == "Prefix"* ]]; then
+            elif [[ "${message_type}" == "Prefix" ]]; then
                 # Set the current argument's prefix ("-" or "+").
-                prefix="${message#Prefix: }"
+                prefix="${message}"
                 if [[ -z "${prefixes[${arg_id}]+set}" ]]; then
                     prefixes[${arg_id}]="${prefix}"
                 else
                     prefixes[${arg_id}]+="${ARGPARSER_ARG_DELIMITER_2}"
                     prefixes[${arg_id}]+="${prefix}"
                 fi
-            elif [[ "${message}" == "Value"* ]]; then
+            elif [[ "${message_type}" == "Value" ]]; then
                 # Set the current argument's value.  For values to
                 # keyword arguments, merge the value with the previous
                 # empty string value, iff the previous value is indeed
                 # empty.
-                arg_value="${message#Value: }"
+                arg_value="${message}"
                 if [[ "${is_positional_start}" == true \
                     && "${is_positional}" == true ]]
                 then
