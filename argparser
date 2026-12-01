@@ -4974,9 +4974,11 @@ function argparser_read_args_definition() {
     # - $@: the arguments known to the script
     #
     # Nonlocals:
-    # - messages: the indexed array holding the read arguments
-    #   definition or an error message, with each message starting with
-    #   "File: ", "Script: ", or "Error: " (translated)
+    # - error_messages: the indexed array holding the error messages
+    # - message_types: the indexed array holding the interpretation
+    #   ("type") of the messages for the read arguments definition,
+    #   either "File" or "Script"
+    # - messages: the indexed array holding the parsed argument
     #
     # Environment:
     # - ARGPARSER_ARG_DEF_FILE (read-only)
@@ -4999,14 +5001,18 @@ function argparser_read_args_definition() {
     # Read and output the header for a possible arguments definition in
     # the script.
     header="${args[0]}"
-    messages+=("Script: ${header}")
+
+    message_types+=("Script")
+    messages+=("${header}")
 
     # If ${ARGPARSER_ARG_DEF_FILE} isn't set to the empty string, read
     # the arguments definition file and output the header.
     if [[ -n "${ARGPARSER_ARG_DEF_FILE}" ]]; then
         mapfile -t lines < "${ARGPARSER_ARG_DEF_FILE}"
         header="${lines[0]}"
-        messages+=("File: ${header}")
+
+        message_types+=("File")
+        messages+=("${header}")
     fi
 
     # Get the definition for each argument (excluding the header as
@@ -5035,18 +5041,21 @@ function argparser_read_args_definition() {
                 arg_id="${arg_id%%+( )}"
 
                 if [[ "${arg_id}" == "${arg}" ]]; then
-                    messages+=("File: ${line}")
+                    message_types+=("File")
+                    messages+=("${line}")
                     continue 2
                 fi
             done
             error_message="Error: No argument definition for \"\$1\"."
             argparser_translate "Error no arg def" "${error_message}" "${arg}"
             error_message="${translation}"
-            messages+=("${error_message}")
+            error_messages+=("${error_message}")
         else
             # The argument contains an ${ARGPARSER_ARG_DELIMITER_1} and
-            # thus potentially an entire definition.  Output this.
-            messages+=("Script: ${arg}")
+            # thus potentially an entire definition, or no arguments
+            # definition file is given.  Output the argument.
+            message_types+=("Script")
+            messages+=("${arg}")
         fi
     done
 }
@@ -7159,12 +7168,13 @@ function argparser_get_args_definition() {
     local -a error_messages
     local i
     local message
+    local message_type
+    local -a message_types
     local -a messages
     local name
     local -a names
     local subcommand
     local subcommand_name
-    local translated_error
     local translation
     local -a warning_messages
 
@@ -7282,20 +7292,20 @@ function argparser_get_args_definition() {
     args_definition_file=()
     args_definition_script=()
     error_messages=()
-
-    argparser_translate "Error" "Error"
-    translated_error="${translation}"
-
+    message_types=()
     messages=()
     argparser_read_args_definition "${args[@]}"
-    for message in "${messages[@]}"; do
+
+    for i in "${!message_types[@]}"; do
         # Append the arguments definition to those for the file or
         # script, respectively.
-        case "${message}" in
-            "File"*) args_definition_file+=("${message#File: }") ;;
-            "Script"*) args_definition_script+=("${message#Script: }") ;;
-            "${translated_error}"*) error_messages+=("${message}") ;;
-        esac
+        message_type="${message_types[i]}"
+        message="${messages[i]}"
+        if [[ "${message_type}" == "File" ]]; then
+            args_definition_file+=("${message}")
+        elif [[ "${message_type}" == "Script" ]]; then
+            args_definition_script+=("${message}")
+        fi
     done
 
     # If there are error messages, sort, colorize, and print them, then
