@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-28
+# Last Modification: 2026-12-02
 
 # Usage: Run this script with
 # "bash test_features.sh [--test-<parser>...] [--test-<feature>...]" or
@@ -136,7 +136,7 @@ args=(
     "test_argument_intermixing              | test-argument-intermixing              | false    | bool | 0      | Tests     | test which parser supports argument intermixing (positional between keyword)"
     "test_auto_set_variables                | test-auto-set-variables                | false    | bool | 0      | Tests     | test which parser supports the auto-setting of arguments to variables       "
     "test_choice_values                     | test-choice-values                     | false    | bool | 0      | Tests     | test which parser supports choice values                                    "
-    "test_data_type_checking                     | test-data-type-checking                     | false    | bool | 0      | Tests     | test which parser supports data type checking                               "
+    "test_data_type_checking                | test-data-type-checking                | false    | bool | 0      | Tests     | test which parser supports data type checking                               "
     "test_debug_mode                        | test-debug-mode                        | false    | bool | 0      | Tests     | test which parser contains a debug mode                                     "
     "test_default_values                    | test-default-values                    | false    | bool | 0      | Tests     | test which parser supports default values                                   "
     "test_deprecation_notes                 | test-deprecation-notes                 | false    | bool | 0      | Tests     | test which parser supports deprecation notes                                "
@@ -166,6 +166,7 @@ args=(
     "test_shell_independence                | test-shell-independence                | false    | bool | 0      | Tests     | test which parser is shell-independent                                      "
     "test_short_options                     | test-short-options                     | false    | bool | 0      | Tests     | test which parser supports short options                                    "
     "test_single_hyphen_long_options        | test-single-hyphen-long-options        | false    | bool | 0      | Tests     | test which parser supports single-hyphen long options (\"-arg\")            "
+    "test_subcommands                       | test-subcommands                       | false    | bool | 0      | Tests     | test which parser supports subcommands                                      "
     "test_usage_message                     | test-usage-message                     | false    | bool | 0      | Tests     | test which parser creates a usage message                                   "
     "test_variadic_arguments                | test-variadic-arguments                | false    | bool | 0      | Tests     | test which parser supports variadic (arbitrary-value) arguments             "
     "test_version_message                   | test-version-message                   | false    | bool | 0      | Tests     | test which parser creates a version message                                 "
@@ -221,6 +222,7 @@ tests=(
     "test_shell_independence                | Shell independence (Bash, Dash, ksh93...)         | -v 1            | ✔         | ✘        | ✱       | ✔      | ✔       | ✱      "
     "test_short_options                     | Short options                                     | -v 1            | ✔         | ✔        | ✔       | ✔      | ✔       | ✔      "
     "test_single_hyphen_long_options        | Single-hyphen long options (\"-arg\")             | -var 1          | ✘         | ✔        | ✘       | ✔      | ✘       | ✘      "
+    "test_subcommands                       | Subcommands                                       | cmd -v 1        | ✔         | ✔        | ✘       | ✘      | ✘       | ✔      "
     "test_usage_message                     | Usage message                                     | -u              | ✔         | ✔        | ✘       | ✘      | ✘       | ✘      "
     "test_variadic_arguments                | Variadic (arbitrary-value) arguments              | -v 1 2 3        | ✔         | ✔        | ✘       | ✘      | ✘       | ✱      "
     "test_version_message                   | Version message                                   | -V              | ✔         | ✔        | ✘       | ✘      | ✘       | ✔      "
