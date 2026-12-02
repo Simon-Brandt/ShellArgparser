@@ -95,36 +95,18 @@ end
 function plot_runtime_stats(
     plot_file::String,
     runtimes::OrderedDict{String, Vector{Int}},
-    backend::Function,
 )::Nothing
     # Create an empty violin plot to fill it later with the data series.
-    backend()
     plot_attrs=(
-        legend=false,
-        xlabel="Command-line parser",
-        ylabel="Runtime [ms]",
+        size=(1600, 900),
         margin=(36, :px),
+        xguide="Command-line parser",
+        yguide="Runtime [ms]",
+        guidefontsize=18,
+        tickfontsize=18,
+        legend=false,
         ydraw_arrow=true,
     )
-    if backend == StatsPlots.pgfplotsx
-        plot_attrs = (
-            ;
-            plot_attrs...,
-            size=(915, 704),  # Empirical size for US letter, 2.5 cm margins.
-            guidefont=StatsPlots.font(family="Times Roman", pointsize=20),
-            tickfont=StatsPlots.font(family="Times Roman", pointsize=20),
-            tex_output_standalone = true,
-        )
-    else
-        plot_attrs = (
-            ;
-            plot_attrs...,
-            size=(1600, 900),
-            guidefontsize=18,
-            tickfontsize=18,
-        )
-    end
-
     plot = StatsPlots.violin(; plot_attrs...)
 
     # For each script, extract the runtimes from the dictionary and plot
@@ -142,21 +124,6 @@ function plot_runtime_stats(
     end
 
     StatsPlots.savefig(plot, plot_file)
-
-    if backend == StatsPlots.pgfplotsx
-        # Add borders (margins) to the `\documentclass` and add the
-        # `times` package for the Times Roman font.
-        lines = readlines(plot_file, keep=true)
-        for i in eachindex(lines)
-            lines[i] = replace(
-                lines[i],
-                "\\documentclass[tikz]{standalone}"
-                    => """\\documentclass[tikz=true, border=2.5cm]{standalone}
-                        \\usepackage{times}""",
-            )
-        end
-        write(plot_file, join(lines))
-    end
 
     return nothing
 end
@@ -207,21 +174,13 @@ function main()::Nothing
         stats[parser] = compute_runtime_stats(runtimes[parser])
     end
 
-    # Plot the runtimes and save the plot as SVG and LaTeX file.
-    # Additionally, create a CSV file with the runtimes and runtime
-    # stats.
+    # Plot the runtimes and save the plot as SVG file.  Additionally,
+    # create a CSV file with the runtimes and runtime stats.
     directory = joinpath(@__DIR__, "runtime_comparison")
-    plot_file_svg = joinpath(directory, "runtime_stats.svg")
-    plot_file_tex = joinpath(directory, "runtime_stats.tex")
 
-    plot_runtime_stats(plot_file_svg, runtimes, StatsPlots.gr)
-    plot_runtime_stats(plot_file_tex, runtimes, StatsPlots.pgfplotsx)
-
-    csv_file = joinpath(directory, "runtimes.csv")
-    stats_file = joinpath(directory, "runtime_stats.csv")
-
-    write_runtimes(csv_file, runtimes)
-    write_runtime_stats(stats_file, stats)
+    plot_runtime_stats(joinpath(directory, "runtime_stats.svg"), runtimes)
+    write_runtimes(joinpath(directory, "runtimes.csv"), runtimes)
+    write_runtime_stats(joinpath(directory, "runtime_stats.csv"), stats)
 
     return nothing
 end

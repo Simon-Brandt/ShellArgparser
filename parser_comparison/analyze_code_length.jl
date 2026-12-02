@@ -79,35 +79,18 @@ end
 function plot_code_lengths(
     plot_file::String,
     code_lengths::OrderedDict{String, Int},
-    backend::Function,
 )::Nothing
     # Create an empty bar plot to fill it later with the data series.
-    backend()
     plot_attrs=(
-        legend=false,
-        xlabel="Command-line parser",
-        ylabel="Code length (absolute)",
+        size=(1600, 900),
         margin=(36, :px),
+        xguide="Command-line parser",
+        yguide="Code length (absolute)",
+        guidefontsize=18,
+        tickfontsize=18,
+        legend=false,
         ydraw_arrow=true,
     )
-    if backend == StatsPlots.pgfplotsx
-        plot_attrs = (
-            ;
-            plot_attrs...,
-            size=(883, 704),  # Empirical size for US letter, 2.5 cm margins.
-            guidefont=StatsPlots.font(family="Times Roman", pointsize=20),
-            tickfont=StatsPlots.font(family="Times Roman", pointsize=20),
-            tex_output_standalone = true,
-        )
-    else
-        plot_attrs = (
-            ;
-            plot_attrs...,
-            size=(1600, 900),
-            guidefontsize=18,
-            tickfontsize=18,
-        )
-    end
 
     plot = StatsPlots.bar(; plot_attrs...)
 
@@ -137,33 +120,13 @@ function plot_code_lengths(
         [0.5],
         [maximum(values(code_lengths)) / code_lengths["Shell Argparser"]];
         plot_attrs...,
-        xlabel="",
-        ylabel="Code length (relative)",
+        xguide="",
+        yguide="Code length (relative)",
         seriescolor=false,
         linecolor=false,
     )
 
     StatsPlots.savefig(plot, plot_file)
-
-    if backend == StatsPlots.pgfplotsx
-        # Replace `axis y line` by its starred version and add the
-        # `-stealth` option to `y axis line style` to fix the Plots.jl
-        # bug #5166, https://github.com/JuliaPlots/Plots.jl/issues/5166.
-        # Further, add borders (margins) to the `\documentclass` and add
-        # the `times` package for the Times Roman font.
-        lines = readlines(plot_file, keep=true)
-        for i in eachindex(lines)
-            lines[i] = replace(
-                lines[i],
-                "axis y line" => "axis y line*",
-                r"y axis line style=(?:\{)+" => s"\0-stealth, ",
-                "\\documentclass[tikz]{standalone}"
-                    => """\\documentclass[tikz=true, border=2.5cm]{standalone}
-                        \\usepackage{times}""",
-            )
-        end
-        write(plot_file, join(lines))
-    end
 
     return nothing
 end
@@ -205,17 +168,12 @@ function main()::Nothing
         parser => get_code_length(file, parser) for (parser, file) in parsers
     )
 
-    # Plot the code lengths and save the plot as SVG and LaTeX file.
+    # Plot the code lengths and save the plot as SVG file.
     # Additionally, create a CSV file with the data.
     directory = joinpath(@__DIR__, "code_length_comparison")
-    plot_file_svg = joinpath(directory, "code_lengths.svg")
-    plot_file_tex = joinpath(directory, "code_lengths.tex")
 
-    plot_code_lengths(plot_file_svg, code_lengths, StatsPlots.gr)
-    plot_code_lengths(plot_file_tex, code_lengths, StatsPlots.pgfplotsx)
-
-    csv_file = joinpath(directory, "code_lengths.csv")
-    write_code_lengths(csv_file, code_lengths)
+    plot_code_lengths(joinpath(directory, "code_lengths.svg"), code_lengths)
+    write_code_lengths(joinpath(directory, "code_lengths.csv"), code_lengths)
 
     return nothing
 end
