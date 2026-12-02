@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-30
+# Last Modification: 2026-12-02
 
 using CSV: CSV
 using DataStructures: OrderedDict
@@ -50,8 +50,8 @@ function set_commands()::OrderedDict{String, Cmd}
         "-r",
         "b",
         "--",
-        "template.html",
-        "argparser.html",
+        joinpath(directory, "profile_template.html"),
+        joinpath(directory, "profile_argparser.html"),
     )
 
     # Set the command as `Cmd` object.
