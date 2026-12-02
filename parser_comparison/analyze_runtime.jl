@@ -29,6 +29,8 @@ using Statistics: Statistics
 using StatsPlots: StatsPlots
 using Tables: Tables
 
+ENV["GKSwstype"] = "100"
+
 function set_commands()::OrderedDict{String, Cmd}
     # Set the scripts and their shared command-line arguments.
     directory = joinpath(@__DIR__, "cli_example_medium")
@@ -62,9 +64,9 @@ function set_commands()::OrderedDict{String, Cmd}
     return commands
 end
 
-function get_runtimes(command::Cmd)::Vector{Integer}
+function get_runtimes(command::Cmd)::Vector{Int}
     # Run the command 5000 times and return the runtimes.
-    runtimes = Vector{Integer}()
+    runtimes = Vector{Int}()
     sizehint!(runtimes, 5000)
 
     for _ in 1:5000
@@ -78,8 +80,8 @@ function get_runtimes(command::Cmd)::Vector{Integer}
 end
 
 function compute_runtime_stats(
-    runtimes::Vector{Integer}
-)::OrderedDict{String, Number}
+    runtimes::Vector{Int}
+)::OrderedDict{String, Float64}
     # Compute the mean, standard deviation, and median for the runtimes.
     stats = OrderedDict(
         "Mean"    => Statistics.mean(runtimes),
@@ -92,7 +94,7 @@ end
 
 function plot_runtime_stats(
     plot_file::String,
-    runtimes::OrderedDict{String, Vector{Integer}},
+    runtimes::OrderedDict{String, Vector{Int}},
     backend::Function,
 )::Nothing
     # Create an empty violin plot to fill it later with the data series.
@@ -161,7 +163,7 @@ end
 
 function write_runtime_stats(
     csv_file::String,
-    stats::OrderedDict{String, OrderedDict{String, Number}},
+    stats::OrderedDict{String, OrderedDict{String, Float64}},
 )::Nothing
     # Save the mean, standard deviation, and median for the runtimes as
     # CSV file.
@@ -184,7 +186,7 @@ end
 
 function write_runtimes(
     csv_file::String,
-    runtimes::OrderedDict{String, Vector{Integer}},
+    runtimes::OrderedDict{String, Vector{Int}},
 )::Nothing
     # Save the actual runtimes as CSV file.
     parsers = keys(runtimes)
@@ -196,8 +198,8 @@ end
 
 function main()::Nothing
     # Compute the runtimes for the scripts for comparison.
-    runtimes = OrderedDict{String, Vector{Integer}}()
-    stats = OrderedDict{String, OrderedDict{String, Number}}()
+    runtimes = OrderedDict{String, Vector{Int}}()
+    stats = OrderedDict{String, OrderedDict{String, Float64}}()
 
     commands = set_commands()
     for (parser, command) in pairs(commands)

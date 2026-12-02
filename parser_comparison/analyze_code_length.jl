@@ -20,14 +20,16 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-30
+# Last Modification: 2026-12-02
 
 using CSV: CSV
 using DataStructures: OrderedDict
 using StatsPlots: StatsPlots
 using Tables: Tables
 
-function get_code_length(file::String, parser::String)::Integer
+ENV["GKSwstype"] = "100"
+
+function get_code_length(file::String, parser::String)::Int
     # Count the script's non-commented and non-blank lines.
     lines = readlines(file)
     code_length = 0
@@ -76,7 +78,7 @@ end
 
 function plot_code_lengths(
     plot_file::String,
-    code_lengths::OrderedDict{String, Integer},
+    code_lengths::OrderedDict{String, Int},
     backend::Function,
 )::Nothing
     # Create an empty bar plot to fill it later with the data series.
@@ -168,7 +170,7 @@ end
 
 function write_code_lengths(
     csv_file::String,
-    code_lengths::OrderedDict{String, Integer},
+    code_lengths::OrderedDict{String, Int},
 )::Nothing
     # Save the absolute and relative code lengths as CSV file.
     header = ("Parser", "Code length (absolute)", "Code length (relative)")
@@ -199,7 +201,7 @@ function main()::Nothing
     )
 
     # Compute the code lengths for the parser scripts for comparison.
-    code_lengths = OrderedDict{String, Integer}(
+    code_lengths = OrderedDict{String, Int}(
         parser => get_code_length(file, parser) for (parser, file) in parsers
     )
 
