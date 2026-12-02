@@ -125,7 +125,7 @@ Finally, we need a translation file (here [`translations.yaml`](../../resources/
 
 <summary>Beginning of <code>translations.yaml</code></summary>
 
-<!-- <include command="sed '1,6d;45q' ../resources/translations.yaml" lang="yaml"> -->
+<!-- <include command="sed '1,6d;49q' ../resources/translations.yaml" lang="yaml"> -->
 ```yaml
 Help description:
   en: Command-line program.
@@ -142,6 +142,10 @@ Positional arguments:
 Help options:
   en: Help options
   de: Hilfeoptionen
+
+Help:
+  en: Help
+  de: Hilfe
 
 Usage:
   en: Usage
@@ -193,7 +197,7 @@ The former command prints the American English help message, the latter its Germ
 <!-- <include command="LANG=de_DE.UTF-8 bash ../tutorial/try_localization.sh -h" lang="console"> -->
 ```console
 $ LANG=de_DE.UTF-8 bash ../tutorial/try_localization.sh -h
-╭─ Help ─────────────────────────────────────────────────────────────────────╮
+╭─ Hilfe ────────────────────────────────────────────────────────────────────╮
 │ Eine kurze Kopfzeile fasst zusammen, wie die Hilfe-Meldung zu              │
 │ interpretieren ist.                                                        │
 │ Aufruf: try_localization.sh [OPTIONEN] ARGUMENTE -- [pos_1] pos_2,pos_2    │

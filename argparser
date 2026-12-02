@@ -11880,8 +11880,11 @@ function argparser_print_help_message() {
     # lines, containing the help caption as heading.  Otherwise, don't
     # use a caption.  Finally, print the lines.
     if [[ -n "${styles["help_frame"]}" ]]; then
+        argparser_translate "Help" "Help"
+        caption="${translation}"
+
         argparser_colorize "${styles["help_caption"]}" 1 caption \
-            " Help "
+            " ${caption} "
         argparser_pad "right" "${pad_width}" "${help_message[@]}"
         argparser_draw_frame "${styles["help_frame"]}" 1 "array" \
             "${caption}" "${padded_array[@]}"
