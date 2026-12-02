@@ -31,7 +31,7 @@
 args=(
     "id    | subcommands | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group            | notes      | help                                              "
     "cmd_1 |             |            |           | cmd_1     |          |         |      |        | Subcommands          |            | first subcommand                                  "
-    "cmd_2 |             |            |           | cmd_2     |          |         |      |        | Subcommands          |            | second subcommand                                 "
+    "cmd_2 |             |            |           | cmd_2     |          |         |      |        | Subcommands          | deprecated | second subcommand                                 "
     "pos_1 |             |            |           | pos_1     | 2        | 1,2     | int  | 1      | Positional arguments |            | one positional argument with default and choice   "
     "pos_2 | cmd_1       |            |           | pos_2     |          |         | int  | 2      | Positional arguments |            | two positional arguments without default or choice"
     "var_1 |             | -a         | --var-1   | VAL_1     |          |         | uint | 1      | Mandatory options    |            | one value without default or choice               "

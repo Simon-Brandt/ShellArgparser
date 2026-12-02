@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-12-01
+# Last Modification: 2026-12-02
 
 # TODO: Add tests for errors in the the general arguments parsing.
 
@@ -1404,7 +1404,7 @@ output="$(cat << EOF
 |                                                                            |
 | +- Subcommands ----------------------------------------------------------+ |
 | | cmd_1                       first subcommand                           | |
-| | cmd_2                       second subcommand                          | |
+| | cmd_2                       (DEPRECATED) second subcommand             | |
 | +------------------------------------------------------------------------+ |
 |                                                                            |
 | +- Positional arguments -------------------------------------------------+ |
@@ -1472,6 +1472,8 @@ cmd="bash test_subcommands.sh cmd_2 --help"
 output="$(cat << EOF
 +- Help ----------------------------------------------------------------------+
 | Usage: test_subcommands.sh cmd_2 [OPTIONS]                                  |
+|                                                                             |
+| The subcommand "cmd_2" is deprecated.                                       |
 |                                                                             |
 | Mandatory arguments to long options are mandatory for short options too.    |
 |                                                                             |

@@ -9486,6 +9486,7 @@ function argparser_create_help_message() {
     # - ARGPARSER_USE_SHORT_OPTIONS (read-only)
 
     # Define the local variables.
+    local add_deprecation_note
     local -a all_option_names
     local arg_group
     local -a arg_groups
@@ -9596,6 +9597,7 @@ function argparser_create_help_message() {
     col_2=()
     col_3=()
 
+    add_deprecation_note=false
     exist_mandatory_args=false
     exist_mandatory_values=false
     exist_optional_args=false
@@ -9609,12 +9611,20 @@ function argparser_create_help_message() {
             <<< "${all_notes[${subcommand}]}"
         help_text="${all_help_texts[${subcommand}]}"
 
-        # Set a flag whether the subcommand is deprecated or hidden.
+        # Set a flag whether the subcommand is deprecated or hidden.  If
+        # the current subcommand is the one that's given (if any), set a
+        # different flag to add a deprecation note to the help message's
+        # header, later, instead of as part of the help text as for the
+        # subcommands when none is given.
         is_deprecated=false
         is_hidden=false
         for note in "${notes[@]}"; do
             if [[ "${note}" == "deprecated" ]]; then
-                is_deprecated=true
+                if [[ "${subcommand}" == "${given_subcommand}" ]]; then
+                    add_deprecation_note=true
+                else
+                    is_deprecated=true
+                fi
             elif [[ "${note}" == "hidden" ]]; then
                 is_hidden=true
             fi
@@ -10599,6 +10609,26 @@ function argparser_create_help_message() {
         help_message_blocks["Description,#"]=0
     fi
 
+    # Set the remark that the given subcommand is deprecated.
+    i=0
+    help_message_blocks["Remark,#"]=0
+
+    if [[ "${add_deprecation_note}" == true ]]; then
+        remark="The subcommand \"\$1\" is deprecated."
+
+        argparser_translate "Remark deprecated subcommand" \
+            "${remark}" "${given_subcommand}"
+        argparser_fold " " "${max_message_width}" 0 "${translation}"
+        argparser_colorize "${styles["deprecation_note"]}" 1 "array" \
+            "${folded_array[@]}"
+
+        (( help_message_blocks["Remark,#"] += "${#colorized_array[@]}" ))
+        for (( j = 0; j < "${#colorized_array[@]}"; j++ )); do
+            help_message_blocks["Remark,$((i + j))"]="${colorized_array[j]}"
+        done
+        (( i += "${#colorized_array[@]}" ))
+    fi
+
     # Set the remark for mandatory and/or optional values to keyword
     # arguments (options).
     if [[ "${exist_short_long_option_args}" == true \
@@ -10631,12 +10661,17 @@ function argparser_create_help_message() {
         argparser_colorize "${styles["remark_text"]}" 1 "array" \
             "${folded_array[@]}"
 
-        help_message_blocks["Remark,#"]="${#colorized_array[@]}"
-        for i in "${!colorized_array[@]}"; do
-            help_message_blocks["Remark,${i}"]="${colorized_array[i]}"
+        if (( i > 0 )); then
+            (( help_message_blocks["Remark,#"] += 1 ))
+            help_message_blocks["Remark,${i}"]=""
+            (( i++ ))
+        fi
+
+        (( help_message_blocks["Remark,#"] += "${#colorized_array[@]}" ))
+        for (( j = 0; j < "${#colorized_array[@]}"; j++ )); do
+            help_message_blocks["Remark,$((i + j))"]="${colorized_array[j]}"
         done
-    else
-        help_message_blocks["Remark,#"]=0
+        (( i += "${#colorized_array[@]}" ))
     fi
 
     # For each argument group, print its arguments.

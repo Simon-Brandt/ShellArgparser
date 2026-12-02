@@ -1,6 +1,6 @@
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-12-01
+# Last Modification: 2026-12-02
 # License: Public Domain
 
 # General translations.
@@ -80,6 +80,10 @@ false:
 --version:
   en: show the version and exit
   de: die Version anzeigen und beenden
+
+Remark deprecated subcommand:
+  en: The subcommand "$1" is deprecated.
+  de: Das Subkommando "$1" ist veraltet.
 
 Remark mandatory optional arguments:
   en: >
