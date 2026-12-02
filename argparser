@@ -1711,6 +1711,7 @@ function argparser_cleanup() {
             argparser_check_file \
             argparser_check_shell \
             argparser_check_styles \
+            argparser_check_subcommand \
             argparser_cleanup \
             argparser_colorize \
             argparser_count \
@@ -8417,6 +8418,51 @@ function argparser_parse_positional_args() {
     fi
 }
 
+function argparser_check_subcommand() {
+    # Check if the subcommand accords to its definition.
+    #
+    # Arguments:
+    # - $1: the subcommand's argument identifier
+    #
+    # Nonlocals:
+    # - all_notes: the associative array holding the notes (read-only)
+    # - warning_messages: the indexed array holding the warning messages
+    #
+    # Environment:
+    # - ARGPARSER_ARG_DELIMITER_2 (read-only)
+
+    # Define the local variables.
+    local arg_id
+    local -a display_names_arr
+    local display_names_str
+    local -a notes
+    local subcommand_names
+    local translation
+    local warning_message
+
+    # Read the argument.
+    arg_id="$1"
+
+    # Read the argument's definition.
+    IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a notes \
+        <<< "${all_notes[${arg_id}]}"
+
+    # Get the subcommand's display name for the warning messages.
+    argparser_get_display_names "${arg_id}" "subcommand" false
+    subcommand_names="${display_names_str}"
+
+    # Check the notes.
+    if argparser_in_array "deprecated" "${notes[@]}"; then
+        warning_message="Warning: The subcommand \"\$1\" is deprecated and "
+        warning_message+="will be removed in the future."
+
+        argparser_translate "Warning subcommand deprecation" \
+            "${warning_message}" "${subcommand_names}"
+        warning_message="${translation}"
+        warning_messages+=("${warning_message}")
+    fi
+}
+
 function argparser_check_arg_values() {
     # Check if a script's argument accords to its definition.
     #
@@ -8465,14 +8511,13 @@ function argparser_check_arg_values() {
     local error_message
     local i
     local joined_array
-    local note
     local -a notes
     local prefix
     local -a prefixes
     local -a resolved_choice_values_arr
     local resolved_choice_values_str
     local subcommand
-    local subcommand_names_str
+    local subcommand_names
     local translation
     local type
     local value
@@ -8557,26 +8602,26 @@ function argparser_check_arg_values() {
 
         if [[ -z "${given_subcommand}" ]]; then
             argparser_get_display_names "${subcommand}" "subcommand" false
-            subcommand_names_str="${display_names_str}"
+            subcommand_names="${display_names_str}"
 
             error_message="Error: The argument \"\$1\" is known, but defined "
             error_message+="for the subcommand \"\$2\", which is not given."
 
             argparser_translate "Error arg subcommand 1" "${error_message}" \
-                "${arg_names}" "${subcommand_names_str}"
+                "${arg_names}" "${subcommand_names}"
             error_message="${translation}"
             error_messages+=("${error_message}")
             return
         else
             argparser_get_display_names "${given_subcommand}" "subcommand" \
                 false
-            subcommand_names_str="${display_names_str}"
+            subcommand_names="${display_names_str}"
 
             error_message="Error: The argument \"\$1\" is known, but not "
             error_message+="defined for the given subcommand \"\$2\"."
 
             argparser_translate "Error arg subcommand 2" "${error_message}" \
-                "${arg_names}" "${subcommand_names_str}"
+                "${arg_names}" "${subcommand_names}"
             error_message="${translation}"
             error_messages+=("${error_message}")
             return
@@ -8584,20 +8629,20 @@ function argparser_check_arg_values() {
     fi
 
     # Check the notes.
-    for note in "${notes[@]}"; do
-        if [[ "${note}" == "deprecated" && "${#prefixes[@]}" != 0 ]]; then
-            # Only output a deprecation warning if the argument had been
-            # given (and thus the prefix is non-empty), not when its
-            # default value will be used.
-            warning_message="Warning: The argument \"\$1\" is deprecated and "
-            warning_message+="will be removed in the future."
+    if argparser_in_array "deprecated" "${notes[@]}" \
+        && [[ "${#prefixes[@]}" != 0 ]]
+    then
+        # Only output a deprecation warning if the argument had been
+        # given (and thus the prefix is non-empty), not when its default
+        # value will be used.
+        warning_message="Warning: The argument \"\$1\" is deprecated and will "
+        warning_message+="be removed in the future."
 
-            argparser_translate "Warning deprecation" "${warning_message}" \
-                "${arg_names}"
-            warning_message="${translation}"
-            warning_messages+=("${warning_message}")
-        fi
-    done
+        argparser_translate "Warning arg deprecation" \
+            "${warning_message}" "${arg_names}"
+        warning_message="${translation}"
+        warning_messages+=("${warning_message}")
+    fi
 
     # If the argument is used as flag, but is none (nor can be used as
     # such), output an error message.  In this case, there are empty
@@ -9241,9 +9286,14 @@ function argparser_parse_args() {
         args[${given_subcommand}]=true
     fi
 
-    # Check the arguments' values.
+    # Check the given subcommand.
     error_messages=()
     warning_messages=()
+    if [[ -n "${given_subcommand}" ]]; then
+        argparser_check_subcommand "${given_subcommand}"
+    fi
+
+    # Check the arguments' values.
     for arg_id in "${!all_short_options[@]}" "${all_positional_args[@]}"; do
         # Check which defined argument is given to the script.  Omitted
         # arguments or those without value are assigned the empty string

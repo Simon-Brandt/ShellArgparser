@@ -1317,6 +1317,14 @@ Error pos arg count 3:
   de: >
     Fehler: $1 positionale Argumente sind erforderlich, aber $2 sind gegeben.
 
+# Translations for checking the subcommands.
+Warning subcommand deprecation:
+  en: >
+    Warning: The subcommand "$1" is deprecated and will be removed in the
+    future.
+  de: >
+    Warnung: Das Subkommando "$1" ist veraltet und wird in Zukunft entfernt.
+
 # Translations for checking the values of the arguments.
 Error arg subcommand 1:
   en: >
@@ -1334,7 +1342,7 @@ Error arg subcommand 2:
     Fehler: Das Argument "$1" ist bekannt, aber für das gegebene Subkommando
     "$2" nicht definiert.
 
-Warning deprecation:
+Warning arg deprecation:
   en: >
     Warning: The argument "$1" is deprecated and will be removed in the future.
   de: >

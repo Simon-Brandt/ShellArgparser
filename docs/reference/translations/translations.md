@@ -1367,7 +1367,15 @@
   - `$1`: The number of required positional arguments.
   - `$2`: The number of given positional arguments.
 
-#### 9.5.164. `Error arg subcommand 1`
+#### 9.5.164. `Warning subcommand deprecation`
+
+- ***Message:*** `Warning: The subcommand "$1" is deprecated and will be removed in the future.`
+- ***Description:*** The warning that on the command line, a deprecated subcommand is given.
+- ***Reasons for warning:*** When parsing the command line, the Argparser found a subcommand which is defined as deprecated. Thus, it warns your script's user to adapt the workflow.
+- ***Interpolated variables:***
+  - `$1`: The subcommand's display (value) names.
+
+#### 9.5.165. `Error arg subcommand 1`
 
 - ***Message:*** `Error: The argument "$1" is known, but defined for the subcommand "$2", which is not given.`
 - ***Description:*** The error that on the command line, an argument is given that belongs to a subcommand.
@@ -1376,7 +1384,7 @@
   - `$1`: The argument.
   - `$2`: The subcommand.
 
-#### 9.5.165. `Error arg subcommand 2`
+#### 9.5.166. `Error arg subcommand 2`
 
 - ***Message:*** `Error: The argument "$1" is known, but not defined for the given subcommand "$2".`
 - ***Description:*** The error that on the command line, an argument is given that belongs to a different subcommand.
@@ -1385,7 +1393,7 @@
   - `$1`: The argument.
   - `$2`: The subcommand.
 
-#### 9.5.166. `Warning deprecation`
+#### 9.5.167. `Warning arg deprecation`
 
 - ***Message:*** `Warning: The argument "$1" is deprecated and will be removed in the future.`
 - ***Description:*** The warning that on the command line, a deprecated argument is given.
@@ -1393,7 +1401,7 @@
 - ***Interpolated variables:***
   - `$1`: The argument's display (option or value) names.
 
-#### 9.5.167. `Error arg no flag 1`
+#### 9.5.168. `Error arg no flag 1`
 
 - ***Message:*** `Error: The option "$1" is no flag and thus needs a value after the option name.`
 - ***Description:*** The error that on the command line, a non-flag is given without a value.
@@ -1401,7 +1409,7 @@
 - ***Interpolated variables:***
   - `$1`: The argument's display (option or value) names.
 
-#### 9.5.168. `Error arg no flag 2`
+#### 9.5.169. `Error arg no flag 2`
 
 - ***Message:*** `Error: The option "$1" is not used as a flag (it has a value given) and thus cannot be given with a "+" or "{$2}-" prefix.`
 - ***Description:*** The error that on the command line, a flag-like argument with value is inverted or negated.
@@ -1409,7 +1417,7 @@
 - ***Interpolated variables:***
   - `$1`: The argument's display (option or value) names.
 
-#### 9.5.169. `Error arg no flag 3`
+#### 9.5.170. `Error arg no flag 3`
 
 - ***Message:*** `Error: The option "$1" is no flag and thus cannot be given with a "+" or "{$2}-" prefix.`
 - ***Description:*** The error that on the command line, a non-flag is inverted or negated.
@@ -1417,7 +1425,7 @@
 - ***Interpolated variables:***
   - `$1`: The argument's display (option or value) names.
 
-#### 9.5.170. `Error mandatory arg`
+#### 9.5.171. `Error mandatory arg`
 
 - ***Message:*** `Error: The argument "$1" is mandatory, but not given.`
 - ***Description:*** The error that on the command line, a mandatory argument is not given.
@@ -1425,7 +1433,7 @@
 - ***Interpolated variables:***
   - `$1`: The argument's display (option or value) names.
 
-#### 9.5.171. `Error wrong arg number 1`
+#### 9.5.172. `Error wrong arg number 1`
 
 - ***Message:*** `Error: The argument "$1" requires at least 1 value, but has $2 given.`
 - ***Description:*** The error that on the command line, an argument has a wrong number of values given, while requiring at least one.
@@ -1434,7 +1442,7 @@
   - `$1`: The argument's display (option or value) names.
   - `$2`: The number of given values.
 
-#### 9.5.172. `Warning wrong arg number 1`
+#### 9.5.173. `Warning wrong arg number 1`
 
 - ***Message:*** `Warning: The argument "$1" requires at least 1 value, but has $2 given.  For convenience, the default ($3) is used.`
 - ***Description:*** The warning that on the command line, an argument has a wrong number of values given, while requiring at least one.
@@ -1444,7 +1452,7 @@
   - `$2`: The number of given values.
   - `$3`: The default values.
 
-#### 9.5.173. `Error wrong arg number 2`
+#### 9.5.174. `Error wrong arg number 2`
 
 - ***Message:*** `Error: The argument "$1" requires 0 or 1 value, but has $2 given.`
 - ***Description:*** The error that on the command line, an argument has a wrong number of values given, while requiring zero or one.
@@ -1453,7 +1461,7 @@
   - `$1`: The argument's display (option or value) names.
   - `$2`: The number of given values.
 
-#### 9.5.174. `Warning wrong arg number 2`
+#### 9.5.175. `Warning wrong arg number 2`
 
 - ***Message:*** `Warning: The argument "$1" requires at 0 or 1 value, but has $2 given.  For convenience, the default ($3) is used.`
 - ***Description:*** The warning that on the command line, an argument has a wrong number of values given, while requiring zero or one.
@@ -1463,7 +1471,7 @@
   - `$2`: The number of given values.
   - `$3`: The default values.
 
-#### 9.5.175. `Error wrong arg number 3`
+#### 9.5.176. `Error wrong arg number 3`
 
 - ***Message:*** `Error: The argument "$1" requires 1 value, but has $2 given.`
 - ***Description:*** The error that on the command line, an argument has a wrong number of values given, while requiring one.
@@ -1472,7 +1480,7 @@
   - `$1`: The argument's display (option or value) names.
   - `$2`: The number of given values.
 
-#### 9.5.176. `Warning wrong arg number 3`
+#### 9.5.177. `Warning wrong arg number 3`
 
 - ***Message:*** `Warning: The argument "$1" requires 1 value, but has $2 given.  For convenience, the default ($3) is used.`
 - ***Description:*** The warning that on the command line, an argument has a wrong number of values given, while requiring one.
@@ -1482,7 +1490,7 @@
   - `$2`: The number of given values.
   - `$3`: The default values.
 
-#### 9.5.177. `Error wrong arg number 4`
+#### 9.5.178. `Error wrong arg number 4`
 
 - ***Message:*** `Error: The argument "$1" requires $2 values, but has $3 given.`
 - ***Description:*** The error that on the command line, an argument has a wrong number of values given.
@@ -1492,7 +1500,7 @@
   - `$2`: The number of required values.
   - `$3`: The number of given values.
 
-#### 9.5.178. `Warning wrong arg number 4`
+#### 9.5.179. `Warning wrong arg number 4`
 
 - ***Message:*** `Warning: The argument "$1" requires $2 values, but has $3 given.  For convenience, the default ($4) is used.`
 - ***Description:*** The warning that on the command line, an argument has a wrong number of values given.
@@ -1503,7 +1511,7 @@
   - `$3`: The number of given values.
   - `$4`: The default values.
 
-#### 9.5.179. `Error arg choice`
+#### 9.5.180. `Error arg choice`
 
 - ***Message:*** `Error: The argument "$1" must be in {$2}, but is {$3}.`
 - ***Description:*** The error that a given arguments' values aren't a subset of the choice values.
@@ -1513,7 +1521,7 @@
   - `$2`: The choice values.
   - `$3`: The given values.
 
-#### 9.5.180. `Error arg bool`
+#### 9.5.181. `Error arg bool`
 
 - ***Message:*** `Error: The argument "$1" is set to "$2", but must be a Boolean, i.e., "true" or "false".`
 - ***Description:*** The error that a given argument's value's data type is not a Boolean.
@@ -1522,7 +1530,7 @@
   - `$1`: The argument's display (option or value) names.
   - `$2`: The given value.
 
-#### 9.5.181. `Error arg char`
+#### 9.5.182. `Error arg char`
 
 - ***Message:*** `Error: The argument "$1" is set to "$2", but must be a character, i.e., a string comprising one printable symbol.`
 - ***Description:*** The error that a given argument's value's data type is not a character.
@@ -1531,7 +1539,7 @@
   - `$1`: The argument's display (option or value) names.
   - `$2`: The given value.
 
-#### 9.5.182. `Error arg float`
+#### 9.5.183. `Error arg float`
 
 - ***Message:*** `Error: The argument "$1" is set to "$2", but must be a floating-point number, i.e., comprise only digits, a dot, and possibly a leading sign.`
 - ***Description:*** The error that a given argument's value's data type is not a floating-point number.
@@ -1540,7 +1548,7 @@
   - `$1`: The argument's display (option or value) names.
   - `$2`: The given value.
 
-#### 9.5.183. `Error arg int`
+#### 9.5.184. `Error arg int`
 
 - ***Message:*** `Error: The argument "$1" is set to "$2", but must be an integer, i.e., comprise only digits and possibly a leading sign.`
 - ***Description:*** The error that a given argument's value's data type is not an integer.
@@ -1549,7 +1557,7 @@
   - `$1`: The argument's display (option or value) names.
   - `$2`: The given value.
 
-#### 9.5.184. `Error arg uint`
+#### 9.5.185. `Error arg uint`
 
 - ***Message:*** `Error: The argument "$1" is set to "$2", but must be an unsigned integer, i.e., comprise only digits and no sign.`
 - ***Description:*** The error that a given argument's value's data type is not an unsigned integer.

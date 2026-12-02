@@ -1331,7 +1331,13 @@ The positional argument "pos_1" on index 1 is set to "".
 The positional argument "pos_2" on index 2 is set to "".
 EOF
 )"
-error=""
+error="$(cat << EOF
++- Warning -------------------------------------------------------------+
+| test_subcommands.sh: The subcommand "cmd_2" is deprecated and will be |
+|                      removed in the future.                           |
++-----------------------------------------------------------------------+
+EOF
+)"
 print_diff "${cmd}" "${output}" "${error}"
 
 # 6.4.  Test the version message.
