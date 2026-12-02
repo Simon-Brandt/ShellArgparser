@@ -30,7 +30,7 @@ The values in multi-value fields are delimited by an [`ARGPARSER_ARG_DELIMITER_2
 #### Table of contents (Arguments definition)
 
 1. [Argument ID (`id`)](#911-argument-id-id)
-1. [Subcommands 2](#912-subcommands-2)
+1. [Subcommands (`subcommands`)](#912-subcommands-subcommands)
 1. [Short option names (`short_opts`)](#913-short-option-names-short_opts)
 1. [Long option names (`long_opts`)](#914-long-option-names-long_opts)
 1. [Value names (`val_names`)](#915-value-names-val_names)
@@ -49,7 +49,7 @@ The argument identifier must be a valid variable identifier in Bash syntax. Thes
 
 Three argument identifiers are "special": If you set [`ARGPARSER_ADD_HELP`](environment_variables/environment_variables.md#942-argparser_add_help) to `false`, you can define a better customized help option by giving it the identifier `"help"`. Likewise, you can define a custom usage option with `"usage"` (and [`ARGPARSER_ADD_USAGE`](environment_variables/environment_variables.md#943-argparser_add_usage) set to `false`) and a custom version option with `"version"` (and [`ARGPARSER_ADD_VERSION`](environment_variables/environment_variables.md#944-argparser_add_version) set to `false`). This differs from the [`ARGPARSER_HELP_OPTIONS`](environment_variables/environment_variables.md#9432-argparser_help_options), [`ARGPARSER_USAGE_OPTIONS`](environment_variables/environment_variables.md#9458-argparser_usage_options), and [`ARGPARSER_VERSION_OPTIONS`](environment_variables/environment_variables.md#9468-argparser_version_options) in so far as you can set custom help texts for the options, and not just custom option names. You could also move the option selectively to a different argument group, other than the [`ARGPARSER_HELP_ARG_GROUP`](environment_variables/environment_variables.md#9426-argparser_help_arg_group).
 
-#### 9.1.2. Subcommands 2
+#### 9.1.2. Subcommands (`subcommands`)
 
 The subcommands column assigns an argument to a subcommand by stating the latter's argument identifier. Currently, it is not possible to nest subcommands by stating a subcommand on a subcommand.
 

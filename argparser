@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-12-01
+# Last Modification: 2026-12-02
 
 # TODO: Output a warning message when options in the configuration file
 #       are set that don't correspond to Argparser environment
@@ -5153,7 +5153,7 @@ function argparser_parse_args_definition() {
     # Get the column indices of all fields.
     column_indices=(
         [id]=""
-        [subcommand]=""
+        [subcommands]=""
         [short_opts]=""
         [long_opts]=""
         [val_names]=""
@@ -5246,8 +5246,8 @@ function argparser_parse_args_definition() {
         arg_id="${fields[${column_indices["id"]}]}"
 
         # Get the subcommand.
-        if [[ -n "${column_indices["subcommand"]}" ]]; then
-            subcommand="${fields[${column_indices["subcommand"]}]}"
+        if [[ -n "${column_indices["subcommands"]}" ]]; then
+            subcommand="${fields[${column_indices["subcommands"]}]}"
         else
             subcommand=""
         fi

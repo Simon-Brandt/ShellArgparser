@@ -23,7 +23,7 @@
 
 1. [Arguments definition](arguments_definition.md#91-arguments-definition)
    1. [Argument ID (`id`)](arguments_definition.md#911-argument-id-id)
-   1. [Subcommands 2](arguments_definition.md#912-subcommands-2)
+   1. [Subcommands (`subcommands`)](arguments_definition.md#912-subcommands-subcommands)
    1. [Short option names (`short_opts`)](arguments_definition.md#913-short-option-names-short_opts)
    1. [Long option names (`long_opts`)](arguments_definition.md#914-long-option-names-long_opts)
    1. [Value names (`val_names`)](arguments_definition.md#915-value-names-val_names)
