@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-14
+# Last Modification: 2026-12-02
 
 # Usage: Run this script from test_features.sh as
 # bash test_features.sh \
@@ -32,13 +32,13 @@
 # Parse the arguments.  Since the test runs in a subshell, it is not
 # necessary to define "exit" as alias for "return".  Then, the final
 # check for the variables sets the test's result as exit code.
-ARGPARSER_STYLE_FILE="$(dirname "$0")/styles_argparser.cfg"
 ARGPARSER_USE_STYLES="always"
+ARGPARSER_USE_UNICODE=true
 
 # shellcheck disable=SC2190  # Indexed, not associative array.
 args=(
-    "id  | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help        "
-    "var | v          |           | VAL       |          |         | str  | 1      | Options   |       | short option"
+    "id  | subcommands | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help        "
+    "var |             | -v         |           | VAL       |          |         | str  | 1      | Options   |       | short option"
 )
 actual_output="$(source argparser -- "$@" 2> /dev/null)"
 expected_output="$(< "$(dirname "$0")/help_message_argparser.ansi")"

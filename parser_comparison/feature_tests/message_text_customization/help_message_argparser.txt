@@ -1,4 +1,4 @@
 Usage: test_argparser.sh -v=VAL
 
 -v=VAL:     short option
--h, --help: display this help and exit
+-h, --help: show this help and exit

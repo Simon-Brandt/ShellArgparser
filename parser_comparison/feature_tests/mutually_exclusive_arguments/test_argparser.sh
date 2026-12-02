@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-08
+# Last Modification: 2026-12-02
 
 # Usage: Run this script from test_features.sh as
 # bash test_features.sh \
@@ -43,9 +43,9 @@ declare var_b
 
 # shellcheck disable=SC2190  # Indexed, not associative array.
 args=(
-    "id    | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help"
-    "var_a | a          |           |           | false    |         | bool | 0      | Options   |       | flag"
-    "var_b | b          |           |           | false    |         | bool | 0      | Options   |       | flag"
+    "id    | subcommands | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help"
+    "var_a |             | -a         |           |           | false    |         | bool | 0      | Options   |       | flag"
+    "var_b |             | -b         |           |           | false    |         | bool | 0      | Options   |       | flag"
 )
 source argparser -- "$@" &> /dev/null
 

@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-21
+# Last Modification: 2026-12-02
 
 # Usage: Run this script from test_features.sh as
 # bash test_features.sh \
@@ -37,16 +37,18 @@ ARGPARSER_HELP_FILE="$(dirname "$0")/help_message_argparser.txt"
 
 # shellcheck disable=SC2190  # Indexed, not associative array.
 args=(
-    "id  | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help        "
-    "var | v          |           | VAL       |          |         | str  | 1      | Options   |       | short option"
+    "id  | subcommands | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help        "
+    "var |             | -v         |           | VAL       |          |         | str  | 1      | Options   |       | short option"
 )
 actual_output="$(source argparser -- "$@" 2> /dev/null)"
 
 expected_output="$(cat << EOF
-Usage: test_argparser.sh -v=VAL
-
--v=VAL:     short option
--h, --help: display this help and exit
++- Help ------------------------------+
+| Usage: test_argparser.sh -v=VAL     |
+|                                     |
+| -v=VAL:     short option            |
+| -h, --help: show this help and exit |
++-------------------------------------+
 EOF
 )"
 

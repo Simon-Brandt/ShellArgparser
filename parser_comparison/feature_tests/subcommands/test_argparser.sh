@@ -43,7 +43,7 @@ declare cmd
 args=(
     "id  | subcommands | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group   | notes | help        "
     "cmd |             |            |           | cmd       |          |         |      |        | Subcommands |       | subcommand  "
-    "var | cmd         | v          |           | VAL       |          |         | str  | 1      | Options     |       | short option"
+    "var | cmd         | -v         |           | VAL       |          |         | str  | 1      | Options     |       | short option"
 )
 source argparser -- "$@" &> /dev/null
 

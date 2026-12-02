@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-28
+# Last Modification: 2026-12-02
 
 # Usage: Run this script from test_features.sh as
 # bash test_features.sh \
@@ -37,8 +37,8 @@ ARGPARSER_HELP_EXIT_CODE=5
 
 # shellcheck disable=SC2190  # Indexed, not associative array.
 args=(
-    "id  | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help        "
-    "var | v          |           | VAL       |          |         | str  | 1      | Options   |       | short option"
+    "id  | subcommands | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help        "
+    "var |             | -v         |           | VAL       |          |         | str  | 1      | Options   |       | short option"
 )
 (source argparser -- "$@" &> /dev/null)
 exit_code="$?"

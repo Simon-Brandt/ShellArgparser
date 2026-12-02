@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-08
+# Last Modification: 2026-12-02
 
 # Usage: Run this script from test_features.sh as
 # bash test_features.sh \
@@ -35,25 +35,25 @@
 
 # shellcheck disable=SC2190  # Indexed, not associative array.
 args=(
-    "id  | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help        "
-    "var | v          |           | VAL       |          |         | str  | 1      | Options   |       | short option"
+    "id  | subcommands | short_opts | long_opts | val_names | defaults | choices | type | arg_no | arg_group | notes | help        "
+    "var |             | -v         |           | VAL       |          |         | str  | 1      | Options   |       | short option"
 )
 actual_output="$(source argparser -- "$@" 2> /dev/null)"
 
 expected_output="$(cat << EOF
-Usage: test_argparser.sh ARGUMENTS
-
-Mandatory arguments to long options are mandatory for short options too.
-
-+- Options -----------------------------------------------------------+
-| -v=VAL                short option                                  |
-+---------------------------------------------------------------------+
-
-+- Help options ------------------------------------------------------+
-| [-h, -?], [--help]    display this help and exit (default: false)   |
-| [-u],     [--usage]   display the usage and exit (default: false)   |
-| [-V],     [--version] display the version and exit (default: false) |
-+---------------------------------------------------------------------+
++- Help ---------------------------------------------------------------+
+| Usage: test_argparser.sh ARGUMENTS                                   |
+|                                                                      |
+| +- Options --------------------------------------------------------+ |
+| | -v=VAL                short option                               | |
+| +------------------------------------------------------------------+ |
+|                                                                      |
+| +- Help options ---------------------------------------------------+ |
+| | [-h, -?], [--help]    show this help and exit (default: false)   | |
+| | [-u],     [--usage]   show the usage and exit (default: false)   | |
+| | [-V],     [--version] show the version and exit (default: false) | |
+| +------------------------------------------------------------------+ |
++----------------------------------------------------------------------+
 EOF
 )"
 

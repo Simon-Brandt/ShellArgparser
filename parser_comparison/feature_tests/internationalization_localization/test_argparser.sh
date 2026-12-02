@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-10-27
+# Last Modification: 2026-12-02
 
 # Usage: Run this script from test_features.sh as
 # bash test_features.sh \
@@ -46,21 +46,23 @@ args=(
 actual_output="$(source argparser -- "$@" 2> /dev/null)"
 
 expected_output="$(cat << EOF
-Aufruf: test_argparser.sh ARGUMENTE
-
-Kommandozeilenprogramm.
-
-Erforderliche Argumente für lange Optionen sind auch für kurze erforderlich.
-
-+- Optionen ---------------------------------------------------------------+
-| -v=VAL                kurze Option                                       |
-+--------------------------------------------------------------------------+
-
-+- Hilfsoptionen ----------------------------------------------------------+
-| [-h, -?], [--help]    diese Hilfe anzeigen und beenden (Vorgabe: falsch) |
-| [-u],     [--usage]   den Aufruf anzeigen und beenden (Vorgabe: falsch)  |
-| [-V],     [--version] die Version anzeigen und beenden (Vorgabe: falsch) |
-+--------------------------------------------------------------------------+
++- Hilfe ---------------------------------------------------------------------+
+| Aufruf: test_argparser.sh ARGUMENTE                                         |
+|                                                                             |
+| Kommandozeilenprogramm.                                                     |
+|                                                                             |
+| +- Optionen --------------------------------------------------------------+ |
+| | -v=VAL                kurze Option                                      | |
+| +-------------------------------------------------------------------------+ |
+|                                                                             |
+| +- Hilfeoptionen ---------------------------------------------------------+ |
+| | [-h, -?], [--help]    diese Hilfe anzeigen und beenden (Vorgabe:        | |
+| |                       falsch)                                           | |
+| | [-u],     [--usage]   den Aufruf anzeigen und beenden (Vorgabe: falsch) | |
+| | [-V],     [--version] die Version anzeigen und beenden (Vorgabe:        | |
+| |                       falsch)                                           | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+
 EOF
 )"
 
