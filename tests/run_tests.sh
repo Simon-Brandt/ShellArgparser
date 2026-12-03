@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-12-02
+# Last Modification: 2026-12-03
 
 # TODO: Add tests for errors in the the general arguments parsing.
 
@@ -2383,7 +2383,7 @@ test_number="${test_section}.8"
 test_type="help"
 cmd="LANG=de_DE.UTF-8 bash test_localization.sh --help"
 output="$(cat << EOF
-+- Help ---------------------------------------------------------------------+
++- Hilfe --------------------------------------------------------------------+
 | Eine kurze Kopfzeile fasst zusammen, wie die Hilfe-Meldung zu              |
 | interpretieren ist.                                                        |
 | Aufruf: test_localization.sh [OPTIONEN] ARGUMENTE -- [pos_1] pos_2,pos_2   |
