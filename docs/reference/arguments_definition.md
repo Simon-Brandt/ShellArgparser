@@ -51,7 +51,7 @@ Three argument identifiers are "special": If you set [`ARGPARSER_ADD_HELP`](envi
 
 #### 9.1.2. Subcommands (`subcommands`)
 
-The subcommands column assigns an argument to a subcommand by stating the latter's argument identifier. Currently, it is not possible to nest subcommands by stating a subcommand on a subcommand.
+The subcommands column assigns an argument to one or more subcommands by stating the latter's argument identifier. Currently, it is not possible to nest subcommands by stating a subcommand on a subcommand. You can, however, assign an argument to different subcommands, which is useful when multiple subcommands shall have the same functionality, like verbose output. This way, it isn't necessary to define `--verbose` options for each subcommand, each with a different argument identifier&mdash;instead, you can re-use the one argument.
 
 #### 9.1.3. Short option names (`short_opts`)
 

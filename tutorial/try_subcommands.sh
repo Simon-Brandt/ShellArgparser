@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-12-02
+# Last Modification: 2026-12-04
 
 # Usage: Run this script with "bash try_subcommands.sh".
 
@@ -41,7 +41,7 @@ args=(
     "var_3 | cmd_1       | -c         | --var-3   | VAL_3     |          | A,B     | char | +      | Mandatory options    |            | at least one value with choice                    "
     "var_4 | cmd_2       | -d         |           | VAL_4     | A        | A-C     | char | 1      | Optional options     |            | one value with default and choice                 "
     "var_5 |             |            | --var-5   | VAL_5     | E        |         | str  | 1      | Optional options     |            | one value with default                            "
-    "var_6 | cmd_2       | -f         | --var-6   | VAL_6     | false    |         | bool | 0      | Optional options     |            | no value (flag) with default                      "
+    "var_6 | cmd_1,cmd_2 | -f         | --var-6   | VAL_6     | false    |         | bool | 0      | Optional options     |            | no value (flag) with default                      "
     "var_7 |             | -g         | --var-7   | VAL_7     | true     |         | bool | 0      | Optional options     | deprecated | no value (flag) with default                      "
 )
 source argparser -- "$@"

@@ -484,7 +484,7 @@ args=(
     "var_3 | cmd_1       | -c         | --var-3   | VAL_3     |          | A,B     | char | +      | Mandatory options    |            | at least one value with choice                    "
     "var_4 | cmd_2       | -d         |           | VAL_4     | A        | A-C     | char | 1      | Optional options     |            | one value with default and choice                 "
     "var_5 |             |            | --var-5   | VAL_5     | E        |         | str  | 1      | Optional options     |            | one value with default                            "
-    "var_6 | cmd_2       | -f         | --var-6   | VAL_6     | false    |         | bool | 0      | Optional options     |            | no value (flag) with default                      "
+    "var_6 | cmd_1,cmd_2 | -f         | --var-6   | VAL_6     | false    |         | bool | 0      | Optional options     |            | no value (flag) with default                      "
     "var_7 |             | -g         | --var-7   | VAL_7     | true     |         | bool | 0      | Optional options     | deprecated | no value (flag) with default                      "
 )
 source argparser -- "$@"
@@ -555,7 +555,7 @@ As you can see, we now have a new help message section called "Subcommands", whi
 ```console
 $ bash ../tutorial/try_subcommands.sh cmd_1 --help
 ╭─ Help ─────────────────────────────────────────────────────────────────────╮
-│ Usage: try_subcommands.sh cmd_1 ARGUMENTS -- pos_2,pos_2                   │
+│ Usage: try_subcommands.sh cmd_1 [OPTIONS] ARGUMENTS -- pos_2,pos_2         │
 │                                                                            │
 │ Mandatory arguments to long options are mandatory for short options too.   │
 │                                                                            │
@@ -566,6 +566,11 @@ $ bash ../tutorial/try_subcommands.sh cmd_1 --help
 │                                                                            │
 │ ╭─ Mandatory options ────────────────────────────────────────────────────╮ │
 │ │ -c,       --var-3={A,B}... at least one value with choice              │ │
+│ ╰────────────────────────────────────────────────────────────────────────╯ │
+│                                                                            │
+│ ╭─ Optional options ─────────────────────────────────────────────────────╮ │
+│ │ [-f],     [--var-6]        no value (flag) with default (default:      │ │
+│ │                            false)                                      │ │
 │ ╰────────────────────────────────────────────────────────────────────────╯ │
 │                                                                            │
 │ ╭─ Help options ─────────────────────────────────────────────────────────╮ │
@@ -625,7 +630,7 @@ The keyword argument "var_2" is set to "".
 The keyword argument "var_3" is set to "A,B,A".
 The keyword argument "var_4" is set to "".
 The keyword argument "var_5" is set to "".
-The keyword argument "var_6" is set to "".
+The keyword argument "var_6" is set to "false".
 The keyword argument "var_7" is set to "".
 The positional argument "pos_1" on index 1 is set to "".
 The positional argument "pos_2" on index 2 is set to "1,2".
@@ -657,9 +662,9 @@ $ bash ../tutorial/try_subcommands.sh cmd_1 1 2 --var-3 A B A -d B
 │                     given subcommand "cmd_1".                           │
 ╰─────────────────────────────────────────────────────────────────────────╯
 
-╭─ Usage ────────────────────────────────────────────────────────────╮
-│ try_subcommands.sh cmd_1 [-h,-? | -u | -V] -c={A,B}... pos_2,pos_2 │
-╰────────────────────────────────────────────────────────────────────╯
+╭─ Usage ─────────────────────────────────────────────────────────────────╮
+│ try_subcommands.sh cmd_1 [-h,-? | -u | -V] [-f] -c={A,B}... pos_2,pos_2 │
+╰─────────────────────────────────────────────────────────────────────────╯
 ```
 <!-- </include> -->
 

@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-12-03
+# Last Modification: 2026-12-04
 
 # TODO: Add tests for errors in the the general arguments parsing.
 
@@ -1306,7 +1306,7 @@ The keyword argument "var_2" is set to "".
 The keyword argument "var_3" is set to "A,B,A".
 The keyword argument "var_4" is set to "".
 The keyword argument "var_5" is set to "".
-The keyword argument "var_6" is set to "".
+The keyword argument "var_6" is set to "false".
 The keyword argument "var_7" is set to "".
 The positional argument "pos_1" on index 1 is set to "".
 The positional argument "pos_2" on index 2 is set to "1,2".
@@ -1377,9 +1377,9 @@ test_number="${test_section}.6"
 test_type="usage"
 cmd="bash test_subcommands.sh cmd_1 --usage"
 output="$(cat << EOF
-+- Usage -------------------------------------------------------------+
-| test_subcommands.sh cmd_1 [-h,-? | -u | -V] -c={A,B}... pos_2,pos_2 |
-+---------------------------------------------------------------------+
++- Usage ------------------------------------------------------------------+
+| test_subcommands.sh cmd_1 [-h,-? | -u | -V] [-f] -c={A,B}... pos_2,pos_2 |
++--------------------------------------------------------------------------+
 EOF
 )"
 error=""
@@ -1447,7 +1447,7 @@ test_type="help"
 cmd="bash test_subcommands.sh cmd_1 --help"
 output="$(cat << EOF
 +- Help ---------------------------------------------------------------------+
-| Usage: test_subcommands.sh cmd_1 ARGUMENTS -- pos_2,pos_2                  |
+| Usage: test_subcommands.sh cmd_1 [OPTIONS] ARGUMENTS -- pos_2,pos_2        |
 |                                                                            |
 | Mandatory arguments to long options are mandatory for short options too.   |
 |                                                                            |
@@ -1458,6 +1458,11 @@ output="$(cat << EOF
 |                                                                            |
 | +- Mandatory options ----------------------------------------------------+ |
 | | -c,       --var-3={A,B}... at least one value with choice              | |
+| +------------------------------------------------------------------------+ |
+|                                                                            |
+| +- Optional options -----------------------------------------------------+ |
+| | [-f],     [--var-6]        no value (flag) with default (default:      | |
+| |                            false)                                      | |
 | +------------------------------------------------------------------------+ |
 |                                                                            |
 | +- Help options ---------------------------------------------------------+ |

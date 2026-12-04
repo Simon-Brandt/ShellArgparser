@@ -679,11 +679,12 @@
 
 #### 9.5.86. `Error arg def pos subcommand`
 
-- ***Message:*** `Error: The positional argument with the identifier "$1" has more than one subcommand defined, which is not supported.`
-- ***Description:*** The error that in the arguments definition, a positional argument has more than one subcommand given.
-- ***Reasons for error:*** When parsing the arguments definition, the Argparser found a line in the definition having a positional argument defined for at least two subcommands. This is not yet supported.
+- ***Message:*** `Error: The positional argument with the identifier "$1" has the subcommand "$2" defined, which does not exist.`
+- ***Description:*** The error that in the arguments definition, a positional argument has a non-existent subcommand given.
+- ***Reasons for error:*** When parsing the arguments definition, the Argparser found a line in the definition having a positional argument defined for a subcommand that is undefined, *i.e.*, where there is no argument with a corresponding argument identifer.
 - ***Interpolated variables:***
   - `$1`: The argument identifier.
+  - `$2`: The subcommand.
 
 #### 9.5.87. `Error arg def pos default value flag`
 
@@ -952,11 +953,12 @@
 
 #### 9.5.117. `Error arg def option subcommand`
 
-- ***Message:*** `Error: The option with the identifier "$1" has more than one subcommand defined, which is not supported.`
-- ***Description:*** The error that in the arguments definition, a keyword argument has more than one subcommand given.
-- ***Reasons for error:*** When parsing the arguments definition, the Argparser found a line in the definition having a keyword argument defined for at least two subcommands. This is not yet supported.
+- ***Message:*** `Error: The option with the identifier "$1" has the subcommand "$2" defined, which does not exist.`
+- ***Description:*** The error that in the arguments definition, a keyword argument has a non-existent subcommand given.
+- ***Reasons for error:*** When parsing the arguments definition, the Argparser found a line in the definition having a keyword argument defined for a subcommand that is undefined, *i.e.*, where there is no argument with a corresponding argument identifer.
 - ***Interpolated variables:***
   - `$1`: The argument identifier.
+  - `$2`: The subcommand.
 
 #### 9.5.118. `Error arg def option short name empty`
 
@@ -1382,12 +1384,12 @@
 
 #### 9.5.166. `Error arg subcommand 1`
 
-- ***Message:*** `Error: The argument "$1" is known, but defined for the subcommand "$2", which is not given.`
+- ***Message:*** `Error: The argument "$1" is known, but defined for the subcommands "$2", neither of which is given.`
 - ***Description:*** The error that on the command line, an argument is given that belongs to a subcommand.
-- ***Reasons for error:*** When parsing the command line, the Argparser found an argument that is defined, but belongs to a subcommand, while none is given.
+- ***Reasons for error:*** When parsing the command line, the Argparser found an argument that is defined, but belongs to one or more subcommands, while none is given.
 - ***Interpolated variables:***
   - `$1`: The argument.
-  - `$2`: The subcommand.
+  - `$2`: The subcommands.
 
 #### 9.5.167. `Error arg subcommand 2`
 

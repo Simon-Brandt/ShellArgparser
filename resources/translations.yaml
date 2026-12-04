@@ -1,6 +1,6 @@
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-12-02
+# Last Modification: 2026-12-04
 # License: Public Domain
 
 # General translations.
@@ -644,11 +644,11 @@ Error arg def pos id:
 
 Error arg def pos subcommand:
   en: >
-    Error: The positional argument with the identifier "$1" has more than one
-    subcommand defined, which is not supported.
+    Error: The positional argument with the identifier "$1" has the subcommand
+    "$2" defined, which does not exist.
   de: >
-    Fehler: Das positionale Argument mit dem Identifikator "$1" hat mehr als
-    ein Subkommando definiert, was nicht unterstützt wird.
+    Fehler: Das positionale Argument mit dem Identifikator "$1" hat das
+    Subkommando "$2" definiert, welches nicht existiert.
 
 Error arg def pos default value flag:
   en: >
@@ -933,11 +933,11 @@ Error arg def option id version:
 
 Error arg def option subcommand:
   en: >
-    Error: The option with the identifier "$1" has more than one subcommand
-    defined, which is not supported.
+    Error: The option with the identifier "$1" has the subcommand "$2" defined,
+    which does not exist.
   de: >
-    Fehler: Die Option mit dem Identifikator "$1" hat mehr als ein Subkommando
-    definiert, was nicht unterstützt wird.
+    Fehler: Die Option mit dem Identifikator "$1" hat das Subkommando "$2"
+    definiert, welches nicht existiert.
 
 Error arg def option short name empty:
   en: >
@@ -1332,11 +1332,11 @@ Warning subcommand deprecation:
 # Translations for checking the values of the arguments.
 Error arg subcommand 1:
   en: >
-    Error: The argument "$1" is known, but defined for the subcommand "$2",
-    which is not given.
+    Error: The argument "$1" is known, but defined for the subcommands "$2",
+    neither of which is given.
   de: >
-    Fehler: Das Argument "$1" ist bekannt, aber für das Subkommando "$2"
-    definiert, das nicht gegeben ist.
+    Fehler: Das Argument "$1" ist bekannt, aber für die Subkommandos "$2"
+    definiert, von denen keines gegeben ist.
 
 Error arg subcommand 2:
   en: >
