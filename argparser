@@ -20,7 +20,7 @@
 
 # Author: Simon Brandt
 # E-Mail: simon.brandt@uni-greifswald.de
-# Last Modification: 2026-12-02
+# Last Modification: 2026-12-04
 
 # TODO: Output a warning message when options in the configuration file
 #       are set that don't correspond to Argparser environment
@@ -5132,7 +5132,7 @@ function argparser_parse_args_definition() {
     local sequence
     local short_options_arr
     local short_options_str
-    local subcommand
+    local subcommands
     local translation
     local type
     local value_names
@@ -5246,13 +5246,13 @@ function argparser_parse_args_definition() {
         # Get the argument identifier.
         arg_id="${fields[${column_indices["id"]}]}"
 
-        # Get the subcommand.
+        # Get the subcommands.
         if [[ -n "${column_indices["subcommands"]}" ]]; then
-            subcommand="${fields[${column_indices["subcommands"]}]}"
+            subcommands="${fields[${column_indices["subcommands"]}]}"
         else
-            subcommand=""
+            subcommands=""
         fi
-        all_subcommands[${arg_id}]="${subcommand}"
+        all_subcommands[${arg_id}]="${subcommands}"
 
         # Get the short option names.  Strip one leading hyphen off each
         # name.
@@ -5476,6 +5476,8 @@ function argparser_check_args_definition_subcommands() {
     local -a sorted_array
     local subcommand
     local -a subcommands
+    local -a subcommands_arr
+    local subcommands_str
     local translation
     local type
     local value_name
@@ -5485,10 +5487,14 @@ function argparser_check_args_definition_subcommands() {
     # Get and sort all argument identifiers for the subcommands, such
     # that the following loop is performed in alphabetical order of the
     # arguments.
-    for subcommand in "${all_subcommands[@]}"; do
-        if [[ -n "${subcommand}" ]]; then
+    subcommands=()
+    for subcommands_str in "${all_subcommands[@]}"; do
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands_arr \
+            <<< "${subcommands_str}"
+
+        for subcommand in "${subcommands_arr[@]}"; do
             subcommands+=("${subcommand}")
-        fi
+        done
     done
 
     argparser_sort false "${subcommands[@]}"
@@ -5498,7 +5504,8 @@ function argparser_check_args_definition_subcommands() {
     # Check each subcommand's definition.
     for arg_id in "${arg_ids[@]}"; do
         # Read the argument's definition.
-        subcommand="${all_subcommands[${arg_id}]}"
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+            <<< "${all_subcommands[${arg_id}]}"
         short_options="${all_short_options[${arg_id}]}"
         long_options="${all_long_options[${arg_id}]}"
         IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a value_names \
@@ -5524,7 +5531,7 @@ function argparser_check_args_definition_subcommands() {
         fi
 
         # Check that no (nested) subcommand is defined.
-        if [[ -n "${subcommand}" ]]; then
+        if (( "${#subcommands[@]}" > 0 )); then
             error_message="Error: The subcommand with the identifier \"\$1\" "
             error_message+="has a nested subcommand defined, which is not "
             error_message+="supported."
@@ -5778,17 +5785,19 @@ function argparser_check_args_definition_positional_args() {
             error_messages+=("${error_message}")
         fi
 
-        # Check that at most one subcommand is defined.
-        if (( "${#subcommands[@]}" > 1 )); then
-            error_message="Error: The positional argument with the identifier "
-            error_message+="\"\$1\" has more than one subcommand defined, "
-            error_message+="which is not supported."
+        # Check that each subcommand is defined.
+        for subcommand in "${subcommands[@]}"; do
+            if [[ -z "${all_subcommands[${subcommand}]+set}" ]]; then
+                error_message="Error: The positional argument with the "
+                error_message+="identifier \"\$1\" has the subcommand \"\$2\" "
+                error_message+="defined, which does not exist."
 
-            argparser_translate "Error arg def pos subcommand" \
-                "${error_message}" "${arg_id}"
-            error_message="${translation}"
-            error_messages+=("${error_message}")
-        fi
+                argparser_translate "Error arg def pos subcommand" \
+                    "${error_message}" "${arg_id}" "${subcommand}"
+                error_message="${translation}"
+                error_messages+=("${error_message}")
+            fi
+        done
 
         # Check that the default value for arguments that can be used as
         # flags, if given, is either "true" or "false".
@@ -6414,16 +6423,18 @@ function argparser_check_args_definition_options() {
         fi
 
         # Check that at most one subcommand is defined.
-        if (( "${#subcommands[@]}" > 1 )); then
-            error_message="Error: The option with the identifier \"\$1\" has "
-            error_message+="more than one subcommand defined, which is not "
-            error_message+="supported."
+        for subcommand in "${subcommands[@]}"; do
+            if [[ -z "${all_subcommands[${subcommand}]+set}" ]]; then
+                error_message="Error: The option with the identifier \"\$1\" "
+                error_message+="has the subcommand \"\$2\" defined, which "
+                error_message+="does not exist."
 
-            argparser_translate "Error arg def option subcommand" \
-                "${error_message}" "${arg_id}"
-            error_message="${translation}"
-            error_messages+=("${error_message}")
-        fi
+                argparser_translate "Error arg def option subcommand" \
+                    "${error_message}" "${arg_id}" "${subcommand}"
+                error_message="${translation}"
+                error_messages+=("${error_message}")
+            fi
+        done
 
         # Check the short option names.  First, check that the empty
         # string, which may only once be used as placeholder for missing
@@ -7204,6 +7215,8 @@ function argparser_get_args_definition() {
     local -a names
     local subcommand
     local subcommand_name
+    local -a subcommands_arr
+    local subcommands_str
     local translation
     local -a warning_messages
 
@@ -7351,13 +7364,16 @@ function argparser_get_args_definition() {
     fi
 
     # Remove the subcommands from the positional arguments.
-    for i in "${!all_positional_args[@]}"; do
-        for subcommand in "${all_subcommands[@]}"; do
-            if [[ -n "${subcommand}" \
-                && "${all_positional_args[i]}" == "${subcommand}" ]]
-            then
-                unset 'all_positional_args[i]'
-            fi
+    for subcommands_str in "${all_subcommands[@]}"; do
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands_arr \
+            <<< "${subcommands_str}"
+
+        for subcommand in "${subcommands_arr[@]}"; do
+            for i in "${!all_positional_args[@]}"; do
+                if [[ "${all_positional_args[i]}" == "${subcommand}" ]]; then
+                    unset 'all_positional_args[i]'
+                fi
+            done
         done
     done
 
@@ -7383,11 +7399,14 @@ function argparser_get_args_definition() {
 
     # Map the (now checked, i.e., safe to use) value names of
     # subcommands to their identifiers for easier parsing, later.
-    for subcommand in "${all_subcommands[@]}"; do
-        if [[ -n "${subcommand}" ]]; then
+    for subcommands_str in "${all_subcommands[@]}"; do
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands_arr \
+            <<< "${subcommands_str}"
+
+        for subcommand in "${subcommands_arr[@]}"; do
             subcommand_name="${all_value_names[${subcommand}]}"
             all_subcommand_names[${subcommand_name}]="${subcommand}"
-        fi
+        done
     done
 
     # Add the help, usage, and version message options to the arguments
@@ -8242,7 +8261,7 @@ function argparser_parse_positional_args() {
     local -a positional_args
     local positional_args_count
     local required_args_count
-    local subcommand
+    local -a subcommands
     local translation
     local -a values
 
@@ -8267,13 +8286,16 @@ function argparser_parse_positional_args() {
     required_args_count=0
     for arg_id in "${all_positional_args[@]}"; do
         # Read the argument's definition.
-        subcommand="${all_subcommands[${arg_id}]}"
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+            <<< "${all_subcommands[${arg_id}]}"
         default_values_str="${all_default_values[${arg_id}]}"
         arg_number="${all_arg_numbers[${arg_id}]}"
 
         # Skip those arguments that belong to a different subcommand
         # than given.
-        if [[ "${subcommand}" != "${given_subcommand}" ]]; then
+        if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+            && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]]
+        then
             continue
         fi
         positional_args+=("${arg_id}")
@@ -8319,12 +8341,15 @@ function argparser_parse_positional_args() {
         index=0
         for arg_id in "${all_positional_args[@]}"; do
             # Read the argument's definition.
-            subcommand="${all_subcommands[${arg_id}]}"
+            IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+                <<< "${all_subcommands[${arg_id}]}"
             arg_number="${all_arg_numbers[${arg_id}]}"
 
             # Skip those arguments that belong to a different subcommand
             # than given.
-            if [[ "${subcommand}" != "${given_subcommand}" ]]; then
+            if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+                && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]]
+            then
                 continue
             fi
 
@@ -8342,14 +8367,17 @@ function argparser_parse_positional_args() {
         index=0
         for arg_id in "${all_positional_args[@]}"; do
             # Read the argument's definition.
-            subcommand="${all_subcommands[${arg_id}]}"
+            IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+                <<< "${all_subcommands[${arg_id}]}"
             IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a default_values_arr \
                 <<< "${all_default_values[${arg_id}]}"
             arg_number="${all_arg_numbers[${arg_id}]}"
 
             # Skip those arguments that belong to a different subcommand
             # than given.
-            if [[ "${subcommand}" != "${given_subcommand}" ]]; then
+            if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+                && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]]
+            then
                 continue
             fi
 
@@ -8516,8 +8544,9 @@ function argparser_check_arg_values() {
     local -a prefixes
     local -a resolved_choice_values_arr
     local resolved_choice_values_str
-    local subcommand
-    local subcommand_names
+    local -a subcommands
+    local subcommand_names_arr
+    local subcommand_names_str
     local translation
     local type
     local value
@@ -8545,7 +8574,8 @@ function argparser_check_arg_values() {
         fi
 
         # Read the argument's definition.
-        subcommand="${all_subcommands[${arg_id}]}"
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+            <<< "${all_subcommands[${arg_id}]}"
         default_values_str="${all_default_values[${arg_id}]}"
         choice_values_str="${all_choice_values[${arg_id}]}"
         resolved_choice_values_str="${all_resolved_choice_values[${arg_id}]}"
@@ -8574,7 +8604,8 @@ function argparser_check_arg_values() {
         fi
 
         # Read the argument's definition.
-        subcommand="${all_subcommands[${arg_id}]}"
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+            <<< "${all_subcommands[${arg_id}]}"
         default_values_str="${all_default_values[${arg_id}]}"
         choice_values_str="${all_choice_values[${arg_id}]}"
         resolved_choice_values_str="${all_resolved_choice_values[${arg_id}]}"
@@ -8595,33 +8626,43 @@ function argparser_check_arg_values() {
     # If the argument doesn't belong to the given subcommand (if any),
     # but was given, output an error message.  If it wasn't given, skip
     # the subsequent checks.
-    if [[ "${subcommand}" != "${given_subcommand}" ]]; then
+    if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+        && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]]
+    then
         if (( "${#values_arr[@]}" == 0 && "${#prefixes[@]}" == 0 )); then
             return
         fi
 
         if [[ -z "${given_subcommand}" ]]; then
-            argparser_get_display_names "${subcommand}" "subcommand" false
-            subcommand_names="${display_names_str}"
+            subcommand_names_arr=()
+            for subcommand in "${subcommands[@]}"; do
+                argparser_get_display_names "${subcommand}" "subcommand" false
+                subcommand_names_arr+=("${display_names_str}")
+            done
+
+            argparser_join "${ARGPARSER_ARG_DELIMITER_2}" \
+                "${subcommand_names_arr[@]}"
+            subcommand_names_str="${joined_array}"
 
             error_message="Error: The argument \"\$1\" is known, but defined "
-            error_message+="for the subcommand \"\$2\", which is not given."
+            error_message+="for the subcommands \"\$2\", neither of which is "
+            error_message+="given."
 
             argparser_translate "Error arg subcommand 1" "${error_message}" \
-                "${arg_names}" "${subcommand_names}"
+                "${arg_names}" "${subcommand_names_str}"
             error_message="${translation}"
             error_messages+=("${error_message}")
             return
         else
             argparser_get_display_names "${given_subcommand}" "subcommand" \
                 false
-            subcommand_names="${display_names_str}"
+            subcommand_names_str="${display_names_str}"
 
             error_message="Error: The argument \"\$1\" is known, but not "
             error_message+="defined for the given subcommand \"\$2\"."
 
             argparser_translate "Error arg subcommand 2" "${error_message}" \
-                "${arg_names}" "${subcommand_names}"
+                "${arg_names}" "${subcommand_names_str}"
             error_message="${translation}"
             error_messages+=("${error_message}")
             return
@@ -9051,6 +9092,8 @@ function argparser_parse_args() {
     local prefix
     local -A prefixes
     local subcommand
+    local -a subcommands_arr
+    local subcommands_str
     local -a warning_messages
 
     # Read the arguments.
@@ -9276,10 +9319,13 @@ function argparser_parse_args() {
 
     # If a subcommand is given, set it to "true", while setting all
     # others always to "false".
-    for subcommand in "${all_subcommands[@]}"; do
-        if [[ -n "${subcommand}" ]]; then
+    for subcommands_str in "${all_subcommands[@]}"; do
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands_arr \
+            <<< "${subcommands_str}"
+
+        for subcommand in "${subcommands_arr[@]}"; do
             args[${subcommand}]=false
-        fi
+        done
     done
 
     if [[ -n "${given_subcommand}" ]]; then
@@ -9604,6 +9650,7 @@ function argparser_create_help_message() {
     local -A sorted_col_2
     local -A sorted_col_3
     local subcommand
+    local -a subcommand_names
     local -a subcommand_names_arr
     local subcommand_names_str
     local -a subcommands
@@ -9617,7 +9664,7 @@ function argparser_create_help_message() {
 
     # Sort the defined subcommands.
     argparser_sort false "${all_subcommand_names[@]}"
-    subcommands=("${sorted_array[@]}")
+    subcommand_names=("${sorted_array[@]}")
 
     # Read the arguments' groups to sort the keyword arguments by group
     # in the help message.  To this end, compare each argument's group
@@ -9655,7 +9702,7 @@ function argparser_create_help_message() {
     exist_short_long_option_args=false
 
     # Compute the columns for the subcommands.
-    for subcommand in "${subcommands[@]}"; do
+    for subcommand in "${subcommand_names[@]}"; do
         # Read the subcommand's definition.
         IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a notes \
             <<< "${all_notes[${subcommand}]}"
@@ -9731,7 +9778,8 @@ function argparser_create_help_message() {
     # whereas empty lines for single columns emerge from the line break
     # insertion when they are differently long.  Thus, a completely
     # empty line can be used as safe argument group delimiter.
-    if (( "${#subcommands[@]}" > 0 )) && [[ -z "${given_subcommand}" ]]; then
+    if (( "${#subcommand_names[@]}" > 0 )) && [[ -z "${given_subcommand}" ]]
+    then
         col_1+=("")
         col_2+=("")
         col_3+=("")
@@ -9740,7 +9788,8 @@ function argparser_create_help_message() {
     # Compute the columns for the positional arguments.
     for arg_id in "${all_positional_args[@]}"; do
         # Read the argument's definition.
-        subcommand="${all_subcommands[${arg_id}]}"
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+            <<< "${all_subcommands[${arg_id}]}"
         default_values_str="${all_default_values[${arg_id}]}"
         IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a default_values_arr \
             <<< "${default_values_str}"
@@ -9767,9 +9816,11 @@ function argparser_create_help_message() {
 
         # If the positional argument belongs to a different subcommand
         # than given or shall be hidden, skip it.
-        if [[ "${subcommand}" != "${given_subcommand}" \
-            || "${is_hidden}" == true ]]
+        if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+            && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]]
         then
+            continue
+        elif [[ "${is_hidden}" == true ]]; then
             continue
         fi
         positional_args+=("${arg_id}")
@@ -9951,7 +10002,8 @@ function argparser_create_help_message() {
             fi
 
             # Read the argument's remaining definition.
-            subcommand="${all_subcommands[${arg_id}]}"
+            IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+                <<< "${all_subcommands[${arg_id}]}"
             default_values_str="${all_default_values[${arg_id}]}"
             if [[ "${arg_id}" == "ARGPARSER_ARG_DELIMITER_2" ]]; then
                 default_values_arr=("${default_values_str}")
@@ -9983,8 +10035,9 @@ function argparser_create_help_message() {
             # If the option belongs to a different subcommand than
             # given, and is no help option, or if it shall be hidden,
             # skip it.
-            if [[ "${subcommand}" != "${given_subcommand}" \
-                && "${arg_group}" != "${ARGPARSER_HELP_ARG_GROUP}" ]]
+            if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+                && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]] \
+                && [[ "${arg_group}" != "${ARGPARSER_HELP_ARG_GROUP}" ]]
             then
                 continue
             elif [[ "${is_hidden}" == true ]]; then
@@ -10413,7 +10466,8 @@ function argparser_create_help_message() {
         )
     fi
 
-    if (( "${#subcommands[@]}" > 0 )) && [[ -z "${given_subcommand}" ]]; then
+    if (( "${#subcommand_names[@]}" > 0 )) && [[ -z "${given_subcommand}" ]]
+    then
         arg_groups=(
             "${ARGPARSER_SUBCOMMAND_GROUP}"
             "${arg_groups[@]}"
@@ -10556,14 +10610,14 @@ function argparser_create_help_message() {
         "${ARGPARSER_SCRIPT_NAME}"
     usage="${caption} ${script_name}"
 
-    if (( "${#subcommands[@]}" > 0 )); then
+    if (( "${#subcommand_names[@]}" > 0 )); then
         if [[ -n "${given_subcommand}" ]]; then
             argparser_get_display_names "${given_subcommand}" "subcommand" true
             subcommand_names_str="${display_names_str}"
             usage+=" ${subcommand_names_str}"
         else
             subcommand_names_arr=()
-            for subcommand in "${subcommands[@]}"; do
+            for subcommand in "${subcommand_names[@]}"; do
                 argparser_get_display_names "${subcommand}" "subcommand" true
                 subcommand_names_arr+=("${display_names_arr[@]}")
             done
@@ -10857,6 +10911,7 @@ function argparser_create_usage_message() {
     local short_options
     local -a sorted_array
     local subcommand
+    local -a subcommand_names
     local -a subcommand_names_arr
     local subcommand_names_str
     local -a subcommands
@@ -10868,7 +10923,7 @@ function argparser_create_usage_message() {
 
     # Sort the defined subcommands.
     argparser_sort false "${all_subcommand_names[@]}"
-    subcommands=("${sorted_array[@]}")
+    subcommand_names=("${sorted_array[@]}")
 
     # If there are subcommands defined, but none is given, add the
     # colorized subcommands to the usage message, forming a separate
@@ -10876,9 +10931,10 @@ function argparser_create_usage_message() {
     # the script name and the help options).
     usage_message=()
 
-    if (( "${#subcommands[@]}" > 0 )) && [[ -z "${given_subcommand}" ]]; then
+    if (( "${#subcommand_names[@]}" > 0 )) && [[ -z "${given_subcommand}" ]]
+    then
         subcommand_names_arr=()
-        for subcommand in "${subcommands[@]}"; do
+        for subcommand in "${subcommand_names[@]}"; do
             argparser_get_display_names "${subcommand}" "subcommand" true
             subcommand_names_arr+=("${display_names_arr[@]}")
         done
@@ -10950,7 +11006,8 @@ function argparser_create_usage_message() {
             fi
 
             # Read the argument's definition.
-            subcommand="${all_subcommands[${arg_id}]}"
+            IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+                <<< "${all_subcommands[${arg_id}]}"
             short_options="${all_short_options[${arg_id}]}"
             default_values="${all_default_values[${arg_id}]}"
             IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a notes \
@@ -10958,9 +11015,11 @@ function argparser_create_usage_message() {
 
             # If the argument belongs to a different subcommand than
             # given or shall be hidden, skip it.
-            if [[ "${subcommand}" != "${given_subcommand}" ]] \
-                || argparser_in_array "hidden" "${notes[@]}"
+            if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+                && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]]
             then
+                continue
+            elif argparser_in_array "hidden" "${notes[@]}"; then
                 continue
             fi
 
@@ -10989,7 +11048,8 @@ function argparser_create_usage_message() {
             fi
 
             # Read the argument's definition.
-            subcommand="${all_subcommands[${arg_id}]}"
+            IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+                <<< "${all_subcommands[${arg_id}]}"
             long_options="${all_long_options[${arg_id}]}"
             default_values="${all_default_values[${arg_id}]}"
             IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a notes \
@@ -10997,9 +11057,11 @@ function argparser_create_usage_message() {
 
             # If the argument belongs to a different subcommand than
             # given or shall be hidden, skip it.
-            if [[ "${subcommand}" != "${given_subcommand}" ]] \
-                || argparser_in_array "hidden" "${notes[@]}"
+            if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+                && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]]
             then
+                continue
+            elif argparser_in_array "hidden" "${notes[@]}"; then
                 continue
             fi
 
@@ -11026,16 +11088,19 @@ function argparser_create_usage_message() {
     positional_required_args=()
     for arg_id in "${all_positional_args[@]}"; do
         # Read the argument's definition.
-        subcommand="${all_subcommands[${arg_id}]}"
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+            <<< "${all_subcommands[${arg_id}]}"
         default_values="${all_default_values[${arg_id}]}"
         IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a notes \
             <<< "${all_notes[${arg_id}]}"
 
         # If the argument belongs to a different subcommand than given
         # or shall be hidden, skip it.
-        if [[ "${subcommand}" != "${given_subcommand}" ]] \
-            || argparser_in_array "hidden" "${notes[@]}"
+        if ! argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+            && [[ -n "${given_subcommand}" || "${#subcommands[@]}" != 0 ]]
         then
+            continue
+        elif argparser_in_array "hidden" "${notes[@]}"; then
             continue
         fi
 
@@ -11585,6 +11650,7 @@ function argparser_print_help_message() {
     local -a resolved_lines
     local skip_blank_line
     local -a sorted_array
+    local -a subcommand_names
     local -a subcommands
     local translation
     local uncolorized_caption
@@ -11594,15 +11660,18 @@ function argparser_print_help_message() {
 
     # Get the positional arguments for the given subcommand, if any, or
     # the general program.
-    subcommands=("${all_subcommand_names[@]}")
+    subcommand_names=("${all_subcommand_names[@]}")
     positional_args=()
     for arg_id in "${all_positional_args[@]}"; do
         # Read the argument's definition.
-        subcommand="${all_subcommands[${arg_id}]}"
+        IFS="${ARGPARSER_ARG_DELIMITER_2}" read -r -a subcommands \
+            <<< "${all_subcommands[${arg_id}]}"
 
-        # If the argument belongs to a different subcommand than given
-        # or shall be hidden, skip it.
-        if [[ "${subcommand}" == "${given_subcommand}" ]]; then
+        # Only use the argument if it belongs to the given subcommand
+        # (if any).
+        if argparser_in_array "${given_subcommand}" "${subcommands[@]}" \
+            || [[ -z "${given_subcommand}" && "${#subcommands[@]}" == 0 ]]
+        then
             positional_args+=("${arg_id}")
         fi
     done
@@ -11638,7 +11707,8 @@ function argparser_print_help_message() {
         )
     fi
 
-    if (( "${#subcommands[@]}" > 0 )) && [[ -z "${given_subcommand}" ]]; then
+    if (( "${#subcommand_names[@]}" > 0 )) && [[ -z "${given_subcommand}" ]]
+    then
         arg_groups=(
             "${ARGPARSER_SUBCOMMAND_GROUP}"
             "${arg_groups[@]}"
